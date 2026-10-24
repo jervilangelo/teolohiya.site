@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+:root {
+  --cream: #f3ecdd;
+  --ink: #24221e;
+  --green: #2f4b3c;
+  --muted: #5f5a4e;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.serif { font-family: var(--font-serif), Georgia, serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
