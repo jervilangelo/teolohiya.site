@@ -2,6 +2,7 @@
 import { CATEGORIES, SAMPLE_BOOKS } from "@/lib/sample-data";
 import { BookCard } from "@/components/book-card";
 import { SiteHeader } from "@/components/site-chrome";
+import { RecentListings } from "@/components/recent-listings";
 
 export default function Home() {
   return (
@@ -46,14 +47,10 @@ export default function Home() {
 
         <div className="flex justify-between py-4 text-sm">
           <h2>Recently listed</h2>
-          <span className="text-[var(--green)]">Sample data</span>
+          
         </div>
 
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 pb-20 md:grid-cols-4">
-          {SAMPLE_BOOKS.map((b) => (
-            <li key={b.id}><BookCard b={b} /></li>
-          ))}
-        </ul>
+        <RecentListings />
       </main>
 
       <footer className="overflow-hidden bg-[var(--ink)] px-6 pt-10 pb-4 text-[var(--cream)]">
@@ -65,3 +62,4 @@ export default function Home() {
     </>
   );
 }
+

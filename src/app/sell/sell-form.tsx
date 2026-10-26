@@ -1,45 +1,84 @@
-"use client";
+﻿"use client";
 import { useState } from "react";
-import { ALL_CATEGORIES, CONDITIONS, TRANSACTIONS } from "@/lib/sample-data";
+import { useRouter } from "next/navigation";
+import { ALL_CATEGORIES, CONDITIONS, TRANSACTIONS, type Condition, type Transaction } from "@/lib/sample-data";
+import { client } from "@/lib/data";
+import { CONDITION_ENUM, TRANSACTION_ENUM } from "@/lib/listing";
 
 const field = "h-11 w-full border border-[var(--ink)]/30 bg-transparent px-3 outline-none focus:border-[var(--green)]";
 
 export function SellForm() {
-  const [done, setDone] = useState(false);
+  const router = useRouter();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const f = new FormData(e.currentTarget);
+    const text = (k: string) => String(f.get(k) ?? "").trim();
+    setBusy(true);
+    setError("");
+    try {
+      const { data, errors } = await client.models.Listing.create(
+        {
+          title: text("title"),
+          author: text("author"),
+          category: text("category"),
+          condition: CONDITION_ENUM[text("condition") as Condition],
+          transaction: TRANSACTION_ENUM[text("transaction") as Transaction],
+          price: Math.round(Number(text("price"))),
+          city: text("city"),
+          province: text("province"),
+          notes: text("notes") || undefined,
+          contactLink: text("contact") || undefined,
+          sellerName: text("sellerName"),
+          photoPaths: [],
+          status: "ACTIVE",
+        },
+        { authMode: "userPool" }
+      );
+      if (errors || !data) throw new Error("save failed");
+      router.push(`/book/${data.id}`);
+    } catch {
+      setError("Could not save the listing. Please try again.");
+      setBusy(false);
+    }
+  }
+
   return (
-    <form
-      onSubmit={(e) => { e.preventDefault(); setDone(true); }}
-      className="mt-8 grid gap-4 md:grid-cols-2"
-    >
-      <div className="md:col-span-2"><label htmlFor="title" className="text-sm">Book title</label><input id="title" required className={field} /></div>
-      <div><label htmlFor="author" className="text-sm">Author</label><input id="author" required className={field} /></div>
+    <form onSubmit={onSubmit} className="mt-8 grid gap-4 md:grid-cols-2">
+      <div className="md:col-span-2"><label htmlFor="title" className="text-sm">Book title</label><input id="title" name="title" required maxLength={200} className={field} /></div>
+      <div><label htmlFor="author" className="text-sm">Author</label><input id="author" name="author" required maxLength={150} className={field} /></div>
       <div>
         <label htmlFor="category" className="text-sm">Category</label>
-        <select id="category" required className={field}>{ALL_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
+        <select id="category" name="category" required className={field}>{ALL_CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select>
       </div>
       <div>
         <label htmlFor="condition" className="text-sm">Condition</label>
-        <select id="condition" required className={field}>{CONDITIONS.map((c) => <option key={c}>{c}</option>)}</select>
+        <select id="condition" name="condition" required className={field}>{CONDITIONS.map((c) => <option key={c}>{c}</option>)}</select>
       </div>
       <div>
         <label htmlFor="transaction" className="text-sm">Transaction preference</label>
-        <select id="transaction" required className={field}>{TRANSACTIONS.map((c) => <option key={c}>{c}</option>)}</select>
+        <select id="transaction" name="transaction" required className={field}>{TRANSACTIONS.map((c) => <option key={c}>{c}</option>)}</select>
       </div>
-      <div><label htmlFor="price" className="text-sm">Price (₱)</label><input id="price" type="number" min="0" required className={field} /></div>
-      <div><label htmlFor="city" className="text-sm">City or municipality</label><input id="city" required className={field} /></div>
-      <div><label htmlFor="province" className="text-sm">Province</label><input id="province" required className={field} /></div>
-      <div><label htmlFor="contact" className="text-sm">Contact link (optional)</label><input id="contact" type="url" placeholder="https://m.me/yourname" className={field} /></div>
+      <div><label htmlFor="price" className="text-sm">Price (₱)</label><input id="price" name="price" type="number" min="0" max="1000000" required className={field} /></div>
+      <div><label htmlFor="sellerName" className="text-sm">Display name (shown publicly)</label><input id="sellerName" name="sellerName" required maxLength={60} className={field} /></div>
+      <div><label htmlFor="city" className="text-sm">City or municipality</label><input id="city" name="city" required maxLength={80} className={field} /></div>
+      <div><label htmlFor="province" className="text-sm">Province</label><input id="province" name="province" required maxLength={80} className={field} /></div>
       <div className="md:col-span-2">
-        <label htmlFor="photos" className="text-sm">Photos of your actual copy (at least one)</label>
-        <input id="photos" type="file" accept="image/*" multiple required className="block w-full pt-2 text-sm" />
+        <label htmlFor="contact" className="text-sm">Contact link (optional, must start with https://)</label>
+        <input id="contact" name="contact" type="url" pattern="https?://.+" placeholder="https://m.me/yourname" maxLength={300} className={field} />
       </div>
       <div className="md:col-span-2">
         <label htmlFor="notes" className="text-sm">Notes (optional)</label>
-        <textarea id="notes" rows={3} className="w-full border border-[var(--ink)]/30 bg-transparent p-3 outline-none focus:border-[var(--green)]" />
+        <textarea id="notes" name="notes" rows={3} maxLength={1000} className="w-full border border-[var(--ink)]/30 bg-transparent p-3 outline-none focus:border-[var(--green)]" />
       </div>
+      <p className="text-sm text-[var(--muted)] md:col-span-2">Photo upload is coming in the next step.</p>
       <div className="md:col-span-2">
-        <button className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e]">Post listing</button>
-        {done && <p role="status" className="mt-3 text-sm">Form works. Saving and photo upload connect to AWS in Milestone 3.</p>}
+        <button disabled={busy} className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e] disabled:opacity-60">
+          {busy ? "Saving…" : "Post listing"}
+        </button>
+        {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
       </div>
     </form>
   );

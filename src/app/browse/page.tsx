@@ -1,6 +1,6 @@
-import { ALL_CATEGORIES, CONDITIONS, SAMPLE_BOOKS } from "@/lib/sample-data";
-import { BookCard } from "@/components/book-card";
+﻿import { ALL_CATEGORIES, CONDITIONS } from "@/lib/sample-data";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
+import { BrowseResults } from "./browse-results";
 
 type SP = Promise<Record<string, string | string[] | undefined>>;
 const get = (v: string | string[] | undefined) => (Array.isArray(v) ? v[0] : v) ?? "";
@@ -8,20 +8,12 @@ const field = "h-11 w-full border border-[var(--ink)]/30 bg-transparent px-3 out
 
 export default async function Browse({ searchParams }: { searchParams: SP }) {
   const sp = await searchParams;
-  const q = get(sp.q).trim().toLowerCase();
+  const q = get(sp.q).trim();
   const category = get(sp.category);
   const condition = get(sp.condition);
-  const location = get(sp.location).trim().toLowerCase();
+  const location = get(sp.location).trim();
   const min = Number(get(sp.min)) || 0;
-  const max = Number(get(sp.max)) || Infinity;
-
-  const results = SAMPLE_BOOKS.filter((b) =>
-    (!q || b.title.toLowerCase().includes(q) || b.author.toLowerCase().includes(q)) &&
-    (!category || b.category === category) &&
-    (!condition || b.condition === condition) &&
-    (!location || b.city.toLowerCase().includes(location) || b.province.toLowerCase().includes(location)) &&
-    b.price >= min && b.price <= max
-  );
+  const max = Number(get(sp.max)) || 0;
 
   return (
     <>
@@ -64,15 +56,7 @@ export default async function Browse({ searchParams }: { searchParams: SP }) {
             <a href="/browse" className="pb-2 text-sm underline-offset-4 hover:underline">Clear</a>
           </div>
         </form>
-
-        <p className="mt-8 mb-4 text-sm text-[var(--muted)]">{results.length} {results.length === 1 ? "book" : "books"} (sample data)</p>
-        {results.length === 0 ? (
-          <p className="py-16">No books match those filters. Try clearing one.</p>
-        ) : (
-          <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
-            {results.map((b) => <li key={b.id}><BookCard b={b} /></li>)}
-          </ul>
-        )}
+        <BrowseResults q={q} category={category} condition={condition} location={location} min={min} max={max} />
       </main>
       <SiteFooter />
     </>
