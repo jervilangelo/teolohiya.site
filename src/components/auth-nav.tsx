@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getCurrentUser, signOut } from "aws-amplify/auth";
@@ -16,7 +16,10 @@ export function AuthNav() {
 
   if (signedIn === null) return null;
   return signedIn ? (
-    <button onClick={() => signOut()} className="transition-opacity hover:opacity-60">Log out</button>
+    <>
+      <Link href="/my-listings" className="transition-opacity hover:opacity-60">My listings</Link>
+      <button onClick={() => signOut()} className="transition-opacity hover:opacity-60">Log out</button>
+    </>
   ) : (
     <Link href="/login" className="transition-opacity hover:opacity-60">Log in</Link>
   );
