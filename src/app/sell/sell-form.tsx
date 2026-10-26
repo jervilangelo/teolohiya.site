@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { ALL_CATEGORIES, CONDITIONS, TRANSACTIONS, type Condition, type Transaction } from "@/lib/sample-data";
 import { client } from "@/lib/data";
 import { CONDITION_ENUM, TRANSACTION_ENUM, type BookView } from "@/lib/listing";
+import { MAX_PHOTOS, validateFile, uploadPhoto, deletePhotos } from "@/lib/photos";
+import { Photo } from "@/components/photo";
 
 const field = "h-11 w-full border border-[var(--ink)]/30 bg-transparent px-3 outline-none focus:border-[var(--green)]";
 
@@ -11,14 +13,27 @@ export function SellForm({ initial }: { initial?: BookView }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [kept, setKept] = useState<string[]>(initial?.photoPaths ?? []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     const text = (k: string) => String(f.get(k) ?? "").trim();
+    const files = (f.getAll("photos") as File[]).filter((x) => x.size > 0);
+
+    if (kept.length + files.length < 1) { setError("Add at least one photo of your actual copy."); return; }
+    if (kept.length + files.length > MAX_PHOTOS) { setError(`Up to ${MAX_PHOTOS} photos per listing.`); return; }
+    for (const file of files) {
+      const msg = validateFile(file);
+      if (msg) { setError(msg); return; }
+    }
+
     setBusy(true);
     setError("");
+    const uploaded: string[] = [];
     try {
+      for (const file of files) uploaded.push(await uploadPhoto(file));
+      const photoPaths = [...kept, ...uploaded];
       const base = {
         title: text("title"),
         author: text("author"),
@@ -31,25 +46,29 @@ export function SellForm({ initial }: { initial?: BookView }) {
         notes: text("notes"),
         contactLink: text("contact"),
         sellerName: text("sellerName"),
+        photoPaths,
       };
       let id: string | undefined;
       let failed = false;
+      let detail = "";
       if (initial) {
         const r = await client.models.Listing.update({ id: initial.id, ...base }, { authMode: "userPool" });
         failed = !!r.errors || !r.data;
+        if (r.errors) detail = r.errors.map((x) => x.message).join("; ");
         id = r.data?.id;
       } else {
-        const r = await client.models.Listing.create(
-          { ...base, photoPaths: [], status: "ACTIVE" },
-          { authMode: "userPool" }
-        );
+        const r = await client.models.Listing.create({ ...base, status: "ACTIVE" }, { authMode: "userPool" });
         failed = !!r.errors || !r.data;
+        if (r.errors) detail = r.errors.map((x) => x.message).join("; ");
         id = r.data?.id;
       }
-      if (failed || !id) throw new Error("save failed");
+      if (failed || !id) throw new Error("save failed" + (detail ? ": " + detail : ""));
+      if (initial) await deletePhotos(initial.photoPaths.filter((p) => !kept.includes(p)));
       router.push(`/book/${id}`);
-    } catch {
-      setError("Could not save the listing. Please try again.");
+    } catch (err) {
+      console.error("Save failed:", err);
+      await deletePhotos(uploaded);
+      setError("Could not save the listing: " + (err instanceof Error ? err.name + ": " + err.message : String(err)));
       setBusy(false);
     }
   }
@@ -82,7 +101,23 @@ export function SellForm({ initial }: { initial?: BookView }) {
         <label htmlFor="notes" className="text-sm">Notes (optional)</label>
         <textarea id="notes" name="notes" rows={3} maxLength={1000} defaultValue={initial?.notes} className="w-full border border-[var(--ink)]/30 bg-transparent p-3 outline-none focus:border-[var(--green)]" />
       </div>
-      <p className="text-sm text-[var(--muted)] md:col-span-2">Photo upload is coming in the next step.</p>
+      <div className="md:col-span-2">
+        <label htmlFor="photos" className="text-sm">Photos of your actual copy (at least one, up to {MAX_PHOTOS})</label>
+        {kept.length > 0 && (
+          <ul className="mt-2 flex flex-wrap gap-3">
+            {kept.map((p) => (
+              <li key={p} className="w-24">
+                <div className="aspect-[3/4] overflow-hidden bg-[var(--ink)]/10">
+                  <Photo path={p} alt="Current photo" className="h-full w-full object-cover" />
+                </div>
+                <button type="button" onClick={() => setKept((k) => k.filter((x) => x !== p))} className="mt-1 text-xs underline underline-offset-4">Remove</button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple className="block w-full pt-2 text-sm file:mr-3 file:cursor-pointer file:border file:border-[var(--ink)]/40 file:bg-transparent file:px-4 file:py-2 file:text-sm hover:file:bg-[var(--ink)]/5" />
+        <p className="mt-1 text-xs text-[var(--muted)]">Photos are resized in your browser, and location data in them is removed.</p>
+      </div>
       <div className="md:col-span-2">
         <button disabled={busy} className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e] disabled:opacity-60">
           {busy ? "Saving…" : initial ? "Save changes" : "Post listing"}

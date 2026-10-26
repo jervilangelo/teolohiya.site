@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { getCurrentUser } from "aws-amplify/auth";
 import { client } from "@/lib/data";
+import { deletePhotos } from "@/lib/photos";
 import { toBook, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 
@@ -31,7 +32,9 @@ export function MyListings() {
   async function remove(id: string, title: string) {
     if (!confirm(`Delete "${title}"? This can't be undone.`)) return;
     try {
+      const row = rows?.find((x) => x.id === id);
       await client.models.Listing.delete({ id }, { authMode: "userPool" });
+      if (row) await deletePhotos(row.photoPaths);
       setRows((r) => r?.filter((x) => x.id !== id) ?? null);
     } catch {
       setError("Could not delete. Please try again.");
