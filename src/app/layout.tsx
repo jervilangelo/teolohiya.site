@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+﻿import type { Metadata } from "next";
 import { Newsreader, Hanken_Grotesk } from "next/font/google";
+import AmplifyProvider from "@/components/amplify-provider";
 import "./globals.css";
 
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif" });
@@ -13,7 +14,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable}`}>
-      <body>{children}</body>
+      <body>
+        <AmplifyProvider>{children}</AmplifyProvider>
+      </body>
     </html>
   );
 }

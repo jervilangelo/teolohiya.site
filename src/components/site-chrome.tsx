@@ -1,4 +1,5 @@
-import Link from "next/link";
+﻿import Link from "next/link";
+import { AuthNav } from "./auth-nav";
 
 export function SiteHeader() {
   return (
@@ -7,6 +8,7 @@ export function SiteHeader() {
       <nav aria-label="Main" className="flex items-center gap-6 text-sm">
         <Link href="/browse" className="transition-opacity hover:opacity-60">Browse</Link>
         <Link href="/guidelines" className="transition-opacity hover:opacity-60">Guidelines</Link>
+        <AuthNav />
         <Link href="/sell" className="bg-[var(--green)] px-4 py-2 text-[var(--cream)] transition-colors hover:bg-[#243a2e]">
           List a book
         </Link>
