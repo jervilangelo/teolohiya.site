@@ -1,4 +1,4 @@
-﻿import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
+import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
 
 const schema = a.schema({
   Listing: a
@@ -16,6 +16,12 @@ const schema = a.schema({
       photoPaths: a.string().array().required(),
       sellerName: a.string().required(),
       status: a.enum(["ACTIVE", "REMOVED"]),
+      owner: a.string().authorization((allow) => [
+        allow.guest().to(["read"]),
+        allow.authenticated().to(["read"]),
+        allow.owner().to(["read", "delete"]),
+        allow.group("admin").to(["read"]),
+      ]),
     })
     .authorization((allow) => [
       allow.guest().to(["read"]),
@@ -30,6 +36,11 @@ const schema = a.schema({
       city: a.string(),
       province: a.string(),
       contactLink: a.string(),
+      owner: a.string().authorization((allow) => [
+        allow.guest().to(["read"]),
+        allow.authenticated().to(["read"]),
+        allow.owner().to(["read", "delete"]),
+      ]),
     })
     .authorization((allow) => [
       allow.guest().to(["read"]),

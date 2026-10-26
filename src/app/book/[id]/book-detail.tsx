@@ -5,6 +5,7 @@ import { client, readMode } from "@/lib/data";
 import { toBook, safeUrl, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 import { Photo } from "@/components/photo";
+import { ReportListing } from "@/components/report-listing";
 
 export function BookDetail({ id }: { id: string }) {
   const [b, setB] = useState<BookView | null | undefined>(undefined);
@@ -76,7 +77,7 @@ export function BookDetail({ id }: { id: string }) {
               <a href={contact} target="_blank" rel="noopener noreferrer"
                 className="bg-[var(--green)] px-5 py-3 text-[var(--cream)] transition-colors hover:bg-[#243a2e]">Contact seller</a>
             )}
-            <Link href="/guidelines#reporting" className="text-sm underline-offset-4 hover:underline">Report this listing</Link>
+            <ReportListing id={b.id} />
           </div>
           <p className="mt-4 max-w-md text-sm text-[var(--muted)]">
             Teolohiya doesn&apos;t handle payments or shipping. Meet in public places and read the safety guidelines first.
