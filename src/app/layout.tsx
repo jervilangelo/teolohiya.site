@@ -11,6 +11,14 @@ const description =
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://teolohiya.site"),
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: [
+      { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+    ],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   title: {
     default: "Teolohiya.site: Christian Theology Books in the Philippines",
     template: "%s | Teolohiya.site",
@@ -20,6 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Teolohiya.site",
+    images: [{ url: "/logo_whitebg.png", alt: "Teolohiya.site logo" }],
     locale: "en_PH",
     url: "https://teolohiya.site",
     title: "Teolohiya.site: Christian Theology Books in the Philippines",
@@ -27,6 +36,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
+    images: ["/logo_whitebg.png"],
     title: "Teolohiya.site",
     description,
   },
