@@ -6,7 +6,7 @@ export default async function BookPage({ params }: { params: Promise<{ id: strin
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6 pt-6">
+      <main id="main" className="mx-auto max-w-6xl px-6 pt-6">
         <BookDetail id={id} />
       </main>
       <SiteFooter />

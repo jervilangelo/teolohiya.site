@@ -7,7 +7,7 @@ export default async function EditPage({ params }: { params: Promise<{ id: strin
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-6 pt-6">
+      <main id="main" className="mx-auto max-w-3xl px-6 pt-6">
         <h1 className="serif text-5xl tracking-tight">Edit listing</h1>
         <AuthGate><EditListing id={id} /></AuthGate>
       </main>

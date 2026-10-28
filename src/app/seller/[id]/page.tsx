@@ -8,7 +8,7 @@ export default async function SellerPage({ params }: { params: Promise<{ id: str
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6 pt-6">
+      <main id="main" className="mx-auto max-w-6xl px-6 pt-6">
         <SellerListings ownerId={ownerId} />
       </main>
       <SiteFooter />

@@ -8,7 +8,7 @@ export default function Home() {
     <>
       <SiteHeader />
 
-      <main className="mx-auto max-w-6xl px-6">
+      <main id="main" className="mx-auto max-w-6xl px-6">
         <section className="pt-14 pb-10">
           <h1 className="serif max-w-4xl text-balance text-4xl leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
             A public book listing for Christian books in the Philippines.

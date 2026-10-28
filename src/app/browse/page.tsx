@@ -1,4 +1,4 @@
-﻿import { ALL_CATEGORIES, CONDITIONS } from "@/lib/sample-data";
+import { ALL_CATEGORIES, CONDITIONS } from "@/lib/sample-data";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { BrowseResults } from "./browse-results";
 
@@ -18,7 +18,7 @@ export default async function Browse({ searchParams }: { searchParams: SP }) {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6">
+      <main id="main" className="mx-auto max-w-6xl px-6">
         <h1 className="serif pt-6 text-5xl tracking-tight">Browse books</h1>
         <form className="mt-6 grid gap-3 md:grid-cols-4" role="search">
           <div className="md:col-span-2">

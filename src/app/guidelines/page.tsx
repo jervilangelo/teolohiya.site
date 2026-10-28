@@ -38,7 +38,7 @@ export default function Guidelines() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-6xl px-6 pt-6">
+      <main id="main" className="mx-auto max-w-6xl px-6 pt-6">
         <h1 className="serif text-5xl tracking-tight md:text-6xl">Community guidelines</h1>
         <p className="mt-4 max-w-xl text-lg leading-relaxed">
           How Teolohiya.site works, and how we hope to treat one another.
