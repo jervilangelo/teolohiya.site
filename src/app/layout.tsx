@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import AmplifyProvider from "@/components/amplify-provider";
+import { RouteProgress } from "@/components/route-progress";
 import "./globals.css";
 
 const serif = Newsreader({ subsets: ["latin"], variable: "--font-serif" });
@@ -44,9 +45,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${serif.variable} ${sans.variable}`}>
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-[var(--cream)]">Skip to content</a>
+        <RouteProgress />
         <AmplifyProvider>{children}</AmplifyProvider>
       </body>
     </html>

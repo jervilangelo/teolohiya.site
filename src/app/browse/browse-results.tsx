@@ -76,7 +76,7 @@ export function BrowseResults(f: Filters) {
         </div>
       ) : (
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
-          {results.map((b) => <li key={b.id}><BookCard b={b} /></li>)}
+          {results.map((b, i) => <li key={b.id} className="rise" style={{ "--d": Math.min(i, 7) } as React.CSSProperties}><BookCard b={b} /></li>)}
         </ul>
       )}
     </div>

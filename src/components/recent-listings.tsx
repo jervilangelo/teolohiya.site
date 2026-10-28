@@ -37,8 +37,8 @@ export function RecentListings() {
       </p>
     );
   return (
-    <ul className="fade-in grid grid-cols-2 gap-x-4 gap-y-8 pb-20 md:grid-cols-4">
-      {books.map((b) => <li key={b.id}><BookCard b={b} /></li>)}
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 pb-20 md:grid-cols-4">
+      {books.map((b, i) => <li key={b.id} className="rise" style={{ "--d": Math.min(i, 7) } as React.CSSProperties}><BookCard b={b} /></li>)}
     </ul>
   );
 }

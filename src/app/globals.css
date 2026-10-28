@@ -116,3 +116,40 @@ main { animation: page-in 220ms var(--ease) both; }
 [data-amplify-authenticator] [data-amplify-router] {
   background: transparent;
 }
+/* motion-v2 */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise {
+  animation: rise 500ms var(--ease) both;
+  animation-delay: calc(var(--d, 0) * 70ms);
+}
+
+@media (scripting: enabled) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+}
+
+.route-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 0;
+  opacity: 0;
+  background: var(--green);
+  z-index: 60;
+  pointer-events: none;
+}
+
+a.group:active { transform: scale(0.985); }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .route-bar { display: none; }
+}

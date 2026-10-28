@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { SITE } from "@/lib/site";
+import { Reveal } from "@/components/reveal";
 
 const toc = [
   ["about", "About Teolohiya.site"],
@@ -17,10 +18,10 @@ const toc = [
 
 function Section({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section id={id} className="scroll-mt-8">
+    <Reveal><section id={id} className="scroll-mt-8">
       <h2 className="serif text-3xl tracking-tight">{title}</h2>
       <div className="mt-4 space-y-4 leading-relaxed">{children}</div>
-    </section>
+    </section></Reveal>
   );
 }
 

@@ -30,7 +30,7 @@ export function SellerListings({ ownerId }: { ownerId: string }) {
       <p className="mt-2 text-[var(--muted)]">{books[0].city}, {books[0].province}</p>
       <h2 className="mt-12 mb-4 text-sm text-[var(--muted)]">Listings ({books.length})</h2>
       <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
-        {books.map((b) => <li key={b.id}><BookCard b={b} hideSeller /></li>)}
+        {books.map((b, i) => <li key={b.id} className="rise" style={{ "--d": Math.min(i, 7) } as React.CSSProperties}><BookCard b={b} hideSeller /></li>)}
       </ul>
     </>
   );

@@ -10,13 +10,13 @@ export default function Home() {
 
       <main id="main" className="mx-auto max-w-6xl px-6">
         <section className="pt-14 pb-10">
-          <h1 className="serif max-w-4xl text-balance text-4xl leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
+          <h1 className="rise serif max-w-4xl text-balance text-4xl leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
             A public book listing for Christian books in the Philippines.
           </h1>
-          <p className="mt-6 max-w-md text-lg leading-relaxed">
+          <p style={{ "--d": 1 } as React.CSSProperties} className="rise mt-6 max-w-md text-lg leading-relaxed">
             Find Christian theological books listed by fellow readers, or list one you are ready to pass on.
           </p>
-          <form action="/browse" role="search" className="mt-8 flex max-w-lg border-b border-[var(--ink)]">
+          <form action="/browse" role="search" style={{ "--d": 2 } as React.CSSProperties} className="rise mt-8 flex max-w-lg border-b border-[var(--ink)]">
             <label htmlFor="q" className="sr-only">Search by title or author</label>
             <input
               id="q"
@@ -26,7 +26,7 @@ export default function Home() {
             />
             <button className="px-2 font-medium text-[var(--green)]">Search</button>
           </form>
-          <div className="mt-6 flex flex-wrap items-center gap-6">
+          <div style={{ "--d": 3 } as React.CSSProperties} className="rise mt-6 flex flex-wrap items-center gap-6">
             <Link
               href="/browse"
               className="bg-[var(--green)] px-6 py-3 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e]"
