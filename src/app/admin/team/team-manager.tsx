@@ -42,8 +42,9 @@ export function TeamManager() {
           const t = await fetchTeam();
           if (live) setTeam(t);
         }
-      } catch {
-        if (live) setMsg("Could not load the team.");
+      } catch (err) {
+        console.error("team load failed", err);
+        if (live) setMsg("Could not load the team: " + (err instanceof Error ? err.message : String(err)));
       }
     })();
     return () => { live = false; };

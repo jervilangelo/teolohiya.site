@@ -21,7 +21,8 @@ const cognito = new CognitoIdentityProviderClient({});
 const POOL = process.env.USER_POOL_ID ?? "";
 
 type Event = {
-  info: { fieldName: string };
+  fieldName?: string;
+  info?: { fieldName?: string };
   arguments: Record<string, unknown>;
   identity?: { username?: string; claims?: Record<string, unknown> } | null;
 };
@@ -130,7 +131,7 @@ async function setModerator(event: Event) {
 }
 
 export const handler = async (event: Event) => {
-  switch (event.info.fieldName) {
+  switch (event.info?.fieldName ?? event.fieldName) {
     case "searchUsers": {
       await requireAdmin(event);
       const q = String(event.arguments.query ?? "").trim();
@@ -148,6 +149,6 @@ export const handler = async (event: Event) => {
     case "setModerator":
       return await setModerator(event);
     default:
-      throw new Error("Unknown operation");
+      throw new Error("Unknown operation. Event keys: " + Object.keys(event).join(","));
   }
 };
