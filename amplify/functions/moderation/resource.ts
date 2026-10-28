@@ -4,6 +4,6 @@ export const moderation = defineFunction({
   name: "moderation",
   entry: "./handler.ts",
   resourceGroupName: "data",
-  timeoutSeconds: 30,
+  timeoutSeconds: 60,
   memoryMB: 256,
 });

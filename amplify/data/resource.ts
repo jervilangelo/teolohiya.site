@@ -137,6 +137,33 @@ const schema = a.schema({
     .returns(a.json())
     .authorization((allow) => [allow.groups(["admin", "moderator"])])
     .handler(a.handler.function(moderation)),
+  deleteListingSafe: a
+    .mutation()
+    .arguments({ listingId: a.string().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.authenticated()])
+    .handler(a.handler.function(moderation)),
+
+  withdrawListingSafe: a
+    .mutation()
+    .arguments({ listingId: a.string().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.authenticated()])
+    .handler(a.handler.function(moderation)),
+
+  removeListingSafe: a
+    .mutation()
+    .arguments({ listingId: a.string().required(), reason: a.string().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.groups(["admin", "moderator"])])
+    .handler(a.handler.function(moderation)),
+
+  migrateExistingListings: a
+    .mutation()
+    .arguments({ dryRun: a.boolean() })
+    .returns(a.json())
+    .authorization((allow) => [allow.group("admin")])
+    .handler(a.handler.function(moderation)),
   setModerator: a
     .mutation()
     .arguments({ username: a.string().required(), enable: a.boolean().required() })

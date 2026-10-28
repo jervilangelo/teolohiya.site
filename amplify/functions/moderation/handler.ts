@@ -297,6 +297,121 @@ async function reviewListing(event: Event) {
   return { ok: true, decision: "APPROVE", photos: newPaths.length };
 }
 
+function publicKeys(id: string, paths: string[]) {
+  return paths.filter((p) => !p.includes("..") && (p.startsWith("approved/" + id + "/") || p.startsWith("photos/")));
+}
+
+async function deleteListing(event: Event) {
+  const a = await actor(event, []);
+  const id = String(event.arguments.listingId ?? "");
+  if (!SAFE_NAME.test(id)) throw new Error("Invalid listing");
+  const { data: l } = await db.models.Listing.get({ id });
+  if (!l || !ownsListing(l.owner, a)) throw new Error("Listing not found");
+
+  const live = (await db.models.PublicListing.get({ id })).data;
+  const keys = new Set<string>();
+  for (const p of cleanPaths(l.photoPaths)) {
+    if (p.includes("..")) continue;
+    if (p.startsWith("pending/") || p.startsWith("approved/" + id + "/")) keys.add(p);
+  }
+  for (const p of publicKeys(id, cleanPaths(live?.photoPaths))) keys.add(p);
+
+  if (live) {
+    const r = await db.models.PublicListing.delete({ id });
+    if (r.errors?.length) throw new Error("Could not remove the public listing");
+  }
+  const d = await db.models.Listing.delete({ id });
+  if (d.errors?.length) throw new Error("Could not delete the listing");
+  await deleteKeys(Array.from(keys));
+  await log({ action: "DELETED", listingId: id, a });
+  return { ok: true, photosDeleted: keys.size };
+}
+
+async function withdrawListing(event: Event) {
+  const a = await actor(event, []);
+  const id = String(event.arguments.listingId ?? "");
+  if (!SAFE_NAME.test(id)) throw new Error("Invalid listing");
+  const { data: l } = await db.models.Listing.get({ id });
+  if (!l || !ownsListing(l.owner, a)) throw new Error("Listing not found");
+  if (l.status === "REMOVED") throw new Error("This listing was removed by a moderator");
+
+  const live = (await db.models.PublicListing.get({ id })).data;
+  if (live) {
+    const r = await db.models.PublicListing.delete({ id });
+    if (r.errors?.length) throw new Error("Could not take the listing offline");
+  }
+  const u = await db.models.Listing.update({ id, status: null, rejectionReason: null });
+  if (u.errors?.length) throw new Error("Could not update the listing");
+  await log({ action: "WITHDRAWN", listingId: id, a });
+  return { ok: true, status: "DRAFT" };
+}
+
+async function removeListing(event: Event) {
+  const a = await actor(event, ["admin", "moderator"]);
+  const id = String(event.arguments.listingId ?? "");
+  const reason = String(event.arguments.reason ?? "").trim();
+  if (!SAFE_NAME.test(id)) throw new Error("Invalid listing");
+  if (reason.length < 3 || reason.length > 500) throw new Error("Please give a reason (3 to 500 characters)");
+  const { data: l } = await db.models.Listing.get({ id });
+  if (!l) throw new Error("Listing not found");
+
+  const live = (await db.models.PublicListing.get({ id })).data;
+  if (live) {
+    const r = await db.models.PublicListing.delete({ id });
+    if (r.errors?.length) throw new Error("Could not take the listing offline");
+  }
+  const u = await db.models.Listing.update({
+    id, status: "REMOVED", rejectionReason: reason, reviewedBy: a.username, reviewedAt: now(),
+  });
+  if (u.errors?.length) throw new Error("Could not update the listing");
+  await deleteKeys(publicKeys(id, cleanPaths(live?.photoPaths)));
+  await log({ action: "REMOVED", listingId: id, subjectUserId: ownerPart(l.owner), a, reason });
+  return { ok: true };
+}
+
+async function migrateExisting(event: Event) {
+  const a = await actor(event, ["admin"]);
+  const dryRun = event.arguments.dryRun !== false;
+  const active = await listAll((token) =>
+    db.models.Listing.list({ filter: { status: { eq: "ACTIVE" } }, nextToken: token }), 5000);
+  let migrated = 0;
+  let skipped = 0;
+  const would: string[] = [];
+  const invalid: string[] = [];
+  for (const l of active) {
+    const exists = (await db.models.PublicListing.get({ id: l.id })).data;
+    if (exists) { skipped++; continue; }
+    const sellerId = ownerPart(l.owner);
+    const photos = cleanPaths(l.photoPaths);
+    const ok =
+      sellerId !== "" && !!l.title && !!l.author && !!l.category && !!l.city && !!l.province &&
+      !!l.sellerName && Number.isInteger(l.price) && photos.length > 0 &&
+      photos.every((p) => p.startsWith("photos/") && !p.includes(".."));
+    if (!ok) { invalid.push(l.id); continue; }
+    if (dryRun) { would.push(l.id); continue; }
+    const r = await db.models.PublicListing.create({
+      id: l.id,
+      title: l.title,
+      author: l.author,
+      category: l.category,
+      condition: l.condition,
+      transaction: l.transaction,
+      price: l.price,
+      city: l.city,
+      province: l.province,
+      notes: l.notes,
+      contactLink: l.contactLink,
+      photoPaths: photos,
+      sellerName: l.sellerName,
+      sellerId,
+      publishedAt: l.createdAt ?? now(),
+    });
+    if (r.errors?.length) { invalid.push(l.id); continue; }
+    migrated++;
+    await log({ action: "MIGRATED", listingId: l.id, subjectUserId: sellerId, a, reason: "grandfathered" });
+  }
+  return { dryRun, scanned: active.length, wouldMigrate: would.length, migrated, skipped, invalid };
+}
 async function searchUsers(q: string) {
   const found = new Map<string, UserType>();
   for (const v of Array.from(new Set([q, q.toLowerCase()]))) {
@@ -356,6 +471,14 @@ export const handler = async (event: Event) => {
       return await submitListing(event);
     case "reviewListing":
       return await reviewListing(event);
+    case "deleteListingSafe":
+      return await deleteListing(event);
+    case "withdrawListingSafe":
+      return await withdrawListing(event);
+    case "removeListingSafe":
+      return await removeListing(event);
+    case "migrateExistingListings":
+      return await migrateExisting(event);
     default:
       throw new Error("Unknown operation. Event keys: " + Object.keys(event).join(","));
   }
