@@ -7,6 +7,7 @@ import { peso } from "@/lib/format";
 import { BookDetailSkeleton } from "@/components/skeletons";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { ReportListing } from "@/components/report-listing";
+import { StaffRemove } from "@/components/staff-remove";
 
 export function BookDetail({ id }: { id: string }) {
   const [b, setB] = useState<BookView | null | undefined>(undefined);
@@ -66,6 +67,7 @@ export function BookDetail({ id }: { id: string }) {
                 </a>
               )}
               <ReportListing id={b.id} />
+              <StaffRemove id={b.id} />
             </div>
             <p className="mt-4 max-w-md text-sm text-[var(--muted)]">
               Teolohiya.site doesn&apos;t handle payments or shipping. Meet in public places and read the{" "}

@@ -8,6 +8,7 @@ import { peso } from "@/lib/format";
 import { timeAgo, formatDateTime } from "@/lib/time";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { ReportsPanel } from "@/components/reports-panel";
+import { LivePanel } from "@/components/live-panel";
 import { RowsSkeleton } from "@/components/skeletons";
 
 type Log = {
@@ -20,7 +21,7 @@ type Log = {
   createdAt: string;
 };
 type Data = { me: string; isAdmin: boolean; listings: BookView[]; liveIds: Set<string>; logs: Log[] };
-type Tab = "queue" | "reports" | "history";
+type Tab = "queue" | "live" | "reports" | "history";
 
 const ACTION_LABEL: Record<string, string> = {
   SUBMITTED: "Submitted for review",
@@ -161,6 +162,7 @@ export function ModerationDashboard() {
 
       <div className="mt-10 flex gap-6 border-b border-[var(--ink)]/20 pb-3 text-sm">
         {tabBtn("queue", "Review queue (" + queue.length + ")")}
+        {tabBtn("live", "Live listings")}
         {tabBtn("reports", "Reports")}
         {tabBtn("history", "History")}
       </div>
@@ -262,6 +264,8 @@ export function ModerationDashboard() {
           </ul>
         )
       )}
+
+      {tab === "live" && <LivePanel />}
 
       {tab === "reports" && <ReportsPanel />}
 
