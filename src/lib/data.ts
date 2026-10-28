@@ -1,8 +1,8 @@
-﻿import "@/components/amplify-provider";
+import "@/components/amplify-provider";
 import { generateClient } from "aws-amplify/data";
 import { getCurrentUser } from "aws-amplify/auth";
 import type { Schema } from "../../amplify/data/resource";
-import type { ListingRow } from "./listing";
+import type { PublicRow } from "./listing";
 
 export const client = generateClient<Schema>();
 
@@ -15,16 +15,12 @@ export async function readMode(): Promise<"userPool" | "identityPool"> {
   }
 }
 
-export async function fetchActiveListings(): Promise<ListingRow[]> {
+export async function fetchPublicListings(): Promise<PublicRow[]> {
   const authMode = await readMode();
-  const out: ListingRow[] = [];
+  const out: PublicRow[] = [];
   let nextToken: string | null | undefined;
   do {
-    const res = await client.models.Listing.list({
-      authMode,
-      filter: { status: { eq: "ACTIVE" } },
-      nextToken,
-    });
+    const res = await client.models.PublicListing.list({ authMode, nextToken });
     out.push(...res.data);
     nextToken = res.nextToken;
   } while (nextToken);

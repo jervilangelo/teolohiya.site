@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { fetchActiveListings } from "@/lib/data";
-import { toBook, type BookView } from "@/lib/listing";
+import { fetchPublicListings } from "@/lib/data";
+import { toPublicBook, type BookView } from "@/lib/listing";
 import { BookCard } from "./book-card";
 import { CardGridSkeleton } from "./skeletons";
 
@@ -11,8 +11,8 @@ export function RecentListings() {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetchActiveListings()
-      .then((r) => setBooks(r.map(toBook).sort((a, b) => b.posted.localeCompare(a.posted)).slice(0, 8)))
+    fetchPublicListings()
+      .then((r) => setBooks(r.map(toPublicBook).sort((a, b) => b.postedAt.localeCompare(a.postedAt)).slice(0, 8)))
       .catch(() => setFailed(true));
   }, []);
 
