@@ -2,6 +2,7 @@ import type { Schema } from "../../amplify/data/resource";
 import type { Book, Condition, Transaction } from "./sample-data";
 
 export type ListingRow = Schema["Listing"]["type"];
+export type PublicRow = Schema["PublicListing"]["type"];
 type CondEnum = NonNullable<ListingRow["condition"]>;
 type TransEnum = NonNullable<ListingRow["transaction"]>;
 
@@ -22,8 +23,20 @@ const TRANSACTION_LABEL: Record<TransEnum, Transaction> = {
 
 const COLORS = ["#6B2D2A", "#1F2F4A", "#2F4B3C", "#8A6A2F", "#4A4F2A", "#24221E", "#7A5A3A", "#3A4A5A"];
 const colorFor = (s: string) => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
+const cleanPaths = (list: (string | null)[] | null | undefined) =>
+  (list ?? []).filter((p): p is string => typeof p === "string" && p.length > 0);
 
-export type BookView = Book & { sellerName: string; contactLink: string; photoPaths: string[]; postedAt: string };
+export type BookView = Book & {
+  sellerName: string;
+  contactLink: string;
+  photoPaths: string[];
+  postedAt: string;
+  owner?: string | null;
+  status?: ListingRow["status"];
+  rejectionReason?: string | null;
+  submittedAt?: string | null;
+  updatedAt?: string;
+};
 
 export function toBook(l: ListingRow): BookView {
   return {
@@ -43,7 +56,35 @@ export function toBook(l: ListingRow): BookView {
     postedAt: l.createdAt ?? "",
     sellerName: l.sellerName,
     contactLink: l.contactLink ?? "",
-    photoPaths: (l.photoPaths ?? []).filter((p): p is string => !!p),
+    photoPaths: cleanPaths(l.photoPaths),
+    owner: l.owner,
+    status: l.status,
+    rejectionReason: l.rejectionReason,
+    submittedAt: l.submittedAt,
+    updatedAt: l.updatedAt,
+  };
+}
+
+export function toPublicBook(p: PublicRow): BookView {
+  const when = p.publishedAt ?? p.createdAt ?? "";
+  return {
+    id: p.id,
+    title: p.title,
+    author: p.author,
+    price: p.price,
+    condition: CONDITION_LABEL[p.condition ?? "GOOD"],
+    city: p.city,
+    province: p.province,
+    category: p.category,
+    transaction: TRANSACTION_LABEL[p.transaction ?? "BOTH"],
+    notes: p.notes ?? "",
+    sellerId: p.sellerId,
+    color: colorFor(p.title),
+    posted: when.slice(0, 10),
+    postedAt: when,
+    sellerName: p.sellerName,
+    contactLink: p.contactLink ?? "",
+    photoPaths: cleanPaths(p.photoPaths),
   };
 }
 

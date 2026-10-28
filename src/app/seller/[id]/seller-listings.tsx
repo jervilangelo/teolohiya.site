@@ -1,21 +1,29 @@
 "use client";
 import { useEffect, useState } from "react";
-import { fetchActiveListings } from "@/lib/data";
-import { toBook, type BookView } from "@/lib/listing";
+import { fetchPublicListings } from "@/lib/data";
+import { toPublicBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 
 export function SellerListings({ ownerId }: { ownerId: string }) {
   const [books, setBooks] = useState<BookView[] | null>(null);
+  const sellerId = ownerId.split("::")[0];
 
   useEffect(() => {
-    fetchActiveListings()
-      .then((r) => setBooks(r.filter((l) => l.owner === ownerId).map(toBook)))
+    fetchPublicListings()
+      .then((r) =>
+        setBooks(
+          r
+            .filter((l) => l.sellerId === sellerId)
+            .map(toPublicBook)
+            .sort((a, b) => b.postedAt.localeCompare(a.postedAt))
+        )
+      )
       .catch(() => setBooks([]));
-  }, [ownerId]);
+  }, [sellerId]);
 
   if (books === null) return <CardGridSkeleton count={4} />;
-  if (books.length === 0) return <p className="py-10">This seller has no active listings.</p>;
+  if (books.length === 0) return <p className="py-10">This seller has no listings right now.</p>;
   return (
     <>
       <h1 className="serif text-5xl tracking-tight">{books[0].sellerName}</h1>

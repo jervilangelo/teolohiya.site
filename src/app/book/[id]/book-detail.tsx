@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { client, readMode } from "@/lib/data";
-import { toBook, safeUrl, type BookView } from "@/lib/listing";
+import { toPublicBook, safeUrl, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 import { BookDetailSkeleton } from "@/components/skeletons";
 import { PhotoGallery } from "@/components/photo-gallery";
@@ -15,8 +15,8 @@ export function BookDetail({ id }: { id: string }) {
     (async () => {
       try {
         const authMode = await readMode();
-        const { data } = await client.models.Listing.get({ id }, { authMode });
-        setB(data && data.status !== "REMOVED" ? toBook(data) : null);
+        const { data } = await client.models.PublicListing.get({ id }, { authMode });
+        setB(data ? toPublicBook(data) : null);
       } catch {
         setB(null);
       }
@@ -28,7 +28,7 @@ export function BookDetail({ id }: { id: string }) {
     return (
       <div className="py-16">
         <p className="serif text-3xl">This listing isn&apos;t available.</p>
-        <p className="mt-2 text-[var(--muted)]">It may have been sold or removed.</p>
+        <p className="mt-2 text-[var(--muted)]">It may be waiting for review, or it may have been sold or removed.</p>
         <Link href="/browse" className="mt-4 inline-block underline underline-offset-4">Browse other books</Link>
       </div>
     );

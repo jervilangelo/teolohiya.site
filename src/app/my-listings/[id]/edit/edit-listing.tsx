@@ -13,7 +13,25 @@ export function EditListing({ id }: { id: string }) {
       .catch(() => setB(null));
   }, [id]);
 
-  if (b === undefined) return <p className="py-10">Loading…</p>;
+  if (b === undefined) return <p className="py-10">Loading...</p>;
   if (b === null) return <p className="py-10">Listing not found.</p>;
-  return <SellForm initial={b} />;
+  if (b.status === "REMOVED") {
+    return (
+      <div className="py-10">
+        <p className="serif text-2xl">This listing was removed by a moderator.</p>
+        {b.rejectionReason && <p className="mt-2">Reason: {b.rejectionReason}</p>}
+        <p className="mt-2 text-[var(--muted)]">It can&apos;t be edited. You can delete it from My listings.</p>
+      </div>
+    );
+  }
+  return (
+    <>
+      {b.status === "REJECTED" && b.rejectionReason && (
+        <p role="note" className="mt-6 border border-[var(--ink)]/30 p-3 text-sm">
+          A reviewer asked for changes: {b.rejectionReason}
+        </p>
+      )}
+      <SellForm initial={b} />
+    </>
+  );
 }

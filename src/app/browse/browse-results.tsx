@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { fetchActiveListings } from "@/lib/data";
-import { toBook, type BookView } from "@/lib/listing";
+import { fetchPublicListings } from "@/lib/data";
+import { toPublicBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 
@@ -13,8 +13,8 @@ export function BrowseResults(f: Filters) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
-    fetchActiveListings()
-      .then((r) => setBooks(r.map(toBook).sort((a, b) => b.posted.localeCompare(a.posted))))
+    fetchPublicListings()
+      .then((r) => setBooks(r.map(toPublicBook).sort((a, b) => b.postedAt.localeCompare(a.postedAt))))
       .catch(() => setFailed(true));
   }, []);
 

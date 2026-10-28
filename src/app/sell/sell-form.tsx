@@ -55,21 +55,26 @@ export function SellForm({ initial }: { initial?: BookView }) {
       };
       let id: string | undefined;
       let failed = false;
-      let detail = "";
       if (initial) {
         const r = await client.models.Listing.update({ id: initial.id, ...base }, { authMode: "userPool" });
         failed = !!r.errors || !r.data;
-        if (r.errors) detail = r.errors.map((x) => x.message).join("; ");
         id = r.data?.id;
       } else {
-        const r = await client.models.Listing.create({ ...base, status: "ACTIVE" }, { authMode: "userPool" });
+        const r = await client.models.Listing.create(base, { authMode: "userPool" });
         failed = !!r.errors || !r.data;
-        if (r.errors) detail = r.errors.map((x) => x.message).join("; ");
         id = r.data?.id;
       }
-      if (failed || !id) throw new Error("save failed" + (detail ? ": " + detail : ""));
-      if (initial) await deletePhotos(initial.photoPaths.filter((p) => !kept.includes(p)));
-      router.push(`/book/${id}`);
+      if (failed || !id) throw new Error("save failed");
+
+      if (initial) {
+        await deletePhotos(initial.photoPaths.filter((p) => !kept.includes(p) && p.startsWith("pending/")));
+      }
+
+      setProgress("Submitting for review...");
+      const sub = await client.mutations.submitListing({ listingId: id }, { authMode: "userPool" });
+      const msg = sub.errors?.[0]?.message ?? "";
+      if (msg && !msg.includes("already waiting")) console.error("submit failed:", msg);
+      router.push("/my-listings");
     } catch (err) {
       console.error("Save failed:", err);
       await deletePhotos(uploaded);
@@ -125,8 +130,12 @@ export function SellForm({ initial }: { initial?: BookView }) {
         <p className="mt-1 text-xs text-[var(--muted)]">Photos are resized in your browser, and location data in them is removed.</p>
       </div>
       <div className="md:col-span-2">
+        <p className="mb-3 max-w-xl text-sm text-[var(--muted)]">
+          New and edited listings are reviewed by our team before they appear publicly.
+          {initial ? " If your listing is already live, the current version stays visible while your changes are reviewed." : ""}
+        </p>
         <button disabled={busy} className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e] disabled:opacity-60">
-          {busy ? progress || "Saving..." : initial ? "Save changes" : "Post listing"}
+          {busy ? progress || "Saving..." : initial ? "Save and submit for review" : "Submit for review"}
         </button>
         {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
       </div>
