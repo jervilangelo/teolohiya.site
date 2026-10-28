@@ -1,4 +1,5 @@
 import { type ClientSchema, a, defineData } from "@aws-amplify/backend";
+import { moderation } from "../functions/moderation/resource";
 
 const schema = a.schema({
   Listing: a
@@ -104,7 +105,28 @@ const schema = a.schema({
       allow.group("admin"),
       allow.group("moderator").to(["read", "update"]),
     ]),
-});
+  searchUsers: a
+    .query()
+    .arguments({ query: a.string().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.group("admin")])
+    .handler(a.handler.function(moderation)),
+
+  listTeam: a
+    .query()
+    .arguments({ scope: a.string() })
+    .returns(a.json())
+    .authorization((allow) => [allow.group("admin")])
+    .handler(a.handler.function(moderation)),
+
+  setModerator: a
+    .mutation()
+    .arguments({ username: a.string().required(), enable: a.boolean().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.group("admin")])
+    .handler(a.handler.function(moderation)),
+})
+  .authorization((allow) => [allow.resource(moderation)]);
 
 export type Schema = ClientSchema<typeof schema>;
 
