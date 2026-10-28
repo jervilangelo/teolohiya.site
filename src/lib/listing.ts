@@ -1,4 +1,4 @@
-﻿import type { Schema } from "../../amplify/data/resource";
+import type { Schema } from "../../amplify/data/resource";
 import type { Book, Condition, Transaction } from "./sample-data";
 
 export type ListingRow = Schema["Listing"]["type"];
@@ -23,7 +23,7 @@ const TRANSACTION_LABEL: Record<TransEnum, Transaction> = {
 const COLORS = ["#6B2D2A", "#1F2F4A", "#2F4B3C", "#8A6A2F", "#4A4F2A", "#24221E", "#7A5A3A", "#3A4A5A"];
 const colorFor = (s: string) => COLORS[[...s].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 
-export type BookView = Book & { sellerName: string; contactLink: string; photoPaths: string[] };
+export type BookView = Book & { sellerName: string; contactLink: string; photoPaths: string[]; postedAt: string };
 
 export function toBook(l: ListingRow): BookView {
   return {
@@ -40,6 +40,7 @@ export function toBook(l: ListingRow): BookView {
     sellerId: l.owner ?? "",
     color: colorFor(l.title),
     posted: (l.createdAt ?? "").slice(0, 10),
+    postedAt: l.createdAt ?? "",
     sellerName: l.sellerName,
     contactLink: l.contactLink ?? "",
     photoPaths: (l.photoPaths ?? []).filter((p): p is string => !!p),

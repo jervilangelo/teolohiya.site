@@ -139,8 +139,7 @@ export default function Guidelines() {
               <p>
                 Teolohiya.site exists to encourage sound biblical teaching and faithful Christian reading. For that
                 reason we may remove a listing when the book&apos;s central message clearly promotes teaching contrary
-                to the historic Christian faith, such as the prosperity gospel, which teaches that faith, giving, or
-                confession guarantees wealth or health.
+                to the historic Christian faith.
               </p>
               <p>We want to apply this carefully and fairly:</p>
               <List items={[

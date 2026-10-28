@@ -1,10 +1,15 @@
 import Link from "next/link";
 import type { Book } from "@/lib/sample-data";
 import { peso } from "@/lib/format";
+import { timeAgo, formatDateTime } from "@/lib/time";
 import { Photo } from "./photo";
 
-export function BookCard({ b }: { b: Book & { photoPaths?: string[] } }) {
+type CardBook = Book & { photoPaths?: string[]; sellerName?: string; postedAt?: string };
+
+export function BookCard({ b, hideSeller = false }: { b: CardBook; hideSeller?: boolean }) {
   const cover = b.photoPaths?.[0];
+  const ago = b.postedAt ? timeAgo(b.postedAt) : "";
+  const seller = hideSeller ? "" : (b.sellerName ?? "");
   return (
     <Link
       href={`/book/${b.id}`}
@@ -29,6 +34,16 @@ export function BookCard({ b }: { b: Book & { photoPaths?: string[] } }) {
         <span>{b.condition}</span>
         <span>{b.city}</span>
       </div>
+      {(seller || ago) && (
+        <div className="mt-1 flex gap-3 text-xs text-[var(--muted)]">
+          {seller && <span className="min-w-0 truncate">{seller}</span>}
+          {ago && (
+            <time dateTime={b.postedAt} title={formatDateTime(b.postedAt ?? "")} className="ml-auto shrink-0">
+              {ago}
+            </time>
+          )}
+        </div>
+      )}
     </Link>
   );
 }
