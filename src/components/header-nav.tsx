@@ -6,17 +6,14 @@ import { AuthNav } from "./auth-nav";
 import { NavLink } from "./nav-link";
 
 export function HeaderNav() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-
-  useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
+  const [openFor, setOpenFor] = useState<string | null>(null);
+  const open = openFor === pathname;
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") setOpenFor(null);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -26,7 +23,7 @@ export function HeaderNav() {
     <>
       <button
         type="button"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setOpenFor(open ? null : pathname)}
         aria-expanded={open}
         aria-controls="site-nav"
         aria-label={open ? "Close menu" : "Open menu"}

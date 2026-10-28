@@ -1,47 +1,54 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { fetchAuthSession } from "aws-amplify/auth";
 import { client } from "@/lib/data";
 
 type Row = { id: string; targetId: string; reason: string; title: string };
 
+async function loadReports(): Promise<{ allowed: boolean; rows: Row[] }> {
+  const s = await fetchAuthSession();
+  const g = s.tokens?.accessToken.payload["cognito:groups"];
+  if (!(Array.isArray(g) && g.includes("admin"))) return { allowed: false, rows: [] };
+
+  const reports = await client.models.Report.list({
+    authMode: "userPool",
+    filter: { status: { eq: "OPEN" } },
+  });
+  const rows: Row[] = [];
+  for (const r of reports.data) {
+    const l =
+      r.targetType === "LISTING"
+        ? (await client.models.Listing.get({ id: r.targetId }, { authMode: "userPool" })).data
+        : null;
+    rows.push({
+      id: r.id,
+      targetId: r.targetId,
+      reason: r.reason,
+      title: l ? l.title + " (seller: " + l.sellerName + ", " + (l.status ?? "ACTIVE") + ")" : "(listing not found)",
+    });
+  }
+  return { allowed: true, rows };
+}
+
 export function AdminReports() {
   const [allowed, setAllowed] = useState<boolean | null>(null);
   const [rows, setRows] = useState<Row[]>([]);
   const [msg, setMsg] = useState("");
 
-  const load = useCallback(async () => {
-    try {
-      const s = await fetchAuthSession();
-      const g = s.tokens?.accessToken.payload["cognito:groups"];
-      const ok = Array.isArray(g) && g.includes("admin");
-      setAllowed(ok);
-      if (!ok) return;
-      const reports = await client.models.Report.list({
-        authMode: "userPool",
-        filter: { status: { eq: "OPEN" } },
+  useEffect(() => {
+    let live = true;
+    loadReports()
+      .then((r) => {
+        if (!live) return;
+        setAllowed(r.allowed);
+        setRows(r.rows);
+      })
+      .catch(() => {
+        if (live) setMsg("Could not load reports.");
       });
-      const out: Row[] = [];
-      for (const r of reports.data) {
-        const l =
-          r.targetType === "LISTING"
-            ? (await client.models.Listing.get({ id: r.targetId }, { authMode: "userPool" })).data
-            : null;
-        out.push({
-          id: r.id,
-          targetId: r.targetId,
-          reason: r.reason,
-          title: l ? l.title + " (seller: " + l.sellerName + ", " + (l.status ?? "ACTIVE") + ")" : "(listing not found)",
-        });
-      }
-      setRows(out);
-    } catch {
-      setMsg("Could not load reports.");
-    }
+    return () => { live = false; };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   async function resolve(r: Row, removeListing: boolean) {
     setMsg("");
@@ -56,7 +63,9 @@ export function AdminReports() {
     }
   }
 
-  if (allowed === null) return <p className="py-10">Loading...</p>;
+  if (allowed === null) {
+    return msg ? <p role="alert" className="py-10">{msg}</p> : <p className="py-10">Loading...</p>;
+  }
   if (!allowed) return <p className="py-10">You are not authorized to view this page.</p>;
 
   return (

@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { getCurrentUser } from "aws-amplify/auth";
 import { client } from "@/lib/data";
@@ -12,23 +12,25 @@ export function MyListings() {
   const [rows, setRows] = useState<BookView[] | null>(null);
   const [error, setError] = useState("");
 
-  const load = useCallback(async () => {
-    try {
-      const { userId } = await getCurrentUser();
-      const out: BookView[] = [];
-      let nextToken: string | null | undefined;
-      do {
-        const res = await client.models.Listing.list({ authMode: "userPool", nextToken });
-        out.push(...res.data.filter((l) => l.owner?.startsWith(userId)).map(toBook));
-        nextToken = res.nextToken;
-      } while (nextToken);
-      setRows(out.sort((a, b) => b.posted.localeCompare(a.posted)));
-    } catch {
-      setError("Couldn't load your listings. Please refresh.");
-    }
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const { userId } = await getCurrentUser();
+        const out: BookView[] = [];
+        let nextToken: string | null | undefined;
+        do {
+          const res = await client.models.Listing.list({ authMode: "userPool", nextToken });
+          out.push(...res.data.filter((l) => l.owner?.startsWith(userId)).map(toBook));
+          nextToken = res.nextToken;
+        } while (nextToken);
+        if (live) setRows(out.sort((a, b) => b.posted.localeCompare(a.posted)));
+      } catch {
+        if (live) setError("Couldn't load your listings. Please refresh.");
+      }
+    })();
+    return () => { live = false; };
   }, []);
-
-  useEffect(() => { load(); }, [load]);
 
   async function remove(id: string, title: string) {
     if (!confirm(`Delete "${title}"? This can't be undone.`)) return;
@@ -45,15 +47,22 @@ export function MyListings() {
   if (error) return <p role="alert" className="py-10">{error}</p>;
   if (rows === null) return <RowsSkeleton />;
   if (rows.length === 0)
-    return <p className="py-10">You have no listings yet. <Link href="/sell" className="underline underline-offset-4">List your first book.</Link></p>;
+    return (
+      <div className="fade-in py-10">
+        <p className="serif text-2xl">You have no listings yet.</p>
+        <Link href="/sell" className="mt-3 inline-block underline underline-offset-4">List your first book</Link>
+      </div>
+    );
 
   return (
-    <ul className="mt-6 divide-y divide-[var(--ink)]/15 border-y border-[var(--ink)]/15">
+    <ul className="fade-in mt-6 divide-y divide-[var(--ink)]/15 border-y border-[var(--ink)]/15">
       {rows.map((b) => (
         <li key={b.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
           <div>
             <p className="serif text-xl">{b.title}</p>
-            <p className="text-sm text-[var(--muted)]">{b.author} · {peso(b.price)} · {b.condition} · {b.city}</p>
+            <p className="text-sm text-[var(--muted)]">
+              {b.author} &middot; {peso(b.price)} &middot; {b.condition} &middot; {b.city}
+            </p>
           </div>
           <div className="flex gap-5 text-sm">
             <Link href={`/book/${b.id}`} className="underline-offset-4 hover:underline">View</Link>

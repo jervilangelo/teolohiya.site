@@ -2,6 +2,8 @@
 import { useEffect, useState } from "react";
 import { getUrl } from "aws-amplify/storage";
 
+type Result = { path: string; src?: string; failed?: boolean };
+
 export function Photo({
   path,
   alt,
@@ -13,22 +15,20 @@ export function Photo({
   className?: string;
   eager?: boolean;
 }) {
-  const [src, setSrc] = useState("");
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [result, setResult] = useState<Result | null>(null);
+  const [loadedSrc, setLoadedSrc] = useState("");
 
   useEffect(() => {
     let live = true;
-    setSrc("");
-    setLoaded(false);
-    setFailed(false);
     getUrl({ path, options: { expiresIn: 3600 } })
-      .then((r) => { if (live) setSrc(r.url.toString()); })
-      .catch(() => { if (live) setFailed(true); });
+      .then((r) => { if (live) setResult({ path, src: r.url.toString() }); })
+      .catch(() => { if (live) setResult({ path, failed: true }); });
     return () => { live = false; };
   }, [path]);
 
-  if (failed) {
+  const current = result && result.path === path ? result : null;
+
+  if (current?.failed) {
     return (
       <div
         role="img"
@@ -39,7 +39,8 @@ export function Photo({
       </div>
     );
   }
-  if (!src) return null;
+  if (!current?.src) return null;
+  const src = current.src;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -47,9 +48,9 @@ export function Photo({
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
-      className={`${className ?? ""} transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`}
+      onLoad={() => setLoadedSrc(src)}
+      onError={() => setResult({ path, failed: true })}
+      className={`${className ?? ""} transition-opacity duration-300 ${loadedSrc === src ? "opacity-100" : "opacity-0"}`}
     />
   );
 }
