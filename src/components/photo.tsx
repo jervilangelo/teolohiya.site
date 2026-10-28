@@ -2,7 +2,17 @@
 import { useEffect, useState } from "react";
 import { getUrl } from "aws-amplify/storage";
 
-export function Photo({ path, alt, className }: { path: string; alt: string; className?: string }) {
+export function Photo({
+  path,
+  alt,
+  className,
+  eager = false,
+}: {
+  path: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+}) {
   const [src, setSrc] = useState("");
   const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -35,7 +45,7 @@ export function Photo({ path, alt, className }: { path: string; alt: string; cla
     <img
       src={src}
       alt={alt}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       onLoad={() => setLoaded(true)}
       onError={() => setFailed(true)}

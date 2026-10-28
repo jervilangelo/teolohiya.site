@@ -1,7 +1,6 @@
 "use client";
-import { Authenticator } from "@aws-amplify/ui-react";
-import "@aws-amplify/ui-react/styles.css";
+import { BrandedAuthenticator } from "./branded-authenticator";
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
-  return <Authenticator>{children}</Authenticator>;
+  return <BrandedAuthenticator>{children}</BrandedAuthenticator>;
 }

@@ -69,3 +69,50 @@ main { animation: page-in 220ms var(--ease) both; }
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }
+/* amplify-theme */
+[data-amplify-authenticator][data-amplify-authenticator] {
+  --amplify-colors-font-primary: var(--ink);
+  --amplify-colors-font-secondary: var(--muted);
+  --amplify-colors-font-interactive: var(--green);
+  --amplify-colors-background-primary: transparent;
+  --amplify-colors-background-secondary: transparent;
+  --amplify-colors-border-primary: rgba(36, 34, 30, 0.3);
+  --amplify-colors-border-focus: var(--green);
+  --amplify-colors-brand-primary-10: #eef2ef;
+  --amplify-colors-brand-primary-20: #dbe5de;
+  --amplify-colors-brand-primary-40: #9db2a5;
+  --amplify-colors-brand-primary-60: #5d7d6b;
+  --amplify-colors-brand-primary-80: #2f4b3c;
+  --amplify-colors-brand-primary-90: #2f4b3c;
+  --amplify-colors-brand-primary-100: #243a2e;
+  --amplify-components-button-primary-background-color: var(--green);
+  --amplify-components-button-primary-hover-background-color: #243a2e;
+  --amplify-components-button-primary-focus-background-color: #243a2e;
+  --amplify-components-button-primary-active-background-color: #243a2e;
+  --amplify-components-button-link-color: var(--green);
+  --amplify-components-tabs-item-active-color: var(--green);
+  --amplify-components-tabs-item-active-border-color: var(--green);
+  --amplify-components-tabs-item-hover-color: var(--green);
+  --amplify-components-tabs-item-focus-color: var(--green);
+  --amplify-components-fieldcontrol-focus-border-color: var(--green);
+  --amplify-components-fieldcontrol-focus-box-shadow: none;
+  --amplify-components-authenticator-router-box-shadow: none;
+  --amplify-components-authenticator-router-border-width: 0;
+  --amplify-radii-small: 0;
+  --amplify-radii-medium: 0;
+  --amplify-radii-large: 0;
+  --amplify-fonts-default-variable: var(--font-sans), system-ui, sans-serif;
+  --amplify-fonts-default-static: var(--font-sans), system-ui, sans-serif;
+}
+
+[data-amplify-authenticator] .amplify-button,
+[data-amplify-authenticator] .amplify-input,
+[data-amplify-authenticator] .amplify-select {
+  min-height: 2.75rem;
+}
+[data-amplify-authenticator] .amplify-button {
+  transition: background-color 150ms var(--ease), opacity 150ms var(--ease);
+}
+[data-amplify-authenticator] [data-amplify-router] {
+  background: transparent;
+}

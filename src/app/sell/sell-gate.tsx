@@ -1,8 +1,11 @@
-﻿"use client";
-import { Authenticator } from "@aws-amplify/ui-react";
-import "@aws-amplify/ui-react/styles.css";
+"use client";
+import { BrandedAuthenticator } from "@/components/branded-authenticator";
 import { SellForm } from "./sell-form";
 
 export function SellGate() {
-  return <Authenticator><SellForm /></Authenticator>;
+  return (
+    <BrandedAuthenticator>
+      <SellForm />
+    </BrandedAuthenticator>
+  );
 }
