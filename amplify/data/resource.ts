@@ -119,6 +119,24 @@ const schema = a.schema({
     .authorization((allow) => [allow.group("admin")])
     .handler(a.handler.function(moderation)),
 
+  submitListing: a
+    .mutation()
+    .arguments({ listingId: a.string().required() })
+    .returns(a.json())
+    .authorization((allow) => [allow.authenticated()])
+    .handler(a.handler.function(moderation)),
+
+  reviewListing: a
+    .mutation()
+    .arguments({
+      listingId: a.string().required(),
+      decision: a.string().required(),
+      reason: a.string(),
+      seenUpdatedAt: a.string().required(),
+    })
+    .returns(a.json())
+    .authorization((allow) => [allow.groups(["admin", "moderator"])])
+    .handler(a.handler.function(moderation)),
   setModerator: a
     .mutation()
     .arguments({ username: a.string().required(), enable: a.boolean().required() })

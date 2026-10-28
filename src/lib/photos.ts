@@ -32,7 +32,7 @@ export async function uploadPhoto(file: File): Promise<string> {
   const blob = await resize(file);
   const name = `${crypto.randomUUID()}.jpg`;
   const { path } = await uploadData({
-    path: ({ identityId }) => `photos/${identityId}/${name}`,
+    path: ({ identityId }) => `pending/${identityId}/${name}`,
     data: blob,
     options: { contentType: "image/jpeg" },
   }).result;
