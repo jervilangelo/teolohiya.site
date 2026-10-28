@@ -6,6 +6,7 @@ import { client } from "@/lib/data";
 import { deletePhotos } from "@/lib/photos";
 import { toBook, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
+import { RowsSkeleton } from "@/components/skeletons";
 
 export function MyListings() {
   const [rows, setRows] = useState<BookView[] | null>(null);
@@ -42,7 +43,7 @@ export function MyListings() {
   }
 
   if (error) return <p role="alert" className="py-10">{error}</p>;
-  if (rows === null) return <p className="py-10">Loading…</p>;
+  if (rows === null) return <RowsSkeleton />;
   if (rows.length === 0)
     return <p className="py-10">You have no listings yet. <Link href="/sell" className="underline underline-offset-4">List your first book.</Link></p>;
 

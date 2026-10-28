@@ -5,6 +5,7 @@ import { client, readMode } from "@/lib/data";
 import { toBook, safeUrl, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 import { Photo } from "@/components/photo";
+import { BookDetailSkeleton } from "@/components/skeletons";
 import { ReportListing } from "@/components/report-listing";
 
 export function BookDetail({ id }: { id: string }) {
@@ -23,7 +24,7 @@ export function BookDetail({ id }: { id: string }) {
     })();
   }, [id]);
 
-  if (b === undefined) return <p className="py-20">Loading&hellip;</p>;
+  if (b === undefined) return <BookDetailSkeleton />;
   if (b === null) return <p className="py-20">This listing isn&apos;t available.</p>;
   const contact = safeUrl(b.contactLink);
   const current = b.photoPaths[active];

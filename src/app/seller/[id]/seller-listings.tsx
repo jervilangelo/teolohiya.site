@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { fetchActiveListings } from "@/lib/data";
 import { toBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
+import { CardGridSkeleton } from "@/components/skeletons";
 
 export function SellerListings({ ownerId }: { ownerId: string }) {
   const [books, setBooks] = useState<BookView[] | null>(null);
@@ -13,7 +14,7 @@ export function SellerListings({ ownerId }: { ownerId: string }) {
       .catch(() => setBooks([]));
   }, [ownerId]);
 
-  if (books === null) return <p className="py-10">Loading…</p>;
+  if (books === null) return <CardGridSkeleton count={4} />;
   if (books.length === 0) return <p className="py-10">This seller has no active listings.</p>;
   return (
     <>

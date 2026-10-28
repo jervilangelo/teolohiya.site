@@ -5,7 +5,10 @@
   --ink: #24221e;
   --green: #2f4b3c;
   --muted: #5f5a4e;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+html { scroll-behavior: smooth; }
 
 body {
   background: var(--cream);
@@ -15,6 +18,54 @@ body {
 
 .serif { font-family: var(--font-serif), Georgia, serif; }
 
+:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+footer :focus-visible { outline-color: #8fb39c; }
+input:focus-visible, select:focus-visible, textarea:focus-visible { outline-offset: 0; }
+
+input, select, textarea { transition: border-color 150ms var(--ease); }
+
+button:not(:disabled):active,
+a[class*="bg-[var(--green)]"]:active { transform: translateY(1px); }
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+main { animation: page-in 220ms var(--ease) both; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fade-in 250ms var(--ease) both; }
+
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+.skeleton {
+  background-color: rgba(36, 34, 30, 0.08);
+  background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.menu-in { animation: menu-in 200ms var(--ease); }
+
+@media (max-width: 767px) {
+  .site-nav > a,
+  .site-nav > button {
+    display: block;
+    padding-block: 0.75rem;
+    text-align: left;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
 }

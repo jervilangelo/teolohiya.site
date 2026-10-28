@@ -1,8 +1,10 @@
-﻿"use client";
+"use client";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { fetchActiveListings } from "@/lib/data";
 import { toBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
+import { CardGridSkeleton } from "@/components/skeletons";
 
 type Filters = { q: string; category: string; condition: string; location: string; min: number; max: number };
 
@@ -16,8 +18,28 @@ export function BrowseResults(f: Filters) {
       .catch(() => setFailed(true));
   }, []);
 
-  if (failed) return <p className="py-16">Couldn&apos;t load books. Please refresh.</p>;
-  if (books === null) return <p className="py-16">Loading…</p>;
+  const chips = [
+    f.q && "Search: " + f.q,
+    f.category && "Category: " + f.category,
+    f.condition && "Condition: " + f.condition,
+    f.location && "Place: " + f.location,
+    f.min > 0 && "From \u20B1" + f.min,
+    f.max > 0 && "Up to \u20B1" + f.max,
+  ].filter((c): c is string => typeof c === "string" && c.length > 0);
+
+  if (failed)
+    return (
+      <div role="alert" className="py-16">
+        <p>We could not load the books right now.</p>
+        <button onClick={() => window.location.reload()} className="mt-3 underline underline-offset-4">Try again</button>
+      </div>
+    );
+  if (books === null)
+    return (
+      <div className="mt-8">
+        <CardGridSkeleton count={8} />
+      </div>
+    );
 
   const q = f.q.toLowerCase();
   const loc = f.location.toLowerCase();
@@ -30,15 +52,33 @@ export function BrowseResults(f: Filters) {
   );
 
   return (
-    <>
-      <p className="mt-8 mb-4 text-sm text-[var(--muted)]">{results.length} {results.length === 1 ? "book" : "books"}</p>
+    <div className="fade-in">
+      {chips.length > 0 && (
+        <div className="mt-6 flex flex-wrap items-center gap-3 text-xs">
+          <ul aria-label="Active filters" className="flex flex-wrap gap-2">
+            {chips.map((c) => (
+              <li key={c} className="border border-[var(--ink)]/30 px-2 py-1">{c}</li>
+            ))}
+          </ul>
+          <Link href="/browse" className="underline underline-offset-4">Clear all</Link>
+        </div>
+      )}
+      <p aria-live="polite" className="mt-6 mb-4 text-sm text-[var(--muted)]">
+        {results.length} {results.length === 1 ? "book" : "books"}
+      </p>
       {results.length === 0 ? (
-        <p className="py-16">No books match those filters. Try clearing one.</p>
+        <div className="py-12">
+          <p className="serif text-2xl">No books match those filters.</p>
+          <p className="mt-2 text-[var(--muted)]">Try a shorter search, or clear a filter.</p>
+          {chips.length > 0 && (
+            <Link href="/browse" className="mt-4 inline-block underline underline-offset-4">Clear all filters</Link>
+          )}
+        </div>
       ) : (
         <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
           {results.map((b) => <li key={b.id}><BookCard b={b} /></li>)}
         </ul>
       )}
-    </>
+    </div>
   );
 }

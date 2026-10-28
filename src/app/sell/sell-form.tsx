@@ -13,6 +13,7 @@ export function SellForm({ initial }: { initial?: BookView }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [progress, setProgress] = useState("");
   const [kept, setKept] = useState<string[]>(initial?.photoPaths ?? []);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -32,7 +33,11 @@ export function SellForm({ initial }: { initial?: BookView }) {
     setError("");
     const uploaded: string[] = [];
     try {
-      for (const file of files) uploaded.push(await uploadPhoto(file));
+      for (let i = 0; i < files.length; i++) {
+        setProgress("Uploading photo " + (i + 1) + " of " + files.length + "...");
+        uploaded.push(await uploadPhoto(files[i]));
+      }
+      setProgress("Saving listing...");
       const photoPaths = [...kept, ...uploaded];
       const base = {
         title: text("title"),
@@ -70,6 +75,7 @@ export function SellForm({ initial }: { initial?: BookView }) {
       await deletePhotos(uploaded);
       setError("Could not save the listing: " + (err instanceof Error ? err.name + ": " + err.message : String(err)));
       setBusy(false);
+      setProgress("");
     }
   }
 
@@ -120,7 +126,7 @@ export function SellForm({ initial }: { initial?: BookView }) {
       </div>
       <div className="md:col-span-2">
         <button disabled={busy} className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e] disabled:opacity-60">
-          {busy ? "Saving…" : initial ? "Save changes" : "Post listing"}
+          {busy ? progress || "Saving..." : initial ? "Save changes" : "Post listing"}
         </button>
         {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
       </div>

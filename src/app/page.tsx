@@ -1,7 +1,6 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { CATEGORIES, SAMPLE_BOOKS } from "@/lib/sample-data";
-import { BookCard } from "@/components/book-card";
-import { SiteHeader } from "@/components/site-chrome";
+import { SiteHeader, SiteFooter } from "@/components/site-chrome";
 import { RecentListings } from "@/components/recent-listings";
 
 export default function Home() {
@@ -10,19 +9,34 @@ export default function Home() {
       <SiteHeader />
 
       <main className="mx-auto max-w-6xl px-6">
-        <section className="pt-12 pb-8">
-          <h1 className="serif text-6xl leading-[0.95] tracking-tight md:text-8xl">
-            Theology, passed<br />hand to hand.
+        <section className="pt-14 pb-10">
+          <h1 className="serif max-w-4xl text-balance text-4xl leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
+            A public book listing for Christian books in the Philippines.
           </h1>
-          <p className="mt-5 max-w-sm">
-            A listing board for Christian books in the Philippines. Find your next read, or give a shelf a second life.
+          <p className="mt-6 max-w-md text-lg leading-relaxed">
+            Find Christian theological books listed by fellow readers, or list one you are ready to pass on.
           </p>
-          <form action="/browse" role="search" className="mt-6 flex max-w-lg border-b border-[var(--ink)]">
+          <form action="/browse" role="search" className="mt-8 flex max-w-lg border-b border-[var(--ink)]">
             <label htmlFor="q" className="sr-only">Search by title or author</label>
-            <input id="q" name="q" placeholder="Search by title or author"
-              className="h-11 flex-1 bg-transparent outline-none placeholder:text-[var(--muted)]" />
+            <input
+              id="q"
+              name="q"
+              placeholder="Search by title or author"
+              className="h-12 flex-1 bg-transparent outline-none placeholder:text-[var(--muted)]"
+            />
             <button className="px-2 font-medium text-[var(--green)]">Search</button>
           </form>
+          <div className="mt-6 flex flex-wrap items-center gap-6">
+            <Link
+              href="/browse"
+              className="bg-[var(--green)] px-6 py-3 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e]"
+            >
+              Browse books
+            </Link>
+            <Link href="/sell" className="underline underline-offset-4 transition-opacity duration-150 hover:opacity-60">
+              List a book
+            </Link>
+          </div>
         </section>
 
         <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
@@ -30,7 +44,7 @@ export default function Home() {
             <li key={c}>
               <Link
                 href={c.startsWith("All") ? "/browse" : `/browse?category=${encodeURIComponent(c)}`}
-                className="border-b border-transparent transition-colors hover:border-[var(--green)]"
+                className="border-b border-transparent transition-colors duration-150 hover:border-[var(--green)]"
               >
                 {c}
               </Link>
@@ -38,28 +52,24 @@ export default function Home() {
           ))}
         </ul>
 
-        <div aria-hidden className="mt-8 flex h-24 items-end gap-[3px] border-b border-[var(--ink)]/25">
+        <div aria-hidden className="mt-10 flex h-24 items-end gap-[3px] border-b border-[var(--ink)]/25">
           {SAMPLE_BOOKS.concat(SAMPLE_BOOKS, SAMPLE_BOOKS).map((b, i) => (
-            <div key={i} className="w-4 transition-transform duration-200 hover:-translate-y-2"
-              style={{ background: b.color, height: 46 + ((i * 17) % 26) }} />
+            <div
+              key={i}
+              className="w-4 transition-transform duration-200 hover:-translate-y-2"
+              style={{ background: b.color, height: 46 + ((i * 17) % 26) }}
+            />
           ))}
         </div>
 
         <div className="flex justify-between py-4 text-sm">
           <h2>Recently listed</h2>
-          
         </div>
 
         <RecentListings />
       </main>
 
-      <footer className="overflow-hidden bg-[var(--ink)] px-6 pt-10 pb-4 text-[var(--cream)]">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-sm">Teolohiya is a listing board. Buyers and sellers arrange deals themselves.</p>
-          <p className="serif mt-8 -ml-1 whitespace-nowrap text-[18vw] leading-[0.8] tracking-tighter">Teolohiya</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
-
