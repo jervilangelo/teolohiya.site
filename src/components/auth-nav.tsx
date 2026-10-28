@@ -5,15 +5,16 @@ import { fetchAuthSession, getCurrentUser, signOut } from "aws-amplify/auth";
 import { Hub } from "aws-amplify/utils";
 
 export function AuthNav() {
-  const [state, setState] = useState<"loading" | "out" | "in" | "admin">("loading");
+  const [state, setState] = useState<"loading" | "out" | "in" | "moderator" | "admin">("loading");
 
   useEffect(() => {
     const check = async () => {
       try {
         await getCurrentUser();
         const s = await fetchAuthSession();
-        const groups = s.tokens?.accessToken.payload["cognito:groups"];
-        setState(Array.isArray(groups) && groups.includes("admin") ? "admin" : "in");
+        const g = s.tokens?.accessToken.payload["cognito:groups"];
+        const groups = Array.isArray(g) ? g : [];
+        setState(groups.includes("admin") ? "admin" : groups.includes("moderator") ? "moderator" : "in");
       } catch {
         setState("out");
       }
@@ -28,6 +29,9 @@ export function AuthNav() {
   }
   return (
     <>
+      {(state === "admin" || state === "moderator") && (
+        <Link href="/moderate" className="transition-opacity hover:opacity-60">Moderate</Link>
+      )}
       {state === "admin" && <Link href="/admin" className="transition-opacity hover:opacity-60">Admin</Link>}
       <Link href="/my-listings" className="transition-opacity hover:opacity-60">My listings</Link>
       <button onClick={() => signOut()} className="transition-opacity hover:opacity-60">Log out</button>
