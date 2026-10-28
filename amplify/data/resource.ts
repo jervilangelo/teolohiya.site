@@ -15,7 +15,11 @@ const schema = a.schema({
       contactLink: a.string(),
       photoPaths: a.string().array().required(),
       sellerName: a.string().required(),
-      status: a.enum(["ACTIVE", "REMOVED"]),
+      status: a.enum(["ACTIVE", "REMOVED", "PENDING", "REJECTED"]),
+      rejectionReason: a.string(),
+      reviewedBy: a.string(),
+      reviewedAt: a.datetime(),
+      submittedAt: a.datetime(),
       owner: a.string().authorization((allow) => [
         allow.guest().to(["read"]),
         allow.authenticated().to(["read"]),
@@ -28,6 +32,46 @@ const schema = a.schema({
       allow.authenticated().to(["read"]),
       allow.owner(),
       allow.group("admin").to(["read", "update", "delete"]),
+      allow.group("moderator").to(["read"]),
+    ]),
+
+  PublicListing: a
+    .model({
+      title: a.string().required(),
+      author: a.string().required(),
+      category: a.string().required(),
+      condition: a.enum(["NEW", "LIKE_NEW", "VERY_GOOD", "GOOD", "ACCEPTABLE", "HEAVILY_USED"]),
+      transaction: a.enum(["MEETUP", "ONLINE", "BOTH"]),
+      price: a.integer().required(),
+      city: a.string().required(),
+      province: a.string().required(),
+      notes: a.string(),
+      contactLink: a.string(),
+      photoPaths: a.string().array().required(),
+      sellerName: a.string().required(),
+      sellerId: a.string().required(),
+      publishedAt: a.datetime(),
+    })
+    .authorization((allow) => [
+      allow.guest().to(["read"]),
+      allow.authenticated().to(["read"]),
+    ]),
+
+  ModerationLog: a
+    .model({
+      action: a.enum([
+        "SUBMITTED", "APPROVED", "REJECTED", "REMOVED", "WITHDRAWN",
+        "DELETED", "ROLE_GRANTED", "ROLE_REVOKED", "MIGRATED",
+      ]),
+      listingId: a.string(),
+      subjectUserId: a.string(),
+      actorId: a.string().required(),
+      actorName: a.string(),
+      reason: a.string(),
+    })
+    .authorization((allow) => [
+      allow.group("admin").to(["read"]),
+      allow.group("moderator").to(["read"]),
     ]),
 
   Profile: a
@@ -58,6 +102,7 @@ const schema = a.schema({
     .authorization((allow) => [
       allow.authenticated().to(["create"]),
       allow.group("admin"),
+      allow.group("moderator").to(["read", "update"]),
     ]),
 });
 
