@@ -153,3 +153,54 @@ a.group:active { transform: scale(0.985); }
   .reveal { opacity: 1 !important; transform: none !important; }
   .route-bar { display: none; }
 }
+/* auth-tabs-v2 */
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__list {
+  display: flex;
+  gap: 0;
+  padding: 0;
+  background: transparent;
+  border: 1px solid rgba(36, 34, 30, 0.3);
+}
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__item {
+  flex: 1 1 0;
+  min-height: 2.75rem;
+  background-color: transparent;
+  color: var(--ink);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-weight: 500;
+  transition: background-color 200ms var(--ease), color 200ms var(--ease);
+}
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__item:hover:not([data-state="active"]):not([aria-selected="true"]) {
+  background-color: rgba(47, 75, 60, 0.08);
+  color: var(--green);
+}
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__item[data-state="active"],
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__item[aria-selected="true"] {
+  background-color: var(--green);
+  color: var(--cream);
+  border: 0;
+  box-shadow: none;
+}
+[data-amplify-authenticator][data-amplify-authenticator] .amplify-tabs__item:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* one password eye only: hide the browser's own reveal and clear controls */
+[data-amplify-authenticator] input::-ms-reveal,
+[data-amplify-authenticator] input::-ms-clear {
+  display: none;
+}
+[data-amplify-authenticator] .amplify-field__show-password {
+  min-width: 2.75rem;
+  transition: background-color 150ms var(--ease);
+}
+[data-amplify-authenticator] .amplify-field__show-password:hover {
+  background-color: rgba(36, 34, 30, 0.06);
+}
+[data-amplify-authenticator] .amplify-field__show-password:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
+}
