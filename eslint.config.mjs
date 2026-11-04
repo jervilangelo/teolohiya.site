@@ -13,6 +13,8 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     ".amplify/**",
+    // Promo video source (Hyperframes project + vendored GSAP), not app code.
+    "brag-output/**",
   ]),
 ]);
 

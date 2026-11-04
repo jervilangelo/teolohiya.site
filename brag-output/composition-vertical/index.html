@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>Teolohiya.site — launch film</title>
+<script src="assets/vendor/gsap.min.js"></script>
+<style>
+  /* Brand fonts, self-hosted (Newsreader + Hanken Grotesk, as loaded by teolohiya.site) */
+  @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 600; font-display: block;
+    src: url(assets/fonts/newsreader.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Newsreader"; font-style: normal; font-weight: 300 600; font-display: block;
+    src: url(assets/fonts/newsreader-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Newsreader"; font-style: italic; font-weight: 300 600; font-display: block;
+    src: url(assets/fonts/newsreader-italic.woff2) format("woff2"); }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 700; font-display: block;
+    src: url(assets/fonts/hanken.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  @font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400 700; font-display: block;
+    src: url(assets/fonts/hanken-ext.woff2) format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+  /* Brand tokens from src/app/globals.css */
+  :root {
+    --cream: #f3ecdd; --ink: #24221e; --green: #2f4b3c; --muted: #5f5a4e;
+    --sage: #8fb39c; --deep: #141310; --gold: #9a7430;
+    --serif: "Newsreader", Georgia, serif;
+    --sans: "Hanken Grotesk", system-ui, sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--deep); }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--deep);
+    font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
+  .clip { position: absolute; inset: 0; }
+  .serif { font-family: var(--serif); }
+
+  /* ---------- Scene 1: dark opening ---------- */
+  #s1 { background: radial-gradient(120% 90% at 50% 45%, #2b2721 0%, #1b1916 45%, #0f0e0c 100%); overflow: hidden; }
+  #s1 .glow { position: absolute; width: 1000px; height: 1300px; left: 40px; top: 300px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(243,236,221,0.10), rgba(243,236,221,0) 70%); }
+  #s1-line { position: absolute; left: 0; right: 0; top: 760px; text-align: center; font-family: var(--serif);
+    font-weight: 300; font-size: 92px; line-height: 1.08; letter-spacing: -0.02em; color: var(--cream); }
+  #s1-line .w { display: inline-block; margin: 0 0.12em; will-change: transform, opacity, filter; }
+  #s1-line em { font-style: italic; color: #e9dcc0; }
+  #s1-mark { position: absolute; left: 0; right: 0; top: 800px; text-align: center; font-family: var(--serif);
+    font-weight: 400; font-size: 134px; letter-spacing: -0.025em; line-height: 1; }
+  #s1-mark .m { background: linear-gradient(100deg, var(--cream) 0%, var(--cream) 42%, #fffaf0 50%, var(--cream) 58%, var(--cream) 100%);
+    background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #s1-mark .s { background: linear-gradient(100deg, var(--sage) 0%, var(--sage) 42%, #e6f2ea 50%, var(--sage) 58%, var(--sage) 100%);
+    background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .shelf { position: absolute; display: flex; align-items: flex-end; gap: 4px; }
+  .shelf i { display: block; width: 22px; transform-origin: 50% 100%; }
+  #s1-shelf { left: 0; right: 0; justify-content: center; top: 990px; height: 110px; }
+  #s1-rule { position: absolute; left: 50%; top: 1100px; width: 760px; height: 1px; margin-left: -380px; background: rgba(243,236,221,0.25); transform-origin: 50% 50%; }
+
+  /* ---------- Cream stage (scenes 2-4) ---------- */
+  #ground { background: radial-gradient(140% 110% at 70% 40%, #f7f1e5 0%, #f1e9d8 55%, #e6dcc6 100%); }
+  #ground .floor { position: absolute; left: 0; right: 0; bottom: 0; height: 420px;
+    background: radial-gradient(60% 100% at 55% 100%, rgba(36,34,30,0.10), rgba(36,34,30,0)); }
+
+  #cam { perspective: 2600px; perspective-origin: 50% 66%; }
+  #browser { position: absolute; left: -180px; top: 700px; width: 1440px; height: 944px; border-radius: 14px; overflow: hidden;
+    background: var(--cream); transform-origin: 50% 50%;
+    box-shadow: 0 80px 140px -30px rgba(36,34,30,0.45), 0 30px 60px -20px rgba(36,34,30,0.30), 0 0 0 1px rgba(36,34,30,0.10); }
+  .chrome { position: absolute; left: 0; top: 0; width: 1440px; height: 44px; background: #e9e1cf; border-bottom: 1px solid rgba(36,34,30,0.12);
+    display: flex; align-items: center; padding: 0 18px; gap: 8px; }
+  .chrome .dot { width: 12px; height: 12px; border-radius: 50%; background: #cfc5ae; }
+  .chrome .url { position: absolute; left: 50%; top: 8px; width: 520px; height: 28px; margin-left: -260px; border-radius: 8px;
+    background: #f6f1e6; font: 500 14px/28px var(--sans); color: var(--muted); text-align: center; }
+  .chrome .url span { position: absolute; left: 0; right: 0; }
+  .chrome .url b { font-weight: 600; color: var(--ink); }
+  .vp { position: absolute; left: 0; top: 44px; width: 1440px; height: 900px; overflow: hidden; background: var(--cream); }
+  .page { position: absolute; left: 0; top: 0; width: 1440px; transform-origin: 0 0; }
+  .page > img.shot { display: block; width: 1440px; height: auto; }
+  .ov { position: absolute; }
+
+  /* home overlays */
+  #q-cover { left: 168px; top: 469px; width: 440px; height: 44px; background: var(--cream); }
+  #q-text { left: 168px; top: 467px; height: 48px; font: 400 16px/48px var(--sans); color: var(--ink); white-space: nowrap; }
+  #q-text .c { display: none; }
+  .caret { display: inline-block; width: 1.5px; height: 20px; background: var(--ink); vertical-align: -4px; margin-left: 1px; }
+  .chip { background: var(--green); color: var(--cream); font: 400 14px/19px var(--sans); padding: 5px 8px; transform-origin: 0 50%; white-space: nowrap; }
+  .outline { border: 2px solid var(--green); background: rgba(47,75,60,0.06); }
+  .hl { background: #cfe1d3; mix-blend-mode: multiply; transform-origin: 0 50%; }
+
+  /* sell form (rendered from src/app/sell/sell-form.tsx) */
+  #sell-head { position: absolute; left: 0; top: 0; width: 1440px; height: 188px; overflow: hidden; }
+  #sell-head img { display: block; width: 1440px; }
+  #sell-form { position: absolute; left: 360px; top: 214px; width: 720px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  #sell-form .f { display: flex; flex-direction: column; }
+  #sell-form .full { grid-column: span 2; }
+  #sell-form label { font: 400 14px/20px var(--sans); color: var(--ink); }
+  #sell-form .in { height: 44px; border: 1px solid rgba(36,34,30,0.30); padding: 0 12px; font: 400 16px/42px var(--sans); color: var(--ink); white-space: nowrap; position: relative; }
+  #sell-form .in.sel::after { content: ""; position: absolute; right: 14px; top: 17px; width: 7px; height: 7px; border-right: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); transform: rotate(45deg); }
+  #sell-form .ph { color: var(--muted); }
+  #sell-form .ta { height: 92px; }
+  #sell-form .c { display: none; }
+  #sell-form .file { display: flex; align-items: center; gap: 12px; padding-top: 8px; font: 400 14px/20px var(--sans); }
+  #sell-form .file .btn { border: 1px solid rgba(36,34,30,0.4); padding: 8px 16px; }
+  #sell-form .note { font: 400 12px/16px var(--sans); color: var(--muted); margin-top: 4px; }
+  #sell-form .post { align-self: flex-start; height: 44px; padding: 0 24px; background: var(--green); color: var(--cream); font: 400 16px/44px var(--sans); }
+  .focus { border-color: var(--green) !important; }
+
+  /* ---------- left text column ---------- */
+  .col { position: absolute; left: 84px; top: 0; width: 912px; height: 820px; }
+  .eyebrow { position: absolute; left: 0; top: 290px; font: 600 18px/24px var(--sans); letter-spacing: 0.22em; text-transform: uppercase; color: var(--green); display: flex; align-items: center; gap: 14px; }
+  .eyebrow::before { content: ""; width: 36px; height: 1.5px; background: var(--green); }
+  .head { position: absolute; left: 0; top: 342px; font-family: var(--serif); font-weight: 400; font-size: 86px; line-height: 0.98; letter-spacing: -0.025em; color: var(--ink); }
+  .head .ln { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .head .ln > span { display: inline-block; }
+  .head em { font-style: italic; color: var(--green); }
+  .sub { position: absolute; left: 0; font: 400 30px/1.4 var(--sans); color: var(--muted); width: 860px; }
+
+  /* ---------- Scene 5: montage ---------- */
+  #s5 { background: radial-gradient(120% 100% at 65% 50%, #26231e 0%, #191714 60%, #0f0e0c 100%); }
+  #s5-text { position: absolute; left: 84px; top: 344px; width: 912px; font-family: var(--serif); font-size: 76px; line-height: 1.02; letter-spacing: -0.02em; color: var(--cream); }
+  #s5-text .ln { display: block; overflow: hidden; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+  #s5-text .ln > span { display: inline-block; }
+  #s5-text em { font-style: italic; color: var(--sage); }
+  #s5-count { position: absolute; left: 84px; top: 290px; font: 600 18px/24px var(--sans); letter-spacing: 0.22em; color: var(--sage); text-transform: uppercase; }
+  .shotcard { position: absolute; overflow: hidden; border-radius: 12px; background: var(--cream);
+    box-shadow: 0 60px 120px -30px rgba(0,0,0,0.6), 0 0 0 1px rgba(243,236,221,0.08); }
+  .shotcard img { position: absolute; display: block; }
+  .shotcap { position: absolute; font: 500 22px/28px var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(243,236,221,0.6); }
+  #phone { position: absolute; width: 380px; height: 800px; border-radius: 56px; background: #0b0a09; padding: 14px;
+    box-shadow: 0 60px 120px -30px rgba(0,0,0,0.7), inset 0 0 0 2px #2f2b25; }
+  #phone .scr { position: relative; width: 352px; height: 772px; border-radius: 44px; overflow: hidden; background: var(--cream); }
+  #phone .scr img { position: absolute; left: 0; top: 0; width: 352px; }
+
+  /* ---------- Scene 6: final ---------- */
+  #s6 { background: radial-gradient(120% 100% at 50% 40%, #f8f3e8 0%, #f3ecdd 55%, #e7ddc8 100%); }
+  #seal { position: absolute; left: 50%; top: 600px; width: 330px; height: 301px; margin-left: -165px; }
+  #seal img { width: 330px; height: 301px; display: block; }
+  #seal .sweep { position: absolute; inset: 0;
+    -webkit-mask-image: url(assets/logo.png); -webkit-mask-size: 100% 100%; mask-image: url(assets/logo.png); mask-size: 100% 100%;
+    background: linear-gradient(115deg, rgba(255,250,235,0) 35%, rgba(255,248,226,0.95) 50%, rgba(255,250,235,0) 65%);
+    background-size: 300% 100%; background-position: 100% 0; }
+  #s6-title { position: absolute; left: 0; right: 0; top: 980px; text-align: center; font-family: var(--serif); font-weight: 500; font-size: 70px; letter-spacing: 0.16em; color: var(--ink); line-height: 1; }
+  #s6-title span { color: var(--green); }
+  #s6-tag { position: absolute; left: 60px; right: 60px; top: 1090px; text-align: center; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 46px; line-height: 1.2; color: var(--muted); }
+  #s6-cta { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; top: 1210px; background: var(--green); color: var(--cream);
+    font: 500 26px/1 var(--sans); padding: 22px 40px; white-space: nowrap; }
+  #s6-shelf { left: 0; right: 0; justify-content: center; bottom: 0; height: 140px; }
+
+  /* film texture */
+  #grain { position: absolute; inset: 0; pointer-events: none; opacity: 0.055; mix-blend-mode: overlay; z-index: 50; }
+  #vignette { position: absolute; inset: 0; pointer-events: none; z-index: 49; background: radial-gradient(130% 100% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.18) 100%); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="40" data-width="1080" data-height="1920"
+     data-motion-blur="on" data-motion-blur-shutter="180">
+
+  <!-- ===== Scene 1 · 0–5s ===== -->
+  <div id="s1" class="clip" data-start="0" data-duration="5.1" data-track-index="0" data-motion-blur="off">
+    <div class="glow"></div>
+    <div id="s1-line">
+      <div><span class="w">Great</span><span class="w">books</span><span class="w">deserve</span></div>
+      <div><span class="w">to</span><span class="w">be</span><span class="w"><em>discovered.</em></span></div>
+    </div>
+    <div id="s1-mark"><span class="m">Teolohiya</span><span class="s">.site</span></div>
+    <div id="s1-shelf" class="shelf"></div>
+    <div id="s1-rule"></div>
+  </div>
+
+  <!-- ===== Cream stage · 4.6–29s ===== -->
+  <div id="ground" class="clip" data-start="4.6" data-duration="24.4" data-track-index="1" data-motion-blur="off">
+    <div class="floor"></div>
+  </div>
+
+  <div id="cam" class="clip" data-start="4.9" data-duration="24.1" data-track-index="2" data-motion-blur="off">
+    <div id="browser">
+      <div class="chrome">
+        <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <div class="url">
+          <span id="u-home"><b>teolohiya.site</b></span>
+          <span id="u-browse"><b>teolohiya.site</b>/browse</span>
+          <span id="u-book"><b>teolohiya.site</b>/book/christian-ethics</span>
+          <span id="u-sell"><b>teolohiya.site</b>/sell</span>
+        </div>
+      </div>
+      <div class="vp" data-layout-allow-occlusion data-layout-allow-overlap>
+        <!-- real home page (live capture) -->
+        <div id="pg-home" class="page">
+          <img class="shot" src="assets/shots/home-full.jpg" alt="" />
+          <div id="q-cover" class="ov"></div>
+          <div id="q-text" class="ov" data-layout-allow-occlusion></div>
+          <div class="ov chip" id="chip0" style="left:160px;top:624px">Reformed Theology</div>
+          <div class="ov chip" id="chip1" style="left:302px;top:624px">Puritan Literature</div>
+          <div class="ov chip" id="chip2" style="left:431px;top:624px">Systematic Theology</div>
+          <div class="ov chip" id="chip3" style="left:741px;top:624px">Church History</div>
+        </div>
+        <!-- real browse page -->
+        <div id="pg-browse" class="page">
+          <img class="shot" src="assets/shots/browse-full.jpg" alt="" />
+          <div class="ov" style="left:0;top:888px;width:1440px;height:24px;background:var(--cream)"></div>
+          <div class="ov outline" id="ol0" style="left:722px;top:192px;width:275px;height:52px"></div>
+          <div class="ov outline" id="ol1" style="left:1001px;top:192px;width:275px;height:52px"></div>
+          <div class="ov outline" id="ol2" style="left:164px;top:272px;width:275px;height:52px"></div>
+          <div class="ov outline" id="ol3" style="left:443px;top:272px;width:554px;height:52px"></div>
+        </div>
+        <!-- real book page -->
+        <div id="pg-book" class="page">
+          <img class="shot" src="assets/shots/book-0.jpg" alt="" />
+          <div class="ov outline" id="ol-contact" style="left:734px;top:563px;width:153px;height:60px;background:none"></div>
+          <div class="ov hl" id="hl-d1" style="left:738px;top:634px;width:452px;height:19px"></div>
+          <div class="ov hl" id="hl-d2" style="left:738px;top:654px;width:236px;height:19px"></div>
+        </div>
+        <!-- sell page: header is a live capture; the form is rendered from sell-form.tsx (page is behind sign-in) -->
+        <div id="pg-sell" class="page" style="height:1300px;background:var(--cream)">
+          <div id="sell-head"><img src="assets/shots/sell.jpg" alt="" /></div>
+          <div id="sell-form">
+            <div class="f full"><label>Book title</label><div class="in" id="ff-title"></div></div>
+            <div class="f"><label>Author</label><div class="in" id="ff-author"></div></div>
+            <div class="f"><label>Category</label><div class="in sel" id="ff-cat"><span class="c">Devotional Literature</span></div></div>
+            <div class="f"><label>Condition</label><div class="in sel" id="ff-cond"><span class="c">New</span></div></div>
+            <div class="f"><label>Transaction preference</label><div class="in sel" id="ff-tx"><span class="c">Online Transaction</span></div></div>
+            <div class="f"><label>Price (₱)</label><div class="in" id="ff-price"></div></div>
+            <div class="f"><label>Display name (shown publicly)</label><div class="in" id="ff-name"></div></div>
+            <div class="f"><label>City or municipality</label><div class="in" id="ff-city"></div></div>
+            <div class="f"><label>Province</label><div class="in" id="ff-prov"></div></div>
+            <div class="f full"><label>Contact link (optional, must start with https://)</label><div class="in"><span class="ph">https://m.me/yourname</span></div></div>
+            <div class="f full"><label>Notes (optional)</label><div class="in ta"></div></div>
+            <div class="f full"><label>Photos of your actual copy (at least one, up to 5)</label>
+              <div class="file"><span class="btn">Choose Files</span><span id="ff-files"><span class="c">3 files</span><span class="ph" id="ff-nofile">No file chosen</span></span></div>
+              <p class="note">Photos are resized in your browser, and location data in them is removed.</p>
+            </div>
+            <div class="f full"><span class="post" id="ff-post">Post listing</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- left text column -->
+  <div id="t2" class="clip" data-start="5" data-duration="7" data-track-index="3" data-motion-blur="off">
+    <div class="col">
+      <div class="eyebrow">Search</div>
+      <div class="head"><span class="ln"><span>Discover Christian</span></span><span class="ln"><span>theological <em>books.</em></span></span></div>
+    </div>
+  </div>
+  <div id="t3" class="clip" data-start="12" data-duration="8" data-track-index="3" data-motion-blur="off">
+    <div class="col">
+      <div class="eyebrow">Browse 15 categories</div>
+      <div class="head" style="font-size:112px"><span class="ln"><span>Explore.</span></span><span class="ln"><span>Discover.</span></span><span class="ln"><span><em>Learn.</em></span></span></div>
+    </div>
+  </div>
+  <div id="t4" class="clip" data-start="20" data-duration="9" data-track-index="3" data-motion-blur="off">
+    <div class="col">
+      <div class="eyebrow" id="t4-e1" data-layout-allow-overlap>Book listings</div>
+      <div class="eyebrow" id="t4-e2" data-layout-allow-overlap>List a book</div>
+      <div class="head" style="font-size:84px"><span class="ln"><span>Connecting Christian</span></span><span class="ln"><span>readers across</span></span><span class="ln"><span>the <em>Philippines.</em></span></span></div>
+      <div class="sub" id="t4-sub1" data-layout-allow-overlap style="top:634px">Real photos of the copy. Readers arrange deals themselves.</div>
+      <div class="sub" id="t4-sub2" data-layout-allow-overlap style="top:634px">Show your city and province, never your address.</div>
+    </div>
+  </div>
+
+  <!-- ===== Scene 5 · montage 29–35s ===== -->
+  <div id="s5" class="clip" data-start="29" data-duration="6.2" data-track-index="4">
+    <div id="s5-count" data-motion-blur="off">Teolohiya.site</div>
+    <div id="s5-text" data-motion-blur="off"><span class="ln"><span>Built for readers.</span></span><span class="ln"><span>Made for the <em>community.</em></span></span></div>
+    <div id="m0" class="shotcard"><img src="assets/shots/home-full.jpg" alt="" /></div>
+    <div id="m1" class="shotcard"><img src="assets/shots/book-1.jpg" alt="" /></div>
+    <div id="m2" class="shotcard"><img src="assets/shots/browse-full.jpg" alt="" /></div>
+    <div id="m3" class="shotcard"><img src="assets/shots/guidelines-full.jpg" alt="" /></div>
+    <div id="m4" data-motion-blur="off" style="position:absolute;left:0;top:0;width:1080px;height:1920px">
+      <div id="phone"><div class="scr"><img id="phone-img" src="assets/shots/m-home-full.jpg" alt="" /></div></div>
+    </div>
+    <div id="m5" class="shotcard" style="background:var(--ink)"><img src="assets/shots/home-full.jpg" alt="" /></div>
+    <div class="shotcap" id="cap0">Search by title or author</div>
+    <div class="shotcap" id="cap1">Real photos of the copy</div>
+    <div class="shotcap" id="cap2">Filter by category, condition, place, price</div>
+    <div class="shotcap" id="cap3">Community guidelines</div>
+    <div class="shotcap" id="cap4">Made for your phone</div>
+    <div class="shotcap" id="cap5">A listing board. Readers arrange deals themselves.</div>
+  </div>
+
+  <!-- ===== Scene 6 · final 34.8–40s ===== -->
+  <div id="s6" class="clip" data-start="34.8" data-duration="5.2" data-track-index="5" data-motion-blur="off">
+    <div id="seal"><img src="assets/logo.png" alt="Teolohiya.site seal" /><div class="sweep"></div></div>
+    <div id="s6-title">TEOLOHIYA<span>.</span>SITE</div>
+    <div id="s6-tag">Discover your next theological read.</div>
+    <div id="s6-cta">Visit teolohiya.site</div>
+    <div id="s6-shelf" class="shelf"></div>
+  </div>
+
+  <div id="vignette"></div>
+  <svg id="grain" width="1080" height="1920" xmlns="http://www.w3.org/2000/svg" data-motion-blur="off">
+    <filter id="nz"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+    <rect width="1080" height="1920" filter="url(#nz)"/>
+  </svg>
+
+  <audio id="score" src="assets/audio/score.wav" data-start="0" data-duration="40" data-volume="1"></audio>
+</div>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const SPINE = ["#6B2D2A", "#1F2F4A", "#2F4B3C", "#8A6A2F", "#4A4F2A", "#24221E", "#7A5A3A", "#3A4A5A"];
+
+  // the site's own spine shelf: SAMPLE_BOOKS x3, height 46 + ((i*17)%26)
+  function buildShelf(el, n, k, colors) {
+    for (let i = 0; i < n; i++) {
+      const b = document.createElement("i");
+      b.style.background = colors[i % colors.length];
+      b.style.height = Math.round((46 + ((i * 17) % 26)) * k) + "px";
+      el.appendChild(b);
+    }
+    return [...el.children];
+  }
+  const shelf1 = buildShelf($("#s1-shelf"), 24, 1.3, SPINE.map((c) => c === "#24221E" ? "#4a443a" : c));
+  const shelf6 = buildShelf($("#s6-shelf"), 40, 1.5, SPINE);
+
+  // typing: one span per char, shown by display toggles (seek-safe)
+  function chars(el, text, caret) {
+    el.innerHTML = "";
+    const out = [...text].map((ch) => { const s = document.createElement("span"); s.className = "c"; s.textContent = ch; el.appendChild(s); return s; });
+    if (caret) { const c = document.createElement("span"); c.className = "caret"; el.appendChild(c); out.caret = c; }
+    return out;
+  }
+  function typeAt(tl, spans, t0, dt) { spans.forEach((s, i) => tl.set(s, { display: "inline" }, t0 + i * dt)); return t0 + spans.length * dt; }
+
+  // crop a 1440-wide capture into a card: rect in CSS px of the page
+  function crop(card, rect, cw, ch, pos) {
+    card.style.width = cw + "px"; card.style.height = ch + "px";
+    card.style.left = pos[0] - cw / 2 + "px"; card.style.top = pos[1] - ch / 2 + "px";
+    const k = Math.max(cw / rect.w, ch / rect.h);
+    const img = card.querySelector("img");
+    img.style.width = 1440 * k + "px";
+    img.style.left = -(rect.x * k) + (cw - rect.w * k) / 2 + "px";
+    img.style.top = -(rect.y * k) + (ch - rect.h * k) / 2 + "px";
+  }
+  const C = [540, 1230];
+  crop($("#m0"), { x: 150, y: 110, w: 720, h: 560 }, 940, 731, C);
+  crop($("#m1"), { x: 160, y: 130, w: 560, h: 760 }, 700, 950, C);
+  crop($("#m2"), { x: 150, y: 56, w: 1140, h: 760 }, 940, 627, C);
+  crop($("#m3"), { x: 140, y: 64, w: 760, h: 900 }, 860, 1018, C);
+  crop($("#m5"), { x: 120, y: 1440, w: 1200, h: 408 }, 960, 326, C);
+  $("#phone").style.left = (C[0] - 190) + "px"; $("#phone").style.top = (C[1] - 400) + "px";
+  $$(".shotcap").forEach((c) => { c.style.left = "84px"; c.style.right = "84px"; c.style.textAlign = "center"; c.style.top = "1730px"; });
+
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+  const E = { io: "power2.inOut", sine: "sine.inOut", out: "power3.out", expo: "expo.out" };
+
+  /* ================= Scene 1 (0–5) ================= */
+  tl.fromTo("#s1 .glow", { x: -220, opacity: 0.4 }, { x: 220, opacity: 1, duration: 5, ease: "none" }, 0);
+  const words = $$("#s1-line .w");
+  words.forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 34, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.75, ease: E.out }, 0.3 + i * 0.22));
+  tl.to("#s1-line", { opacity: 0, y: -40, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 3.0);
+  tl.fromTo("#s1-mark", { opacity: 0, y: 24, scale: 1.05, filter: "blur(10px)" }, { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.9, ease: E.expo }, 3.35);
+  tl.fromTo(["#s1-mark .m", "#s1-mark .s"], { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.0, ease: E.sine }, 3.7);
+  tl.fromTo("#s1-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: E.io }, 3.5);
+  shelf1.forEach((b, i) => tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: "back.out(1.6)" }, 3.55 + i * 0.03));
+  tl.to(["#s1-mark", "#s1-shelf", "#s1-rule"], { y: -14, duration: 1.2, ease: "none" }, 3.9);
+
+  /* ================= Cream stage ================= */
+  tl.fromTo("#ground", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.inOut" }, 4.6);
+
+  // URL bar states
+  const urls = ["#u-home", "#u-browse", "#u-book", "#u-sell"];
+  function url(i, t) { urls.forEach((u, j) => tl.set(u, { opacity: j === i ? 1 : 0 }, t)); }
+  url(0, 0); url(1, 16.2); url(2, 20.0); url(3, 24.65);
+
+  // pages: start state
+  tl.set("#pg-browse", { clipPath: "inset(0% 0% 0% 100%)" }, 0);
+  tl.set("#pg-book", { clipPath: "inset(0% 0% 0% 100%)" }, 0);
+  tl.set("#pg-sell", { clipPath: "inset(0% 0% 0% 100%)" }, 0);
+  tl.set([".chip", ".outline", ".hl"], { opacity: 0 }, 0);
+
+  // camera: the floating browser
+  tl.set("#browser", { transformPerspective: 2600 }, 0);
+  tl.fromTo("#browser",
+    { x: 15, y: 90, z: -700, scale: 0.667, rotationY: -19, rotationX: 18, opacity: 0 },
+    { x: 2, y: 18, z: 0, scale: 0.667, rotationY: -9, rotationX: 11, opacity: 1, duration: 1.7, ease: "power3.out" }, 4.95);
+  tl.to("#browser", { x: -1, y: 10, scale: 0.705, rotationY: -5, rotationX: 9, duration: 5.0, ease: E.sine }, 6.65);
+
+  /* Scene 2: hero + search typing */
+  const qSpans = chars($("#q-text"), "John Flavel", true);
+  tl.set("#q-cover", { opacity: 0 }, 0);
+  tl.set("#q-cover", { opacity: 1 }, 8.45);
+  tl.set(qSpans.caret, { opacity: 0 }, 0);
+  tl.set(qSpans.caret, { opacity: 1 }, 8.45);
+  typeAt(tl, qSpans, 8.6, 0.11);
+  [10.2, 10.7, 11.2, 11.7, 12.2, 12.7].forEach((t, i) => tl.set(qSpans.caret, { opacity: i % 2 ? 1 : 0 }, t));
+  tl.fromTo("#pg-home", { scale: 1, x: 0, y: 0 }, { scale: 1.06, x: -10, y: -16, duration: 4.0, ease: E.sine }, 7.6);
+
+  /* Scene 3a: scroll to categories, highlight them */
+  tl.to("#pg-home", { scale: 1, x: 0, y: -480, duration: 1.5, ease: E.io }, 12.15);
+  tl.to("#browser", { x: -3, y: 6, scale: 0.705, rotationY: -3, rotationX: 8, duration: 4.0, ease: E.sine }, 12.0);
+  [13.7, 14.2, 14.7, 15.2].forEach((t, i) => {
+    tl.fromTo("#chip" + i, { opacity: 0, scaleX: 0.6 }, { opacity: 1, scaleX: 1, duration: 0.35, ease: E.out }, t);
+  });
+  tl.to("#pg-home", { y: -500, duration: 0.6, ease: E.sine }, 15.5);
+  tl.set(["#q-text", "#q-cover"], { opacity: 0 }, 13.6);
+
+  tl.set("#pg-home", { visibility: "hidden" }, 16.6); tl.set("#pg-browse", { visibility: "hidden" }, 20.4); tl.set("#pg-book", { visibility: "hidden" }, 25.0);
+  /* Scene 3b: browse filters */
+  tl.to("#pg-browse", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: E.io }, 15.95);
+  tl.to("#browser", { x: -1, y: 14, scale: 0.696, rotationY: -7, rotationX: 10, duration: 3.6, ease: E.sine }, 16.0);
+  [16.9, 17.4, 17.9, 18.4].forEach((t, i) => {
+    tl.fromTo("#ol" + i, { opacity: 0, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.3, ease: E.out }, t);
+    if (i < 3) tl.to("#ol" + i, { opacity: 0.0, duration: 0.3, ease: "power1.out" }, t + 0.5);
+  });
+  
+
+  /* Scene 4a: book detail */
+  tl.to("#pg-book", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: E.io }, 19.75);
+  tl.to("#browser", { x: -4, y: 8, scale: 0.691, rotationY: -3, rotationX: 8, duration: 4.4, ease: E.sine }, 20.0);
+  // inner camera: push to the photo gallery, then dolly to the details
+  tl.fromTo("#pg-book", { scale: 1, x: 0, y: 0 }, { scale: 1.3, x: 0, y: -170, duration: 1.6, ease: E.io }, 20.35);
+  tl.to("#pg-book", { scale: 1.3, x: -432, y: -170, duration: 1.2, ease: E.io }, 22.0);
+  tl.fromTo("#ol-contact", { opacity: 0, scale: 1.15 }, { opacity: 1, scale: 1, duration: 0.35, ease: E.out }, 22.95);
+  tl.fromTo("#hl-d1", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.inOut" }, 23.45);
+  tl.fromTo("#hl-d2", { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: 0.2, ease: "power2.inOut" }, 23.8);
+  tl.to("#pg-book", { scale: 1.0, x: 0, y: 0, duration: 0.7, ease: E.io }, 24.0);
+
+  /* Scene 4b: list a book (form rendered from source) */
+  tl.to("#pg-sell", { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: E.io }, 24.4);
+  tl.to("#browser", { x: -1, y: 12, scale: 0.705, rotationY: -6, rotationX: 10, duration: 4.4, ease: E.sine }, 24.6);
+  const F = {};
+  const fill = { title: ["Keeping the Heart", 25.0, 0.04], author: ["John Flavel", 25.75, 0.04], price: ["250", 27.25, 0.06], name: ["A fellow reader", 27.45, 0.025], city: ["Manila", 27.95, 0.04], prov: ["Metro Manila", 28.15, 0.025] };
+  for (const [k, [txt, t0, dt]] of Object.entries(fill)) {
+    F[k] = chars($("#ff-" + k), txt, false);
+    tl.set("#ff-" + k, { attr: { class: "in focus" } }, t0 - 0.05);
+    typeAt(tl, F[k], t0, dt);
+    tl.set("#ff-" + k, { attr: { class: "in" } }, t0 + txt.length * dt + 0.15);
+  }
+  [["cat", 26.5], ["cond", 26.75], ["tx", 27.0]].forEach(([k, t]) => {
+    tl.set("#ff-" + k, { attr: { class: "in sel focus" } }, t - 0.12);
+    tl.set("#ff-" + k + " .c", { display: "inline" }, t);
+    tl.set("#ff-" + k, { attr: { class: "in sel" } }, t + 0.2);
+  });
+  tl.fromTo("#pg-sell", { y: 0 }, { y: -330, duration: 1.0, ease: E.io }, 27.6);
+  tl.set("#ff-files .c", { display: "inline" }, 28.35);
+  tl.set("#ff-nofile", { display: "none" }, 28.35);
+  tl.fromTo("#ff-post", { backgroundColor: "#2f4b3c" }, { backgroundColor: "#243a2e", duration: 0.2 }, 28.6);
+
+  /* left text column */
+  function headIn(sel, t0, step) {
+    tl.fromTo(sel + " .eyebrow:not(#t4-e2)", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6, ease: E.out }, t0);
+    $$(sel + " .head .ln > span").forEach((s, i) => tl.fromTo(s, { yPercent: 105 }, { yPercent: 0, duration: 0.8, ease: E.expo }, t0 + 0.1 + i * step));
+  }
+  function headOut(sel, t0) {
+    tl.to([sel + " .head", sel + " .eyebrow", sel + " .sub"], { opacity: 0, y: -18, duration: 0.35, ease: "power2.in" }, t0);
+  }
+  headIn("#t2", 5.35, 0.09); headOut("#t2", 11.6);
+  // Explore. Discover. Learn. — one word per beat
+  tl.fromTo("#t3 .eyebrow", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.6 }, 12.1);
+  $$("#t3 .head .ln > span").forEach((s, i) => tl.fromTo(s, { yPercent: 105 }, { yPercent: 0, duration: 0.7, ease: E.expo }, 12.5 + i * 0.5));
+  headOut("#t3", 19.6);
+  headIn("#t4", 20.2, 0.09);
+  tl.set("#t4-e2", { opacity: 0 }, 0);
+  tl.fromTo("#t4-sub1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.5 }, 20.6);
+  tl.to(["#t4-e1", "#t4-sub1"], { opacity: 0, duration: 0.3, ease: "power1.in" }, 24.35);
+  tl.fromTo("#t4-e2", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.5 }, 24.7);
+  tl.fromTo("#t4-sub2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 24.75);
+  headOut("#t4", 28.6);
+
+  /* ================= Scene 5: montage (29–35) ================= */
+  $$("#s5-text .ln > span").forEach((s, i) => tl.fromTo(s, { yPercent: 105 }, { yPercent: 0, duration: 0.6, ease: E.expo }, 29.05 + i * 0.1));
+  tl.fromTo("#s5-count", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 29.1);
+  const cuts = [29.0, 30.0, 31.0, 32.0, 33.0, 34.0];
+  const shots = ["#m0", "#m1", "#m2", "#m3", "#m4", "#m5"];
+  shots.forEach((s, i) => {
+    const t = cuts[i], end = i < 5 ? cuts[i + 1] : 35.2;
+    tl.set([s, "#cap" + i], { opacity: 0 }, 0);
+    tl.set([s, "#cap" + i], { opacity: 1 }, t);
+    tl.fromTo(s, { x: 90 }, { x: 0, duration: 0.32, ease: "power4.out" }, t);
+    tl.fromTo(s, { scale: 1.0 }, { scale: 1.045, duration: end - t, ease: "none" }, t);
+    tl.fromTo("#cap" + i, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3 }, t + 0.05);
+    if (i < 5) tl.set([s, "#cap" + i], { opacity: 0 }, end);
+  });
+  tl.fromTo("#phone-img", { y: 0 }, { y: -420, duration: 0.9, ease: E.io }, 33.05);
+  tl.to(["#s5-text", "#s5-count", "#m5", "#cap5"], { opacity: 0, duration: 0.25, ease: "power1.in" }, 34.55);
+
+  /* ================= Scene 6: final (34.8–40) ================= */
+  tl.fromTo("#s6", { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.45, ease: "power3.inOut" }, 34.7);
+  tl.fromTo("#seal", { opacity: 0, scale: 0.88, rotation: -8, y: 20 }, { opacity: 1, scale: 1, rotation: 0, y: 0, duration: 1.3, ease: E.expo }, 35.1);
+  tl.fromTo("#seal .sweep", { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: 1.2, ease: E.sine }, 35.7);
+  tl.fromTo("#s6-title", { opacity: 0, y: 18, scale: 1.08 }, { opacity: 1, y: 0, scale: 1, duration: 1.0, ease: E.expo }, 35.6);
+  tl.fromTo("#s6-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 35.95);
+  tl.fromTo("#s6-cta", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 36.2);
+  shelf6.forEach((b, i) => tl.fromTo(b, { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "back.out(1.4)" }, 35.4 + Math.abs(i - 19.5) * 0.03));
+
+  tl.to({}, { duration: 0 }, 40);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+  tl.seek(0);
+})();
+</script>
+</body>
+</html>

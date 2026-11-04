@@ -1,0 +1,13 @@
+# Hyperframes caches, snapshots and check reports
+.hyperframes/
+
+# Intermediate renders and QA sheets (finals live in this folder's root)
+work/render-*.mp4
+work/qa/
+
+# Raw 2x captures and copied logos: regenerate with work/scripts/capture.cjs
+work/shots/
+work/assets/
+
+# Vertical project reuses composition/assets (copied by work/scripts/make-vertical.cjs)
+composition-vertical/assets/

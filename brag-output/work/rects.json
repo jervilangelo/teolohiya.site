@@ -1,0 +1,740 @@
+{
+ "home": {
+  "docH": 1848,
+  "h1": {
+   "x": 168,
+   "y": 132,
+   "w": 896,
+   "h": 220
+  },
+  "search": {
+   "x": 168,
+   "y": 467,
+   "w": 512,
+   "h": 49
+  },
+  "q": {
+   "x": 168,
+   "y": 467,
+   "w": 446,
+   "h": 48
+  },
+  "cat:Reformed Theology": {
+   "x": 168,
+   "y": 629,
+   "w": 122,
+   "h": 19
+  },
+  "cat:Puritan Literature": {
+   "x": 310,
+   "y": 629,
+   "w": 109,
+   "h": 19
+  },
+  "cat:Systematic Theology": {
+   "x": 439,
+   "y": 629,
+   "w": 129,
+   "h": 19
+  },
+  "cat:Church History": {
+   "x": 749,
+   "y": 629,
+   "w": 94,
+   "h": 19
+  },
+  "cat:All 15 categories": {
+   "x": 1108,
+   "y": 629,
+   "w": 104,
+   "h": 19
+  },
+  "spines": {
+   "x": 168,
+   "y": 688,
+   "w": 1104,
+   "h": 96
+  },
+  "recent": {
+   "x": 168,
+   "y": 800,
+   "w": 92,
+   "h": 20
+  },
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [
+   {
+    "x": 168,
+    "y": 836,
+    "w": 264,
+    "h": 420
+   },
+   {
+    "x": 448,
+    "y": 836,
+    "w": 264,
+    "h": 420
+   }
+  ],
+  "contact": null,
+  "report": null,
+  "disclaimer": null,
+  "dl": null,
+  "gallery": {
+   "x": 168,
+   "y": 836,
+   "w": 264,
+   "h": 352
+  },
+  "imgs": [
+   {
+    "x": 168,
+    "y": 836,
+    "w": 264,
+    "h": 352
+   },
+   {
+    "x": 448,
+    "y": 836,
+    "w": 264,
+    "h": 352
+   }
+  ],
+  "mainH1": {
+   "x": 168,
+   "y": 132,
+   "w": 896,
+   "h": 220
+  },
+  "footer": {
+   "x": 0,
+   "y": 1432,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": [
+   {
+    "t": "Recently listed",
+    "x": 168,
+    "y": 800,
+    "w": 92,
+    "h": 20
+   }
+  ]
+ },
+ "browse": {
+  "docH": 1312,
+  "h1": {
+   "x": 168,
+   "y": 76,
+   "w": 1104,
+   "h": 72
+  },
+  "search": {
+   "x": 168,
+   "y": 172,
+   "w": 1104,
+   "h": 148
+  },
+  "q": {
+   "x": 168,
+   "y": 196,
+   "w": 546,
+   "h": 44
+  },
+  "cat:Reformed Theology": null,
+  "cat:Puritan Literature": null,
+  "cat:Systematic Theology": null,
+  "cat:Church History": null,
+  "cat:All 15 categories": null,
+  "spines": null,
+  "recent": null,
+  "f:category": {
+   "x": 726,
+   "y": 196,
+   "w": 267,
+   "h": 44
+  },
+  "f:condition": {
+   "x": 1005,
+   "y": 196,
+   "w": 267,
+   "h": 44
+  },
+  "f:location": {
+   "x": 168,
+   "y": 276,
+   "w": 267,
+   "h": 44
+  },
+  "f:min": {
+   "x": 447,
+   "y": 276,
+   "w": 267,
+   "h": 44
+  },
+  "f:max": {
+   "x": 726,
+   "y": 276,
+   "w": 267,
+   "h": 44
+  },
+  "cards": [
+   {
+    "x": 168,
+    "y": 380,
+    "w": 264,
+    "h": 420
+   },
+   {
+    "x": 448,
+    "y": 380,
+    "w": 264,
+    "h": 420
+   }
+  ],
+  "contact": null,
+  "report": null,
+  "disclaimer": null,
+  "dl": null,
+  "gallery": {
+   "x": 168,
+   "y": 380,
+   "w": 264,
+   "h": 352
+  },
+  "imgs": [
+   {
+    "x": 168,
+    "y": 380,
+    "w": 264,
+    "h": 352
+   },
+   {
+    "x": 448,
+    "y": 380,
+    "w": 264,
+    "h": 352
+   }
+  ],
+  "mainH1": {
+   "x": 168,
+   "y": 76,
+   "w": 1104,
+   "h": 72
+  },
+  "footer": {
+   "x": 0,
+   "y": 896,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": []
+ },
+ "book0": {
+  "docH": 1469,
+  "h1": {
+   "x": 740,
+   "y": 172,
+   "w": 532,
+   "h": 48
+  },
+  "search": null,
+  "q": null,
+  "cat:Reformed Theology": null,
+  "cat:Puritan Literature": null,
+  "cat:Systematic Theology": null,
+  "cat:Church History": null,
+  "cat:All 15 categories": null,
+  "spines": null,
+  "recent": null,
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [],
+  "contact": {
+   "x": 740,
+   "y": 569,
+   "w": 141,
+   "h": 48
+  },
+  "report": {
+   "x": 901,
+   "y": 583,
+   "w": 108,
+   "h": 20
+  },
+  "disclaimer": {
+   "x": 740,
+   "y": 633,
+   "w": 448,
+   "h": 40
+  },
+  "dl": {
+   "x": 740,
+   "y": 344,
+   "w": 532,
+   "h": 104
+  },
+  "gallery": {
+   "x": 168,
+   "y": 148,
+   "w": 532,
+   "h": 709
+  },
+  "imgs": [
+   {
+    "x": 168,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 700,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 1232,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 168,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   },
+   {
+    "x": 240,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   },
+   {
+    "x": 312,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   }
+  ],
+  "mainH1": {
+   "x": 740,
+   "y": 172,
+   "w": 532,
+   "h": 48
+  },
+  "footer": {
+   "x": 0,
+   "y": 1052,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": []
+ },
+ "book1": {
+  "docH": 1469,
+  "h1": {
+   "x": 740,
+   "y": 172,
+   "w": 532,
+   "h": 48
+  },
+  "search": null,
+  "q": null,
+  "cat:Reformed Theology": null,
+  "cat:Puritan Literature": null,
+  "cat:Systematic Theology": null,
+  "cat:Church History": null,
+  "cat:All 15 categories": null,
+  "spines": null,
+  "recent": null,
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [],
+  "contact": {
+   "x": 740,
+   "y": 569,
+   "w": 141,
+   "h": 48
+  },
+  "report": {
+   "x": 901,
+   "y": 583,
+   "w": 108,
+   "h": 20
+  },
+  "disclaimer": {
+   "x": 740,
+   "y": 633,
+   "w": 448,
+   "h": 40
+  },
+  "dl": {
+   "x": 740,
+   "y": 344,
+   "w": 532,
+   "h": 104
+  },
+  "gallery": {
+   "x": 168,
+   "y": 148,
+   "w": 532,
+   "h": 709
+  },
+  "imgs": [
+   {
+    "x": 168,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 700,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 1232,
+    "y": 148,
+    "w": 532,
+    "h": 709
+   },
+   {
+    "x": 168,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   },
+   {
+    "x": 240,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   },
+   {
+    "x": 312,
+    "y": 869,
+    "w": 64,
+    "h": 80
+   }
+  ],
+  "mainH1": {
+   "x": 740,
+   "y": 172,
+   "w": 532,
+   "h": 48
+  },
+  "footer": {
+   "x": 0,
+   "y": 1052,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": []
+ },
+ "guidelines": {
+  "docH": 4916,
+  "h1": {
+   "x": 168,
+   "y": 100,
+   "w": 1104,
+   "h": 60
+  },
+  "search": null,
+  "q": null,
+  "cat:Reformed Theology": null,
+  "cat:Puritan Literature": null,
+  "cat:Systematic Theology": null,
+  "cat:Church History": null,
+  "cat:All 15 categories": null,
+  "spines": null,
+  "recent": null,
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [],
+  "contact": null,
+  "report": null,
+  "disclaimer": null,
+  "dl": null,
+  "gallery": null,
+  "imgs": [],
+  "mainH1": {
+   "x": 168,
+   "y": 100,
+   "w": 1104,
+   "h": 60
+  },
+  "footer": {
+   "x": 0,
+   "y": 4499,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": [
+   {
+    "t": "About Teolohiya.site",
+    "x": 456,
+    "y": 253,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "How transactions work",
+    "x": 456,
+    "y": 635,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Buyer safety",
+    "x": 456,
+    "y": 1019,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Seller responsibilities",
+    "x": 456,
+    "y": 1451,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Copyright and authenticity",
+    "x": 456,
+    "y": 1831,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Biblical and theological standards",
+    "x": 456,
+    "y": 2459,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Reporting a listing",
+    "x": 456,
+    "y": 3011,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Community conduct",
+    "x": 456,
+    "y": 3485,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Privacy",
+    "x": 456,
+    "y": 3705,
+    "w": 672,
+    "h": 36
+   },
+   {
+    "t": "Disclaimer",
+    "x": 456,
+    "y": 4207,
+    "w": 672,
+    "h": 36
+   }
+  ]
+ },
+ "sell": {
+  "docH": 1246,
+  "h1": {
+   "x": 360,
+   "y": 100,
+   "w": 720,
+   "h": 48
+  },
+  "search": null,
+  "q": null,
+  "cat:Reformed Theology": null,
+  "cat:Puritan Literature": null,
+  "cat:Systematic Theology": null,
+  "cat:Church History": null,
+  "cat:All 15 categories": null,
+  "spines": null,
+  "recent": null,
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [],
+  "contact": null,
+  "report": null,
+  "disclaimer": null,
+  "dl": null,
+  "gallery": null,
+  "imgs": [],
+  "mainH1": {
+   "x": 360,
+   "y": 100,
+   "w": 720,
+   "h": 48
+  },
+  "footer": {
+   "x": 0,
+   "y": 830,
+   "w": 1440,
+   "h": 416
+  },
+  "guideHeads": [
+   {
+    "t": "Welcome to Teolohiya.site",
+    "x": 512,
+    "y": 264,
+    "w": 416,
+    "h": 36
+   }
+  ]
+ },
+ "mhome": {
+  "docH": 1804,
+  "h1": {
+   "x": 24,
+   "y": 140,
+   "w": 382,
+   "h": 110
+  },
+  "search": {
+   "x": 24,
+   "y": 394,
+   "w": 382,
+   "h": 49
+  },
+  "q": {
+   "x": 24,
+   "y": 394,
+   "w": 316,
+   "h": 48
+  },
+  "cat:Reformed Theology": {
+   "x": 24,
+   "y": 556,
+   "w": 122,
+   "h": 19
+  },
+  "cat:Puritan Literature": {
+   "x": 166,
+   "y": 556,
+   "w": 109,
+   "h": 19
+  },
+  "cat:Systematic Theology": {
+   "x": 24,
+   "y": 584,
+   "w": 129,
+   "h": 19
+  },
+  "cat:Church History": {
+   "x": 24,
+   "y": 612,
+   "w": 94,
+   "h": 19
+  },
+  "cat:All 15 categories": {
+   "x": 24,
+   "y": 640,
+   "w": 104,
+   "h": 19
+  },
+  "spines": {
+   "x": 24,
+   "y": 699,
+   "w": 382,
+   "h": 96
+  },
+  "recent": {
+   "x": 24,
+   "y": 811,
+   "w": 92,
+   "h": 20
+  },
+  "f:category": null,
+  "f:condition": null,
+  "f:location": null,
+  "f:min": null,
+  "f:max": null,
+  "cards": [
+   {
+    "x": 24,
+    "y": 847,
+    "w": 183,
+    "h": 332
+   },
+   {
+    "x": 223,
+    "y": 847,
+    "w": 183,
+    "h": 312
+   }
+  ],
+  "contact": null,
+  "report": null,
+  "disclaimer": null,
+  "dl": null,
+  "gallery": {
+   "x": 24,
+   "y": 847,
+   "w": 183,
+   "h": 244
+  },
+  "imgs": [
+   {
+    "x": 24,
+    "y": 847,
+    "w": 183,
+    "h": 244
+   },
+   {
+    "x": 223,
+    "y": 847,
+    "w": 183,
+    "h": 244
+   }
+  ],
+  "mainH1": {
+   "x": 24,
+   "y": 140,
+   "w": 382,
+   "h": 110
+  },
+  "footer": {
+   "x": 0,
+   "y": 1355,
+   "w": 430,
+   "h": 450
+  },
+  "guideHeads": [
+   {
+    "t": "Recently listed",
+    "x": 24,
+    "y": 811,
+    "w": 92,
+    "h": 20
+   }
+  ]
+ }
+}
