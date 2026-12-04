@@ -1,5 +1,4 @@
-﻿"use client";
-import { Fragment } from "react";
+"use client";
 import { isStaff, useRole } from "@/lib/demo-role";
 import { RolePicker } from "./role-picker";
 
@@ -16,5 +15,5 @@ export function AuthGate({ children, access = "member" }: {
       <RolePicker />
     </div>
   );
-  return <Fragment key={role}>{children}</Fragment>;
+  return <div key={role} className="fade-in">{children}</div>;
 }

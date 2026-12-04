@@ -10,7 +10,7 @@ import { timeAgo, formatDateTime } from "@/lib/time";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { ReportsPanel } from "@/components/reports-panel";
 import { LivePanel } from "@/components/live-panel";
-import { RowsSkeleton } from "@/components/skeletons";
+import { DashboardSkeleton } from "@/components/skeletons";
 
 type Log = {
   id: string;
@@ -99,7 +99,7 @@ export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean
     setBusy(false);
   }
 
-  if (data === undefined) return msg ? <p role="alert" className="py-10">{msg}</p> : <RowsSkeleton />;
+  if (data === undefined) return msg ? <p role="alert" className="py-10">{msg}</p> : <DashboardSkeleton />;
   if (data === null) return <p className="py-10">You are not authorized to view this page.</p>;
 
   const byId = new Map(data.listings.map((l) => [l.id, l]));
@@ -145,13 +145,13 @@ export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean
         {tabBtn("history", "History")}
       </div>
 
-      {msg && <p role="status" className="mt-4 text-sm">{msg}</p>}
+      {msg && <p key={msg} role="status" className="dashboard-notice mt-4 text-sm">{msg}</p>}
 
       {tab === "queue" && (
         queue.length === 0 ? (
           <p className="py-10">Nothing is waiting for review.</p>
         ) : (
-          <ul className="divide-y divide-[var(--ink)]/15">
+          <ul className="fade-in divide-y divide-[var(--ink)]/15">
             {queue.map((b) => {
               const own = b.owner === data.me;
               const blocked = own && !data.isAdmin;
@@ -248,7 +248,7 @@ export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean
         logs.length === 0 ? (
           <p className="py-10">No activity yet.</p>
         ) : (
-          <ul className="divide-y divide-[var(--ink)]/15">
+          <ul className="fade-in divide-y divide-[var(--ink)]/15">
             {logs.map((l) => {
               const book = l.listingId ? byId.get(l.listingId) : undefined;
               return (

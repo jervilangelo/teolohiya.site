@@ -1,10 +1,12 @@
 "use client";
+import { useActionDialog } from "@/components/action-dialog";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useRole, isStaff } from "@/lib/demo-role";
 import { client } from "@/lib/data";
 
 export function StaffRemove({ id }: { id: string }) {
+  const ask = useActionDialog();
   const router = useRouter();
   const role = useRole();
   const [busy, setBusy] = useState(false);
@@ -13,8 +15,9 @@ export function StaffRemove({ id }: { id: string }) {
   if (!isStaff(role)) return null;
 
   async function remove() {
-    const reason = (window.prompt("Why is this listing being removed? The seller will see this reason.") ?? "").trim();
-    if (reason.length < 3) { setMsg("Removal cancelled: a reason is required."); return; }
+    const confirmation = await ask({ title: "Remove listing?", message: "The seller will see the reason in their dashboard.", action: "Remove listing", reason: true });
+    if (!confirmation) return;
+    const reason = String(confirmation.get("reason")).trim();
     setMsg("");
     setBusy(true);
     try {

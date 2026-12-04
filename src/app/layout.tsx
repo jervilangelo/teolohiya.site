@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { assetPath } from "@/lib/routes";
+import { ActionDialogProvider } from "@/components/action-dialog";
 import { RouteProgress } from "@/components/route-progress";
 import "./globals.css";
 
@@ -50,7 +51,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-[var(--green)] focus:px-4 focus:py-2 focus:text-[var(--cream)]">Skip to content</a>
         <RouteProgress />
-        {children}
+        <ActionDialogProvider>{children}</ActionDialogProvider>
       </body>
     </html>
   );

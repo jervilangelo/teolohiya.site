@@ -1,5 +1,6 @@
 "use client";
 import Link, { useLinkStatus } from "next/link";
+import { usePathname } from "next/navigation";
 
 function Inner({ children }: { children: React.ReactNode }) {
   const { pending } = useLinkStatus();
@@ -19,8 +20,10 @@ export function NavLink({
   className?: string;
   children: React.ReactNode;
 }) {
+  const pathname = usePathname();
+  const current = pathname.replace(/\/$/, "") === href.replace(/\/$/, "");
   return (
-    <Link href={href} className={className}>
+    <Link href={href} className={className} aria-current={current ? "page" : undefined}>
       <Inner>{children}</Inner>
     </Link>
   );

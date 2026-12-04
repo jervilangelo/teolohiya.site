@@ -1,10 +1,13 @@
 "use client";
+import { useActionDialog } from "@/components/action-dialog";
 import { useEffect, useState } from "react";
 import { client } from "@/lib/data";
+import { RowsSkeleton } from "@/components/skeletons";
 import { formatDate } from "@/lib/time";
 
 type Person = { username: string; email: string; status: string; createdAt: string; role: string };
 export function TeamManager() {
+  const ask = useActionDialog();
   const [team, setTeam] = useState<Awaited<ReturnType<typeof client.queries.listTeam>>["data"] | null>(null);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Person[] | null>(null);
@@ -33,7 +36,7 @@ export function TeamManager() {
   }
 
   async function change(p: Person, enable: boolean) {
-    if (!enable && !confirm("Remove moderator access for " + p.email + "?")) return;
+    if (!enable && !await ask({ title: "Remove moderator access?", message: p.email + " will return to the Member role.", action: "Remove access" })) return;
     setMsg("");
     setBusy(true);
     try {
@@ -106,7 +109,7 @@ export function TeamManager() {
       <section>
         <h2 className="serif text-2xl">Current team</h2>
         {!team ? (
-          <p className="mt-3 text-sm">Loading...</p>
+          <RowsSkeleton count={2} label="Loading the team" />
         ) : (
           <div className="mt-3 space-y-6">
             <div>

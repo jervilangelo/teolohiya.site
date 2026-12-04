@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AuthNav } from "./auth-nav";
@@ -9,11 +9,15 @@ export function HeaderNav() {
   const pathname = usePathname();
   const [openFor, setOpenFor] = useState<string | null>(null);
   const open = openFor === pathname;
+  const toggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpenFor(null);
+      if (e.key === "Escape") {
+        setOpenFor(null);
+        toggle.current?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -22,6 +26,7 @@ export function HeaderNav() {
   return (
     <>
       <button
+        ref={toggle}
         type="button"
         onClick={() => setOpenFor(open ? null : pathname)}
         aria-expanded={open}
@@ -34,14 +39,11 @@ export function HeaderNav() {
       <nav
         id="site-nav"
         aria-label="Main"
-        className={`site-nav text-sm lg:static lg:z-auto lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 ${
-          open
-            ? "menu-in absolute left-0 right-0 top-full z-20 flex flex-col border-y border-[var(--ink)]/15 bg-[var(--cream)] px-6 py-2"
-            : "hidden"
-        }`}
+        data-open={open}
+        className="site-nav text-sm lg:flex lg:items-center lg:gap-6"
       >
-        <NavLink href="/browse" className="transition-opacity duration-150 hover:opacity-60">Browse</NavLink>
-        <NavLink href="/guidelines" className="transition-opacity duration-150 hover:opacity-60">Guidelines</NavLink>
+        <NavLink href="/browse" className="text-link">Browse</NavLink>
+        <NavLink href="/guidelines" className="text-link">Guidelines</NavLink>
         <AuthNav />
         <NavLink
           href="/sell"

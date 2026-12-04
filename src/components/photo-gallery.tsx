@@ -2,12 +2,20 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Photo } from "./photo";
+import { EditionCover } from "./edition-cover";
 
-export function PhotoGallery({ paths, title, color }: { paths: string[]; title: string; color: string }) {
+export function PhotoGallery({ paths, title, color, edition, author }: {
+  paths: string[];
+  title: string;
+  color: string;
+  edition?: { path: string; label: string; source: string };
+  author?: string;
+}) {
   const track = useRef<HTMLUListElement>(null);
   const raf = useRef(0);
   const [index, setIndex] = useState(0);
-  const count = paths.length;
+  const items = edition ? [edition.path, ...paths] : paths;
+  const count = items.length;
 
   const goTo = useCallback(
     (i: number) => {
@@ -32,8 +40,8 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
 
   if (count === 0) {
     return (
-      <div className="flex aspect-[3/4] flex-col justify-end p-6 text-[var(--cream)]" style={{ background: color }}>
-        <span className="serif text-4xl leading-tight">{title}</span>
+      <div className="catalog-stage">
+        <EditionCover title={title} author={author ?? ""} color={color} />
       </div>
     );
   }
@@ -57,21 +65,21 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
         <ul
           ref={track}
           onScroll={onScroll}
-          className="flex aspect-[3/4] snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[var(--ink)]/[0.06] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex aspect-[4/5] snap-x snap-mandatory overflow-x-auto overscroll-x-contain bg-[var(--ink)]/[0.06] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {paths.map((p, i) => (
+          {items.map((p, i) => (
             <li
               key={i + ":" + p}
               role="group"
               aria-roledescription="slide"
               aria-label={i + 1 + " of " + count}
-              className="aspect-[3/4] w-full shrink-0 snap-center"
+              className="h-full w-full shrink-0 snap-center px-4 py-3 sm:p-6"
             >
               <Photo
                 path={p}
-                alt={title + ", photo " + (i + 1) + " of " + count}
+                alt={edition && i === 0 ? title + " — " + edition.label : title + ", photo " + (i + (edition ? 0 : 1)) + " of " + paths.length}
                 eager={Math.abs(i - index) <= 1}
-                className="h-full w-full object-contain"
+                className="gallery-image h-full w-full object-contain"
               />
             </li>
           ))}
@@ -95,7 +103,7 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
 
       {count > 1 && (
         <ul className="mt-3 flex gap-2">
-          {paths.map((p, i) => (
+          {items.map((p, i) => (
             <li key={i + ":" + p}>
               <button
                 type="button"
@@ -112,6 +120,11 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
             </li>
           ))}
         </ul>
+      )}
+      {edition && (
+        <p className="mt-3 text-sm text-[var(--muted)]">
+          {index === 0 ? <>Illustrative edition artwork · <a className="text-link" href={edition.source}>{edition.label}</a></> : "Demo photo · simulated physical copy"}
+        </p>
       )}
     </div>
   );

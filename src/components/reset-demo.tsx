@@ -1,14 +1,16 @@
-﻿"use client";
+"use client";
+import { useActionDialog } from "./action-dialog";
 import { useState } from "react";
 import { resetDemo } from "@/lib/data";
 import { setRole } from "@/lib/demo-role";
 
 export function ResetDemo() {
+  const ask = useActionDialog();
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
   async function reset() {
-    if (!window.confirm("Restore the sample listings and clear your changes in this browser?")) return;
+    if (!await ask({ title: "Reset demo?", message: "This restores sample listings and clears changes in this browser.", action: "Reset demo" })) return;
     setBusy(true);
     try {
       await resetDemo();

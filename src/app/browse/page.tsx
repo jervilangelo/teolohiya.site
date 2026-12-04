@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
-import { CardGridSkeleton } from "@/components/skeletons";
+import { BrowseSkeleton } from "@/components/skeletons";
 import { BrowseFilters } from "./browse-filters";
 
 export default function Browse() {
@@ -9,7 +9,7 @@ export default function Browse() {
       <SiteHeader />
       <main id="main" className="mx-auto max-w-6xl px-6">
         <h1 className="serif pt-6 text-5xl tracking-tight">Browse books</h1>
-        <Suspense fallback={<CardGridSkeleton count={8} />}><BrowseFilters /></Suspense>
+        <Suspense fallback={<BrowseSkeleton />}><BrowseFilters /></Suspense>
       </main>
       <SiteFooter />
     </>

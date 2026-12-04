@@ -9,6 +9,15 @@ import { BookDetailSkeleton } from "@/components/skeletons";
 import { PhotoGallery } from "@/components/photo-gallery";
 import { ReportListing } from "@/components/report-listing";
 import { StaffRemove } from "@/components/staff-remove";
+import { editionFor } from "@/lib/editions";
+import { Suspense } from "react";
+import { useSearchParams } from "next/navigation";
+
+function BackToBrowse() {
+  const back = useSearchParams().get("back");
+  const href = back && /^\/browse\/\?[^#]*$/.test(back) ? back : "/browse/";
+  return <Link href={href} scroll={!back} className="text-link text-sm">&larr; Browse books</Link>;
+}
 
 export function BookDetail({ id }: { id: string }) {
   const [b, setB] = useState<BookView | null | undefined>(undefined);
@@ -36,9 +45,11 @@ export function BookDetail({ id }: { id: string }) {
 
   return (
     <div>
-      <Link href="/browse" className="text-sm underline-offset-4 hover:underline">&larr; Browse books</Link>
-      <div className="mt-6 grid gap-10 md:grid-cols-2">
-        <PhotoGallery paths={b.photoPaths} title={b.title} color={b.color} />
+      <Suspense fallback={<Link href="/browse/" className="text-link text-sm">&larr; Browse books</Link>}>
+        <BackToBrowse />
+      </Suspense>
+      <div className="fade-in mt-6 grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12">
+        <PhotoGallery paths={b.photoPaths} title={b.title} author={b.author} color={b.color} edition={editionFor(b.id)} />
         <div>
           <p className="text-sm text-[var(--muted)]">{b.category}</p>
           <h1 className="serif mt-1 text-5xl leading-none tracking-tight">{b.title}</h1>

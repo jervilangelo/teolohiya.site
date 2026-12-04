@@ -1,11 +1,11 @@
-﻿"use client";
+"use client";
 import Link from "next/link";
 import { isStaff, useRole } from "@/lib/demo-role";
 import { RolePicker } from "./role-picker";
 
 export function AuthNav() {
   const role = useRole();
-  const item = "transition-opacity hover:opacity-60";
+  const item = "text-link";
   return (
     <>
       {isStaff(role) && <Link href="/moderate" className={item}>Moderate</Link>}

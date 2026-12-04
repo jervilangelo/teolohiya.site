@@ -1,8 +1,10 @@
 "use client";
+import { useActionDialog } from "@/components/action-dialog";
 import { bookHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { client } from "@/lib/data";
+import { RowsSkeleton } from "./skeletons";
 import { timeAgo } from "@/lib/time";
 
 type Row = { id: string; targetId: string; reason: string; title: string; live: boolean; createdAt: string };
@@ -24,6 +26,7 @@ async function loadReports(): Promise<Row[]> {
 }
 
 export function ReportsPanel() {
+  const ask = useActionDialog();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
@@ -40,8 +43,9 @@ export function ReportsPanel() {
     setMsg("");
     let reason = "";
     if (removeListing) {
-      reason = (window.prompt("Why is this listing being removed? The seller will see this reason.") ?? "").trim();
-      if (reason.length < 3) { setMsg("Removal cancelled: a reason is required."); return; }
+      const confirmation = await ask({ title: "Remove listing?", message: "The seller will see the reason in their dashboard.", action: "Remove listing", reason: true });
+      if (!confirmation) return;
+      reason = String(confirmation.get("reason")).trim();
     }
     setBusy(true);
     try {
@@ -53,11 +57,11 @@ export function ReportsPanel() {
     setBusy(false);
   }
 
-  if (rows === null) return msg ? <p role="alert" className="py-6">{msg}</p> : <p className="py-6">Loading...</p>;
+  if (rows === null) return msg ? <p role="alert" className="py-6">{msg}</p> : <RowsSkeleton label="Loading reports" />;
 
   return (
     <div className="mt-4">
-      {msg && <p role="alert" className="mb-4 text-sm">{msg}</p>}
+      {msg && <p key={msg} role="alert" className="dashboard-notice mb-4 text-sm">{msg}</p>}
       {rows.length === 0 ? (
         <p>No open reports.</p>
       ) : (

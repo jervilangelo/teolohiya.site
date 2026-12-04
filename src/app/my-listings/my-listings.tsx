@@ -1,4 +1,5 @@
 "use client";
+import { useActionDialog } from "@/components/action-dialog";
 import { bookHref, editHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -36,6 +37,7 @@ function describe(b: Row): { label: string; note?: string } {
 }
 
 export function MyListings() {
+  const ask = useActionDialog();
   const [rows, setRows] = useState<Row[] | null>(null);
   const [msg, setMsg] = useState("");
   const [busyId, setBusyId] = useState("");
@@ -64,13 +66,13 @@ export function MyListings() {
   const submit = (b: Row) =>
     run(b.id, () => client.mutations.submitListing({ listingId: b.id }), "Submitted for review.");
 
-  const withdraw = (b: Row) => {
-    if (!confirm('Take "' + b.title + '" offline? You can edit it and submit it again later.')) return;
+  const withdraw = async (b: Row) => {
+    if (!await ask({ title: "Withdraw listing?", message: b.title + " will go offline. You can edit and resubmit it later.", action: "Withdraw listing" })) return;
     return run(b.id, () => client.mutations.takeOffline({ listingId: b.id, status: "WITHDRAWN" }), "Your listing is offline.");
   };
 
-  const remove = (b: Row) => {
-    if (!confirm('Delete "' + b.title + '"? This also deletes its photos and can\'t be undone.')) return;
+  const remove = async (b: Row) => {
+    if (!await ask({ title: "Delete listing?", message: b.title + " and its photos will be removed from this browser.", action: "Delete listing" })) return;
     return run(b.id, () => client.mutations.deleteListingSafe({ listingId: b.id }), "Listing deleted.");
   };
 
@@ -87,7 +89,7 @@ export function MyListings() {
 
   return (
     <div className="fade-in">
-      {msg && <p role="status" className="mt-6 text-sm">{msg}</p>}
+      {msg && <p key={msg} role="status" className="dashboard-notice mt-6 text-sm">{msg}</p>}
       <Link href="/sell" className="mt-5 inline-block underline underline-offset-4">Create a demo listing</Link>
       <ul className="mt-6 divide-y divide-[var(--ink)]/15 border-y border-[var(--ink)]/15">
         {rows.map((b) => {
@@ -102,7 +104,7 @@ export function MyListings() {
                     {b.author} &middot; {peso(b.price)} &middot; {b.condition} &middot; {b.city}
                   </p>
                   <p className="mt-1 text-sm">
-                    <span className="border border-[var(--ink)]/30 px-2 py-0.5 text-xs">{d.label}</span>
+                    <span key={b.status} data-status={b.status} className="dashboard-status fade-in">{d.label}</span>
                     {b.status === "PENDING" && b.submittedAt && (
                       <span className="ml-2 text-xs text-[var(--muted)]">submitted {timeAgo(b.submittedAt).toLowerCase()}</span>
                     )}

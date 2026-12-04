@@ -1,13 +1,15 @@
 "use client";
 import { ALL_CATEGORIES, CONDITIONS } from "@/lib/sample-data";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { BrowseResults } from "./browse-results";
 
 const field = "h-11 w-full border border-[var(--ink)]/30 bg-transparent px-3 outline-none focus:border-[var(--green)]";
 
 export function BrowseFilters() {
   const sp = useSearchParams();
+  const router = useRouter();
+  const back = "/browse/?" + sp.toString();
   const get = (name: string) => sp.get(name) ?? "";
   const q = get("q").trim();
   const category = get("category");
@@ -18,8 +20,15 @@ export function BrowseFilters() {
 
   return (
     <>
-        <form key={sp.toString()} className="mt-6 grid gap-3 md:grid-cols-4" role="search">
-          <div className="md:col-span-2">
+        <form key={sp.toString()} className="filter-panel mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="search" onSubmit={(event) => {
+          event.preventDefault();
+          const query = new URLSearchParams();
+          for (const [key, value] of new FormData(event.currentTarget)) {
+            if (typeof value === "string" && value.trim()) query.set(key, value.trim());
+          }
+          router.push("/browse/?" + query.toString(), { scroll: false });
+        }}>
+          <div className="sm:col-span-2">
             <label htmlFor="q" className="text-sm">Title or author</label>
             <input id="q" name="q" defaultValue={get("q")} className={field} />
           </div>
@@ -54,7 +63,7 @@ export function BrowseFilters() {
             <Link href="/browse" className="pb-2 text-sm underline-offset-4 hover:underline">Clear</Link>
           </div>
         </form>
-        <BrowseResults q={q} category={category} condition={condition} location={location} min={min} max={max} />
+        <BrowseResults back={back} q={q} category={category} condition={condition} location={location} min={min} max={max} />
     </>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { useActionDialog } from "@/components/action-dialog";
 import { bookHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -9,6 +10,7 @@ import { timeAgo } from "@/lib/time";
 import { RowsSkeleton } from "@/components/skeletons";
 
 export function LivePanel() {
+  const ask = useActionDialog();
   const [rows, setRows] = useState<BookView[] | null>(null);
   const [q, setQ] = useState("");
   const [msg, setMsg] = useState("");
@@ -25,8 +27,9 @@ export function LivePanel() {
   }, []);
 
   async function remove(b: BookView) {
-    const reason = (window.prompt('Why is "' + b.title + '" being removed? The seller will see this reason.') ?? "").trim();
-    if (reason.length < 3) { setMsg("Removal cancelled: a reason is required."); return; }
+    const confirmation = await ask({ title: "Remove listing?", message: "The seller will see the reason in their dashboard.", action: "Remove listing", reason: true });
+    if (!confirmation) return;
+    const reason = String(confirmation.get("reason")).trim();
     setMsg("");
     setBusy(true);
     try {
@@ -60,7 +63,7 @@ export function LivePanel() {
         placeholder="Search by title, author or seller"
         className="h-11 w-full max-w-md border border-[var(--ink)]/30 bg-transparent px-3 outline-none focus:border-[var(--green)]"
       />
-      {msg && <p role="status" className="mt-4 text-sm">{msg}</p>}
+      {msg && <p key={msg} role="status" className="dashboard-notice mt-4 text-sm">{msg}</p>}
       {shown.length === 0 ? (
         <p className="py-8">No live listings match.</p>
       ) : (

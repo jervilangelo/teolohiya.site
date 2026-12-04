@@ -40,6 +40,10 @@ npm run build
 
 Open [localhost:3000](http://localhost:3000). The build writes to `out/`; use an HTTP static file server to preview it. GitHub Actions uses the Pages base path for deployment and publishes only `out/`. GitHub Pages manages HTTPS and does not expose project-level controls for the prior custom response headers. The demo sets a browser referrer policy in the document.
 
+## Edition artwork
+
+Sample listings use locally optimized edition covers for identification, separate from simulated photos. Each listing links to its edition source. Spurgeon's 1875 cover comes from the Internet Archive. Contemporary covers are credited to Common Weal Press, Penguin Classics, Eerdmans, InterVarsity Press, HarperCollins and Westminster John Knox Press (via Open Library), and Banner of Truth (via Ligonier). Publisher artwork retains its original rights.
+
 ## Launch video
 
 [![Teolohiya.site launch video — click to watch](brag-output/teolohiya-brag.jpg)](brag-output/teolohiya-brag.mp4)

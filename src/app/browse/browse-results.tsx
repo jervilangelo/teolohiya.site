@@ -6,7 +6,7 @@ import { toPublicBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 
-type Filters = { q: string; category: string; condition: string; location: string; min: number; max: number | null };
+type Filters = { back: string; q: string; category: string; condition: string; location: string; min: number; max: number | null };
 
 export function BrowseResults(f: Filters) {
   const [books, setBooks] = useState<BookView[] | null>(null);
@@ -17,6 +17,18 @@ export function BrowseResults(f: Filters) {
       .then((r) => setBooks(r.map(toPublicBook).sort((a, b) => b.postedAt.localeCompare(a.postedAt))))
       .catch(() => setFailed(true));
   }, []);
+
+  useEffect(() => {
+    if (books === null) return;
+    let position: string | null = null;
+    try {
+      position = sessionStorage.getItem(f.back);
+      sessionStorage.removeItem(f.back);
+    } catch {}
+    if (position === null) return;
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: Number(position), behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [books, f.back]);
 
   const chips = [
     f.q && "Search: " + f.q,
@@ -75,8 +87,8 @@ export function BrowseResults(f: Filters) {
           )}
         </div>
       ) : (
-        <ul className="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
-          {results.map((b, i) => <li key={b.id} className="rise" style={{ "--d": Math.min(i, 7) } as React.CSSProperties}><BookCard b={b} /></li>)}
+        <ul className="catalog-grid" key={f.back}>
+          {results.map((b, i) => <li key={b.id} className="rise" style={{ "--d": Math.min(i, 7) } as React.CSSProperties}><BookCard b={b} back={f.back} eager={i < 2} /></li>)}
         </ul>
       )}
     </div>
