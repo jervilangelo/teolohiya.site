@@ -27,14 +27,14 @@ export function HeaderNav() {
         aria-expanded={open}
         aria-controls="site-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="-mr-2 flex h-11 w-11 items-center justify-center md:hidden"
+        className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
       >
         {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
       </button>
       <nav
         id="site-nav"
         aria-label="Main"
-        className={`site-nav text-sm md:static md:z-auto md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 ${
+        className={`site-nav text-sm lg:static lg:z-auto lg:flex lg:flex-row lg:items-center lg:gap-6 lg:border-0 lg:bg-transparent lg:p-0 ${
           open
             ? "menu-in absolute left-0 right-0 top-full z-20 flex flex-col border-y border-[var(--ink)]/15 bg-[var(--cream)] px-6 py-2"
             : "hidden"

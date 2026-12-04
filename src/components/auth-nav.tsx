@@ -1,40 +1,17 @@
-"use client";
-import { useEffect, useState } from "react";
+﻿"use client";
 import Link from "next/link";
-import { fetchAuthSession, getCurrentUser, signOut } from "aws-amplify/auth";
-import { Hub } from "aws-amplify/utils";
+import { isStaff, useRole } from "@/lib/demo-role";
+import { RolePicker } from "./role-picker";
 
 export function AuthNav() {
-  const [state, setState] = useState<"loading" | "out" | "in" | "moderator" | "admin">("loading");
-
-  useEffect(() => {
-    const check = async () => {
-      try {
-        await getCurrentUser();
-        const s = await fetchAuthSession();
-        const g = s.tokens?.accessToken.payload["cognito:groups"];
-        const groups = Array.isArray(g) ? g : [];
-        setState(groups.includes("admin") ? "admin" : groups.includes("moderator") ? "moderator" : "in");
-      } catch {
-        setState("out");
-      }
-    };
-    check();
-    return Hub.listen("auth", check);
-  }, []);
-
-  if (state === "loading") return null;
-  if (state === "out") {
-    return <Link href="/login" className="transition-opacity hover:opacity-60">Log in</Link>;
-  }
+  const role = useRole();
+  const item = "transition-opacity hover:opacity-60";
   return (
     <>
-      {(state === "admin" || state === "moderator") && (
-        <Link href="/moderate" className="transition-opacity hover:opacity-60">Moderate</Link>
-      )}
-      {state === "admin" && <Link href="/admin" className="transition-opacity hover:opacity-60">Admin</Link>}
-      <Link href="/my-listings" className="transition-opacity hover:opacity-60">My listings</Link>
-      <button onClick={() => signOut()} className="transition-opacity hover:opacity-60">Log out</button>
+      {isStaff(role) && <Link href="/moderate" className={item}>Moderate</Link>}
+      {role === "admin" && <Link href="/admin" className={item}>Admin</Link>}
+      {role && role !== "guest" && <Link href="/my-listings" className={item}>My listings</Link>}
+      <RolePicker />
     </>
   );
 }

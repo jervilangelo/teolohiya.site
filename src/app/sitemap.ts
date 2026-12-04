@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
 import { SITE } from "@/lib/site";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   return [
-    { url: SITE.url + "/", lastModified: now, changeFrequency: "daily", priority: 1 },
-    { url: SITE.url + "/browse", lastModified: now, changeFrequency: "daily", priority: 0.9 },
-    { url: SITE.url + "/guidelines", lastModified: now, changeFrequency: "monthly", priority: 0.5 },
+    { url: SITE.url + "/", changeFrequency: "monthly", priority: 1 },
+    { url: SITE.url + "/browse/", changeFrequency: "monthly", priority: 0.9 },
+    { url: SITE.url + "/guidelines/", changeFrequency: "monthly", priority: 0.5 },
   ];
 }

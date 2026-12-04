@@ -1,4 +1,5 @@
 "use client";
+import { bookHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { client, fetchPublicListings } from "@/lib/data";
@@ -29,8 +30,7 @@ export function LivePanel() {
     setMsg("");
     setBusy(true);
     try {
-      const r = await client.mutations.removeListingSafe({ listingId: b.id, reason }, { authMode: "userPool" });
-      if (r.errors?.length) throw new Error(r.errors[0].message);
+      await client.mutations.removeListingSafe({ listingId: b.id, reason });
       setRows((x) => x?.filter((y) => y.id !== b.id) ?? null);
       setMsg('"' + b.title + '" was removed. The seller can see your reason.');
     } catch (err) {
@@ -74,7 +74,7 @@ export function LivePanel() {
                 </p>
               </div>
               <div className="flex gap-5 text-sm">
-                <Link href={"/book/" + b.id} className="underline-offset-4 hover:underline">View</Link>
+                <Link href={bookHref(b.id)} className="underline-offset-4 hover:underline">View</Link>
                 <button disabled={busy} onClick={() => remove(b)} className="underline-offset-4 hover:underline disabled:opacity-40">Remove</button>
               </div>
             </li>

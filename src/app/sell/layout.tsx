@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "List a book",
-  description: "List a Christian book on Teolohiya.site.",
+  description: "Create a simulated book listing using fictional details and photos.",
   robots: { index: false, follow: false },
 };
 

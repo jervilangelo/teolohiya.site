@@ -1,14 +1,10 @@
-"use client";
-import { useEffect } from "react";
-import { useRouter } from "next/navigation";
-import { BrandedAuthenticator } from "@/components/branded-authenticator";
-
-function GoHome() {
-  const router = useRouter();
-  useEffect(() => { router.replace("/"); }, [router]);
-  return <p role="status" className="py-10 text-center">Signed in. Redirecting...</p>;
-}
+﻿import { RolePicker } from "@/components/role-picker";
 
 export function LoginForm() {
-  return <BrandedAuthenticator>{() => <GoHome />}</BrandedAuthenticator>;
+  return (
+    <div className="grid gap-4">
+      <p>Choose Guest, Member, Moderator, or Administrator. These roles are simulated and require no account or personal information.</p>
+      <RolePicker />
+    </div>
+  );
 }

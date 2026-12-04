@@ -6,7 +6,7 @@ import { toPublicBook, type BookView } from "@/lib/listing";
 import { BookCard } from "@/components/book-card";
 import { CardGridSkeleton } from "@/components/skeletons";
 
-type Filters = { q: string; category: string; condition: string; location: string; min: number; max: number };
+type Filters = { q: string; category: string; condition: string; location: string; min: number; max: number | null };
 
 export function BrowseResults(f: Filters) {
   const [books, setBooks] = useState<BookView[] | null>(null);
@@ -24,7 +24,7 @@ export function BrowseResults(f: Filters) {
     f.condition && "Condition: " + f.condition,
     f.location && "Place: " + f.location,
     f.min > 0 && "From \u20B1" + f.min,
-    f.max > 0 && "Up to \u20B1" + f.max,
+    f.max !== null && "Up to \u20B1" + f.max,
   ].filter((c): c is string => typeof c === "string" && c.length > 0);
 
   if (failed)
@@ -48,7 +48,7 @@ export function BrowseResults(f: Filters) {
     (!f.category || b.category === f.category) &&
     (!f.condition || b.condition === f.condition) &&
     (!loc || b.city.toLowerCase().includes(loc) || b.province.toLowerCase().includes(loc)) &&
-    b.price >= f.min && (!f.max || b.price <= f.max)
+    b.price >= f.min && (f.max === null || b.price <= f.max)
   );
 
   return (

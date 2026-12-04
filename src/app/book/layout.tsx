@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Book details",
-  description: "Photos, price, condition, and seller details for a Christian book listed on Teolohiya.site.",
+  description: "View sample book photos, price, condition, and fictional seller details.",
+  alternates: { canonical: "/book/" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

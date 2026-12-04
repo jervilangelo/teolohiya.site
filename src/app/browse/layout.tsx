@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Browse books",
-  description: "Search Christian and theological books listed by Filipino readers. Filter by category, condition, location, and price.",
+  description: "Browse demo theology books and filter by title, author, category, condition, location, or price.",
+  alternates: { canonical: "/browse/" },
 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {

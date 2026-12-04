@@ -1,8 +1,7 @@
 "use client";
-import { useEffect, useState } from "react";
-import { getUrl } from "aws-amplify/storage";
+import { useState } from "react";
+import { assetPath } from "@/lib/routes";
 
-type Result = { path: string; src?: string; failed?: boolean };
 
 export function Photo({
   path,
@@ -15,20 +14,11 @@ export function Photo({
   className?: string;
   eager?: boolean;
 }) {
-  const [result, setResult] = useState<Result | null>(null);
+  const src = path.startsWith("/") ? assetPath(path) : path;
   const [loadedSrc, setLoadedSrc] = useState("");
+  const [failedSrc, setFailedSrc] = useState("");
 
-  useEffect(() => {
-    let live = true;
-    getUrl({ path, options: { expiresIn: 3600 } })
-      .then((r) => { if (live) setResult({ path, src: r.url.toString() }); })
-      .catch(() => { if (live) setResult({ path, failed: true }); });
-    return () => { live = false; };
-  }, [path]);
-
-  const current = result && result.path === path ? result : null;
-
-  if (current?.failed) {
+  if (failedSrc === src) {
     return (
       <div
         role="img"
@@ -39,8 +29,6 @@ export function Photo({
       </div>
     );
   }
-  if (!current?.src) return null;
-  const src = current.src;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -49,7 +37,7 @@ export function Photo({
       loading={eager ? "eager" : "lazy"}
       decoding="async"
       onLoad={() => setLoadedSrc(src)}
-      onError={() => setResult({ path, failed: true })}
+      onError={() => setFailedSrc(src)}
       className={`${className ?? ""} transition-opacity duration-300 ${loadedSrc === src ? "opacity-100" : "opacity-0"}`}
     />
   );

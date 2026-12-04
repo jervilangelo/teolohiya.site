@@ -1,6 +1,3 @@
-import "@/components/amplify-provider";
-import { uploadData, remove } from "aws-amplify/storage";
-
 export const MAX_PHOTOS = 5;
 const MAX_INPUT_BYTES = 15 * 1024 * 1024;
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -28,17 +25,12 @@ async function resize(file: File, maxSide = 1280): Promise<Blob> {
   );
 }
 
-export async function uploadPhoto(file: File): Promise<string> {
+export async function preparePhoto(file: File): Promise<string> {
   const blob = await resize(file);
-  const name = `${crypto.randomUUID()}.jpg`;
-  const { path } = await uploadData({
-    path: ({ identityId }) => `pending/${identityId}/${name}`,
-    data: blob,
-    options: { contentType: "image/jpeg" },
-  }).result;
-  return path;
-}
-
-export async function deletePhotos(paths: string[]) {
-  await Promise.allSettled(paths.map((path) => remove({ path })));
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
 }

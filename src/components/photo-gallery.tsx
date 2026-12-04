@@ -61,7 +61,7 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
         >
           {paths.map((p, i) => (
             <li
-              key={p}
+              key={i + ":" + p}
               role="group"
               aria-roledescription="slide"
               aria-label={i + 1 + " of " + count}
@@ -96,7 +96,7 @@ export function PhotoGallery({ paths, title, color }: { paths: string[]; title: 
       {count > 1 && (
         <ul className="mt-3 flex gap-2">
           {paths.map((p, i) => (
-            <li key={p}>
+            <li key={i + ":" + p}>
               <button
                 type="button"
                 onClick={() => goTo(i)}

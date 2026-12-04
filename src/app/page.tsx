@@ -1,3 +1,4 @@
+import { assetPath } from "@/lib/routes";
 import Link from "next/link";
 import { CATEGORIES, SAMPLE_BOOKS } from "@/lib/sample-data";
 import { SiteHeader, SiteFooter } from "@/components/site-chrome";
@@ -11,12 +12,12 @@ export default function Home() {
       <main id="main" className="mx-auto max-w-6xl px-6">
         <section className="pt-14 pb-10">
           <h1 className="rise serif max-w-4xl text-balance text-4xl leading-[1.02] tracking-tight md:text-6xl lg:text-7xl">
-            A public book listing for Christian books in the Philippines.
+            Christian books in the Philippines.
           </h1>
           <p style={{ "--d": 1 } as React.CSSProperties} className="rise mt-6 max-w-md text-lg leading-relaxed">
-            Find Christian theological books listed by fellow readers, or list one you are ready to pass on.
+            Explore sample theological books or try listing one as a demo member.
           </p>
-          <form action="/browse" role="search" style={{ "--d": 2 } as React.CSSProperties} className="rise mt-8 flex max-w-lg border-b border-[var(--ink)]">
+          <form action={assetPath("/browse/")} role="search" style={{ "--d": 2 } as React.CSSProperties} className="rise mt-8 flex max-w-lg border-b border-[var(--ink)]">
             <label htmlFor="q" className="sr-only">Search by title or author</label>
             <input
               id="q"
@@ -67,6 +68,13 @@ export default function Home() {
         </div>
 
         <RecentListings />
+        <section className="mt-16 max-w-2xl border-t border-[var(--ink)]/20 pt-6">
+          <h2 className="serif text-2xl">Teolohiya.site Interactive Demo</h2>
+          <p className="mt-3 text-[var(--muted)]">
+            Teolohiya.site began as a fully functional Christian theological book-listing platform on AWS.
+            To make the project sustainable, this browser-based demo preserves its design and main workflows without ongoing AWS hosting costs.
+          </p>
+        </section>
       </main>
 
       <SiteFooter />

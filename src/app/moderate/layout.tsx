@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Moderation",
-  description: "Review submitted listings.",
+  description: "Review fictional submissions as a demo moderator.",
   robots: { index: false, follow: false },
 };
 

@@ -5,34 +5,23 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit"
   },
   "dependencies": {
-    "@aws-amplify/adapter-nextjs": "^1.8.1",
-    "@aws-amplify/ui-react": "^6.15.7",
-    "aws-amplify": "^6.22.2",
     "lucide-react": "^1.61.0",
-    "next": "16.4.3",
+    "next": "16.5.0",
     "react": "19.3.0",
     "react-dom": "19.3.0"
   },
   "devDependencies": {
-    "@aws-amplify/backend": "^1.25.1",
-    "@aws-amplify/backend-cli": "^1.10.0",
-    "@aws-sdk/client-cognito-identity-provider": "^3.1158.0",
-    "@aws-sdk/client-s3": "^3.1158.0",
     "@tailwindcss/turbopack": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "aws-cdk-lib": "^2.268.0",
-    "constructs": "^10.8.1",
-    "esbuild": "^0.28.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.3",
+    "eslint-config-next": "16.5.0",
     "tailwindcss": "^4",
-    "tsx": "^4.23.15",
     "typescript": "^5.9.3"
   }
 }

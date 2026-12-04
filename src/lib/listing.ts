@@ -1,10 +1,20 @@
-import type { Schema } from "../../amplify/data/resource";
 import type { Book, Condition, Transaction } from "./sample-data";
 
-export type ListingRow = Schema["Listing"]["type"];
-export type PublicRow = Schema["PublicListing"]["type"];
-type CondEnum = NonNullable<ListingRow["condition"]>;
-type TransEnum = NonNullable<ListingRow["transaction"]>;
+export type Status = "DRAFT" | "PENDING" | "ACTIVE" | "REJECTED" | "SOLD" | "WITHDRAWN" | "REMOVED";
+type CondEnum = "NEW" | "LIKE_NEW" | "VERY_GOOD" | "GOOD" | "ACCEPTABLE" | "HEAVILY_USED";
+type TransEnum = "MEETUP" | "ONLINE" | "BOTH";
+
+export type ListingFields = {
+  title: string; author: string; category: string; condition: CondEnum; transaction: TransEnum;
+  price: number; city: string; province: string; notes: string; sellerName: string; photoPaths: string[];
+};
+export type ListingRow = ListingFields & {
+  id: string; owner: string; status: Status; rejectionReason?: string;
+  submittedAt?: string; createdAt: string; updatedAt: string;
+};
+export type PublicRow = ListingFields & {
+  id: string; sellerId: string; publishedAt: string; createdAt: string;
+};
 
 export const CONDITION_ENUM: Record<Condition, CondEnum> = {
   "New": "NEW", "Like New": "LIKE_NEW", "Very Good": "VERY_GOOD",
@@ -28,7 +38,6 @@ const cleanPaths = (list: (string | null)[] | null | undefined) =>
 
 export type BookView = Book & {
   sellerName: string;
-  contactLink: string;
   photoPaths: string[];
   postedAt: string;
   owner?: string | null;
@@ -55,7 +64,6 @@ export function toBook(l: ListingRow): BookView {
     posted: (l.createdAt ?? "").slice(0, 10),
     postedAt: l.createdAt ?? "",
     sellerName: l.sellerName,
-    contactLink: l.contactLink ?? "",
     photoPaths: cleanPaths(l.photoPaths),
     owner: l.owner,
     status: l.status,
@@ -83,16 +91,6 @@ export function toPublicBook(p: PublicRow): BookView {
     posted: when.slice(0, 10),
     postedAt: when,
     sellerName: p.sellerName,
-    contactLink: p.contactLink ?? "",
     photoPaths: cleanPaths(p.photoPaths),
   };
-}
-
-export function safeUrl(u: string): string | null {
-  try {
-    const x = new URL(u);
-    return x.protocol === "https:" || x.protocol === "http:" ? x.href : null;
-  } catch {
-    return null;
-  }
 }

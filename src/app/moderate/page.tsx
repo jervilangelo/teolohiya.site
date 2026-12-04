@@ -8,7 +8,7 @@ export default function ModeratePage() {
       <SiteHeader />
       <main id="main" className="mx-auto max-w-5xl px-6 pt-6">
         <h1 className="serif text-5xl tracking-tight">Moderation</h1>
-        <AuthGate><ModerationDashboard /></AuthGate>
+        <AuthGate access="staff"><ModerationDashboard /></AuthGate>
       </main>
       <SiteFooter />
     </>

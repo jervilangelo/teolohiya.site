@@ -1,3 +1,4 @@
+import { ResetDemo } from "./reset-demo";
 import Link from "next/link";
 import { HeaderNav } from "./header-nav";
 import { SITE } from "@/lib/site";
@@ -14,6 +15,7 @@ export function SiteHeader() {
         className={`serif text-[22px] leading-none md:text-2xl ${focus}`}
       >
         Teolohiya<span className="text-[var(--green)]">.site</span>
+        <span className="ml-2 align-middle font-sans text-xs text-[var(--muted)]">Demo Mode</span>
       </Link>
       <HeaderNav />
     </header>
@@ -28,7 +30,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-6xl">
         <div className="grid gap-10 md:grid-cols-[1.2fr_1fr]">
           <p className="serif max-w-sm text-2xl leading-snug">
-            A public book listing for Christian books in the Philippines.
+            An interactive demo for Christian theological book listings in the Philippines.
           </p>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
             <Link href="/guidelines#about" className={footerLink}>About Teolohiya.site</Link>
@@ -36,11 +38,12 @@ export function SiteFooter() {
             <Link href="/guidelines#safety" className={footerLink}>Safety information</Link>
             <Link href="/guidelines#privacy" className={footerLink}>Privacy</Link>
             <Link href="/guidelines#reporting" className={footerLink}>Report a concern</Link>
-            <a href={"mailto:" + SITE.contactEmail} className={footerLink}>Contact us</a>
+            <ResetDemo />
+            <a href={"mailto:" + SITE.contactEmail} className={footerLink}>Project contact</a>
           </nav>
         </div>
         <p className="mt-8 max-w-xl text-sm text-[#cfc8b8]">
-          Teolohiya.site is a listing board. Buyers and sellers arrange deals themselves.
+          Demo only. Listings, accounts and moderation actions are simulated. No real books are offered for sale.
         </p>
         <p aria-hidden className="serif mt-10 -ml-1 whitespace-nowrap text-[11.5vw] leading-[0.8] tracking-tighter">
           Teolohiya<span className="text-[#8fb39c]">.site</span>

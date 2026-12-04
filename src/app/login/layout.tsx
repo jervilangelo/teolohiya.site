@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Log in",
-  description: "Log in to Teolohiya.site.",
+  title: "Demo roles",
+  description: "Choose a simulated role to explore Teolohiya.site.",
   robots: { index: false, follow: false },
 };
 

@@ -1,7 +1,8 @@
 "use client";
+import { bookHref, editHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { getCurrentUser } from "aws-amplify/auth";
+import { getCurrentUser } from "@/lib/data";
 import { client, fetchPublicListings } from "@/lib/data";
 import { toBook, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
@@ -12,13 +13,7 @@ type Row = BookView & { live: boolean };
 
 async function loadRows(): Promise<Row[]> {
   const { userId } = await getCurrentUser();
-  const mine: BookView[] = [];
-  let nextToken: string | null | undefined;
-  do {
-    const res = await client.models.Listing.list({ authMode: "userPool", nextToken });
-    mine.push(...res.data.filter((l) => l.owner?.startsWith(userId)).map(toBook));
-    nextToken = res.nextToken;
-  } while (nextToken);
+  const mine = (await client.models.Listing.list()).data.filter((listing) => listing.owner === userId).map(toBook);
   const live = new Set((await fetchPublicListings()).map((p) => p.id));
   return mine
     .map((b) => ({ ...b, live: live.has(b.id) }))
@@ -32,6 +27,8 @@ function describe(b: Row): { label: string; note?: string } {
       note: b.live ? "Your previous version stays live until this is approved." : undefined,
     };
   }
+  if (b.status === "SOLD") return { label: "Sold" };
+  if (b.status === "WITHDRAWN") return { label: "Withdrawn" };
   if (b.status === "REJECTED") return { label: "Needs changes", note: b.rejectionReason ?? undefined };
   if (b.status === "REMOVED") return { label: "Removed by a moderator", note: b.rejectionReason ?? undefined };
   if (b.status === "ACTIVE" && b.live) return { label: "Live" };
@@ -51,12 +48,11 @@ export function MyListings() {
     return () => { live = false; };
   }, []);
 
-  async function run(id: string, call: () => Promise<{ errors?: readonly { message: string }[] | null }>, okMsg: string) {
+  async function run(id: string, call: () => Promise<void>, okMsg: string) {
     setMsg("");
     setBusyId(id);
     try {
-      const r = await call();
-      if (r.errors?.length) throw new Error(r.errors[0].message);
+      await call();
       setRows(await loadRows());
       setMsg(okMsg);
     } catch (err) {
@@ -66,16 +62,16 @@ export function MyListings() {
   }
 
   const submit = (b: Row) =>
-    run(b.id, () => client.mutations.submitListing({ listingId: b.id }, { authMode: "userPool" }), "Submitted for review.");
+    run(b.id, () => client.mutations.submitListing({ listingId: b.id }), "Submitted for review.");
 
   const withdraw = (b: Row) => {
     if (!confirm('Take "' + b.title + '" offline? You can edit it and submit it again later.')) return;
-    return run(b.id, () => client.mutations.withdrawListingSafe({ listingId: b.id }, { authMode: "userPool" }), "Your listing is offline.");
+    return run(b.id, () => client.mutations.takeOffline({ listingId: b.id, status: "WITHDRAWN" }), "Your listing is offline.");
   };
 
   const remove = (b: Row) => {
     if (!confirm('Delete "' + b.title + '"? This also deletes its photos and can\'t be undone.')) return;
-    return run(b.id, () => client.mutations.deleteListingSafe({ listingId: b.id }, { authMode: "userPool" }), "Listing deleted.");
+    return run(b.id, () => client.mutations.deleteListingSafe({ listingId: b.id }), "Listing deleted.");
   };
 
   if (rows === null) return msg ? <p role="alert" className="py-10">{msg}</p> : <RowsSkeleton />;
@@ -92,6 +88,7 @@ export function MyListings() {
   return (
     <div className="fade-in">
       {msg && <p role="status" className="mt-6 text-sm">{msg}</p>}
+      <Link href="/sell" className="mt-5 inline-block underline underline-offset-4">Create a demo listing</Link>
       <ul className="mt-6 divide-y divide-[var(--ink)]/15 border-y border-[var(--ink)]/15">
         {rows.map((b) => {
           const d = describe(b);
@@ -113,14 +110,15 @@ export function MyListings() {
                   {d.note && <p className="mt-1 max-w-xl text-sm text-[var(--muted)]">{d.note}</p>}
                 </div>
                 <div className="flex flex-wrap gap-5 text-sm">
-                  {b.live && <Link href={"/book/" + b.id} className={act}>View</Link>}
-                  {b.status !== "REMOVED" && <Link href={"/my-listings/" + b.id + "/edit"} className={act}>Edit</Link>}
-                  {(b.status == null || (b.status === "ACTIVE" && !b.live)) && (
+                  {b.live && <Link href={bookHref(b.id)} className={act}>View</Link>}
+                  {b.status !== "REMOVED" && <Link href={editHref(b.id)} className={act}>Edit</Link>}
+                  {(b.status === "DRAFT" || b.status === "WITHDRAWN") && (
                     <button disabled={busy} onClick={() => submit(b)} className={act}>Submit for review</button>
                   )}
-                  {b.live && b.status !== "REMOVED" && (
-                    <button disabled={busy} onClick={() => withdraw(b)} className={act}>Take offline</button>
+                  {(b.live || b.status === "PENDING") && (
+                    <button disabled={busy} onClick={() => withdraw(b)} className={act}>Withdraw</button>
                   )}
+                  {b.live && <button disabled={busy} onClick={() => run(b.id, () => client.mutations.takeOffline({ listingId: b.id, status: "SOLD" }), "Marked sold.")} className={act}>Mark sold</button>}
                   <button disabled={busy} onClick={() => remove(b)} className={act}>Delete</button>
                 </div>
               </div>

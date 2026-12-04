@@ -5,8 +5,8 @@ import { Reveal } from "@/components/reveal";
 
 const toc = [
   ["about", "About Teolohiya.site"],
-  ["transactions", "How transactions work"],
-  ["safety", "Buyer safety"],
+  ["transactions", "Simulated transactions"],
+  ["safety", "Buyer safety in real marketplaces"],
   ["sellers", "Seller responsibilities"],
   ["copyright", "Copyright and authenticity"],
   ["standards", "Biblical and theological standards"],
@@ -60,9 +60,9 @@ export default function Guidelines() {
           <div className="max-w-2xl space-y-16">
             <Section id="about" title="About Teolohiya.site">
               <p>
-                Teolohiya.site is a listing and discovery board for Christian theological books in the Philippines.
+                Teolohiya.site began as a listing and discovery board for Christian theological books in the Philippines.
                 Good books are scattered across Facebook groups, online marketplaces, bookstores, and private shelves,
-                and the readers looking for them often never find them. We bring those listings into one place, so a
+                and the readers looking for them often never find them. The original platform brought those listings into one place, so a
                 reader in Cebu can find the copy a fellow believer in Quezon City is ready to pass on.
               </p>
               <p>
@@ -70,21 +70,14 @@ export default function Guidelines() {
                 encourage sound biblical learning and a culture of reading, and, in all of it, to glorify God. We try
                 to be Scripture-centered, honest, generous with books, and fair in how we run the site.
               </p>
-              <p>Teolohiya.site is not a seller. We do not own, stock, or ship the books listed here.</p>
+              <p>This interactive demo uses fictional listings and browser-local actions.</p>
             </Section>
 
-            <Section id="transactions" title="How transactions work">
-              <p>Every deal is between the buyer and the seller. Teolohiya.site is only the place where they find each other.</p>
-              <List items={[
-                "We do not process payments or run a checkout.",
-                "We do not hold money in escrow or arrange shipping.",
-                "We do not guarantee any transaction.",
-                "Buyers and sellers talk to each other directly, for example through Facebook Messenger, phone, or another way you both agree on.",
-                "You agree on the price, payment, and handover yourselves.",
-              ]} />
+            <Section id="transactions" title="Simulated transactions">
+              <p>Prices and transaction preferences are examples. Seller messages, payments, shipping, and offers are unavailable in the demo.</p>
             </Section>
 
-            <Section id="safety" title="Buyer safety">
+            <Section id="safety" title="Buyer safety in real marketplaces">
               <List items={[
                 "Check the seller before you commit. Look at their profile and other listings, and ask questions.",
                 "Ask for extra photos if you need them, and confirm the edition and condition.",
@@ -100,7 +93,7 @@ export default function Guidelines() {
             <Section id="sellers" title="Seller responsibilities">
               <List items={[
                 "Describe your book accurately, including its edition if you know it.",
-                "Upload genuine photos of the copy you are selling.",
+                "For this demo, use sample photos without personal information.",
                 "Say plainly if pages are missing or the book is damaged, and choose the condition honestly.",
                 "Set a clear price.",
                 "Keep your listing current, and update or remove it when the book is no longer available.",
@@ -129,11 +122,6 @@ export default function Guidelines() {
                 Owning a physical copy of a book does not, by itself, give you the right to copy or redistribute it. If
                 you are not sure whether something may be listed, please ask us before you post it.
               </p>
-              <p>
-                If you are a rights holder or you believe a listing infringes someone&apos;s rights, email{" "}
-                <a href={mail} className={link}>{SITE.contactEmail}</a> with the link to the listing and a short
-                explanation, and we will review it.
-              </p>
             </Section>
 
             <Section id="standards" title="Biblical and theological standards">
@@ -149,18 +137,12 @@ export default function Guidelines() {
                 "We do not allow hostility toward people, denominations, or religious groups in listings or messages.",
                 "Our aim is that every removal rests on a stated reason that we can explain.",
               ]} />
-              <p>
-                If you believe we made a mistake, email{" "}
-                <a href={mail} className={link}>{SITE.contactEmail}</a> with the listing details, and we will review the
-                decision.
-              </p>
             </Section>
 
             <Section id="reporting" title="Reporting a listing">
               <p>
-                On any listing page, use <strong>Report this listing</strong>. You need to be logged in to send a
-                report. If you cannot log in, or you want to explain something in more detail, email{" "}
-                <a href={mail} className={link}>{SITE.contactEmail}</a>. You can report:
+                Choose a demo member or staff role, open a book, and use <strong>Report this listing</strong>.
+                Switch to Moderator or Administrator to review your browser-local report. Examples include:
               </p>
               <List items={[
                 "Suspected piracy or counterfeit copies",
@@ -182,27 +164,16 @@ export default function Guidelines() {
             </Section>
 
             <Section id="privacy" title="Privacy">
-              <List items={[
-                "What we collect: your email address and password, which are handled by Amazon Cognito (we cannot see your password), and what you choose to add to your listings: a display name, your city and province, an optional contact link, book details, and photos.",
-                "What is public: your listings, photos, display name, city and province, and any contact link you add. Do not put your home address, phone number, or other private details in public fields or in the background of your photos.",
-                "Where it is kept: on Amazon Web Services, in Singapore.",
-                "How we use it: to run your account and listings and to handle reports. We do not sell your information, and the site does not run advertising or tracking scripts.",
-                "Your choices: you can edit or delete your listings at any time from My listings. To close your account or ask about your data, email us.",
-              ]} />
-              <p>We aim to handle personal information with care and in line with the Philippine Data Privacy Act of 2012.</p>
+              <p>Your role, listings, photos, and actions stay in this browser. Use fictional names and example photos. Reset Demo in the footer restores the starting data.</p>
             </Section>
 
             <Section id="disclaimer" title="Disclaimer">
-              <p>
-                Teolohiya.site provides listing and discovery services. We do not independently verify or guarantee any
-                seller, item, or transaction, and we are not responsible for deals made between users. Nothing here
-                limits any rights or obligations that apply under Philippine law.
-              </p>
+              <p>Teolohiya.site is a portfolio demonstration. All book offers and marketplace activity are simulated.</p>
               <p>
                 Questions or concerns? Email <a href={mail} className={link}>{SITE.contactEmail}</a>. Back to{" "}
                 <Link href="/browse" className={link}>browse books</Link>.
               </p>
-              <p className="text-sm text-[var(--muted)]">Last updated: October 2026.</p>
+              <p className="text-sm text-[var(--muted)]">Updated December 2026.</p>
             </Section>
           </div>
         </div>

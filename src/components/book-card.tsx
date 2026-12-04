@@ -1,3 +1,4 @@
+import { bookHref } from "@/lib/routes";
 import Link from "next/link";
 import type { Book } from "@/lib/sample-data";
 import { peso } from "@/lib/format";
@@ -12,7 +13,7 @@ export function BookCard({ b, hideSeller = false }: { b: CardBook; hideSeller?: 
   const seller = hideSeller ? "" : (b.sellerName ?? "");
   return (
     <Link
-      href={`/book/${b.id}`}
+      href={bookHref(b.id)}
       className="group block transition-transform duration-[250ms] ease-[cubic-bezier(0.2,0.7,0.2,1)] hover:-translate-y-1"
     >
       <div className="aspect-[3/4] overflow-hidden" style={{ background: b.color }}>

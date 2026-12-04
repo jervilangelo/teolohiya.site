@@ -6,7 +6,7 @@ export default function Login() {
     <>
       <SiteHeader />
       <main id="main" className="mx-auto max-w-md px-6 pt-6">
-        <h1 className="serif mb-6 text-5xl tracking-tight">Log in</h1>
+        <h1 className="serif mb-6 text-5xl tracking-tight">Choose a demo role</h1>
         <LoginForm />
       </main>
       <SiteFooter />

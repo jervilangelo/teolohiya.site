@@ -1,8 +1,9 @@
 "use client";
+import { sellerHref } from "@/lib/routes";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { client, readMode } from "@/lib/data";
-import { toPublicBook, safeUrl, type BookView } from "@/lib/listing";
+import { client } from "@/lib/data";
+import { toPublicBook, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 import { BookDetailSkeleton } from "@/components/skeletons";
 import { PhotoGallery } from "@/components/photo-gallery";
@@ -15,8 +16,7 @@ export function BookDetail({ id }: { id: string }) {
   useEffect(() => {
     (async () => {
       try {
-        const authMode = await readMode();
-        const { data } = await client.models.PublicListing.get({ id }, { authMode });
+        const { data } = await client.models.PublicListing.get({ id });
         setB(data ? toPublicBook(data) : null);
       } catch {
         setB(null);
@@ -33,7 +33,6 @@ export function BookDetail({ id }: { id: string }) {
         <Link href="/browse" className="mt-4 inline-block underline underline-offset-4">Browse other books</Link>
       </div>
     );
-  const contact = safeUrl(b.contactLink);
 
   return (
     <div>
@@ -54,24 +53,14 @@ export function BookDetail({ id }: { id: string }) {
           {b.notes && <p className="mt-6 max-w-md whitespace-pre-line">{b.notes}</p>}
           <div className="mt-8 border-t border-[var(--ink)]/20 pt-6">
             <p className="text-sm text-[var(--muted)]">Seller</p>
-            <Link href={"/seller/" + encodeURIComponent(b.sellerId)} className="text-lg underline-offset-4 hover:underline">{b.sellerName}</Link>
+            <Link href={sellerHref(b.sellerId)} className="text-lg underline-offset-4 hover:underline">{b.sellerName}</Link>
             <div className="mt-4 flex flex-wrap items-center gap-5">
-              {contact && (
-                <a
-                  href={contact}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-[var(--green)] px-5 py-3 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e]"
-                >
-                  Contact seller
-                </a>
-              )}
               <ReportListing id={b.id} />
               <StaffRemove id={b.id} />
             </div>
             <p className="mt-4 max-w-md text-sm text-[var(--muted)]">
-              Teolohiya.site doesn&apos;t handle payments or shipping. Meet in public places and read the{" "}
-              <Link href="/guidelines#safety" className="underline underline-offset-4">safety guidelines</Link> first.
+              Seller contact and transactions are simulated. Read the{" "}
+              <Link href="/guidelines#safety" className="underline underline-offset-4">community guidelines</Link>.
             </p>
           </div>
         </div>

@@ -1,32 +1,22 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-import { getCurrentUser } from "aws-amplify/auth";
+import { useRole } from "@/lib/demo-role";
 import { client } from "@/lib/data";
 
 export function ReportListing({ id }: { id: string }) {
+  const role = useRole();
   const [open, setOpen] = useState(false);
   const [reason, setReason] = useState("");
-  const [state, setState] = useState<"idle" | "busy" | "done" | "error" | "login">("idle");
-
-  async function start() {
-    try {
-      await getCurrentUser();
-      setOpen(true);
-    } catch {
-      setState("login");
-    }
-  }
+  const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setState("busy");
     try {
-      const r = await client.models.Report.create(
-        { targetType: "LISTING", targetId: id, reason: reason.trim(), status: "OPEN" },
-        { authMode: "userPool" }
+      await client.models.Report.create(
+        { targetType: "LISTING", targetId: id, reason: reason.trim(), status: "OPEN" }
       );
-      if (r.errors) throw new Error("report failed");
       setState("done");
       setOpen(false);
     } catch {
@@ -34,20 +24,16 @@ export function ReportListing({ id }: { id: string }) {
     }
   }
 
-  if (state === "done") return <p role="status" className="text-sm">Thanks. A moderator will review this listing.</p>;
-  if (state === "login")
-    return (
-      <p className="text-sm">
-        <Link href="/login" className="underline underline-offset-4">Log in</Link> to report a listing.
-      </p>
-    );
-
+  if (state === "done") return <p role="status" className="text-sm">Demo report saved. Switch to Moderator to review it.</p>;
   return (
     <div>
       {!open && (
-        <button onClick={start} className="text-sm underline-offset-4 hover:underline">Report this listing</button>
+        <button onClick={() => setOpen(true)} className="text-sm underline-offset-4 hover:underline">Report this listing</button>
       )}
-      {open && (
+      {open && (role === "guest" || role === null) && (
+        <p className="mt-2 text-sm"><Link href="/login" className="underline underline-offset-4">Choose a demo role</Link> to report a listing.</p>
+      )}
+      {open && role && role !== "guest" && (
         <form onSubmit={submit} className="mt-2 grid max-w-md gap-2">
           <label htmlFor="reason" className="text-sm">What is wrong with this listing?</label>
           <textarea

@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { fetchAuthSession, getCurrentUser } from "aws-amplify/auth";
+import { getRole, isStaff } from "@/lib/demo-role";
+import { getCurrentUser } from "@/lib/data";
 import { client, fetchPublicListings } from "@/lib/data";
-import { toBook, safeUrl, type BookView } from "@/lib/listing";
+import { toBook, type BookView } from "@/lib/listing";
 import { peso } from "@/lib/format";
 import { timeAgo, formatDateTime } from "@/lib/time";
 import { PhotoGallery } from "@/components/photo-gallery";
@@ -32,49 +33,28 @@ const ACTION_LABEL: Record<string, string> = {
   DELETED: "Deleted by seller",
   ROLE_GRANTED: "Moderator added",
   ROLE_REVOKED: "Moderator removed",
-  MIGRATED: "Existing listing carried over",
+  SOLD: "Marked sold",
+  REPORTED: "Listing reported",
+  REPORT_RESOLVED: "Report resolved",
+  REPORT_DISMISSED: "Report dismissed",
 };
 
 async function loadAll(): Promise<Data | null> {
-  const s = await fetchAuthSession();
-  const g = s.tokens?.accessToken.payload["cognito:groups"];
-  const groups = Array.isArray(g) ? g : [];
-  const isAdmin = groups.includes("admin");
-  if (!isAdmin && !groups.includes("moderator")) return null;
+  const role = getRole();
+  if (!isStaff(role)) return null;
+  const isAdmin = role === "admin";
   const { userId } = await getCurrentUser();
 
-  const listings: BookView[] = [];
-  let token: string | null | undefined;
-  do {
-    const r = await client.models.Listing.list({ authMode: "userPool", nextToken: token });
-    listings.push(...r.data.map(toBook));
-    token = r.nextToken;
-  } while (token && listings.length < 2000);
-
+  const listings = (await client.models.Listing.list()).data.map(toBook);
   const liveIds = new Set((await fetchPublicListings()).map((p) => p.id));
-
-  const logs: Log[] = [];
-  let t2: string | null | undefined;
-  do {
-    const r = await client.models.ModerationLog.list({ authMode: "userPool", nextToken: t2 });
-    logs.push(...r.data.map((x) => ({
-      id: x.id,
-      action: x.action ?? "",
-      listingId: x.listingId,
-      actorName: x.actorName,
-      actorId: x.actorId,
-      reason: x.reason,
-      createdAt: x.createdAt,
-    })));
-    t2 = r.nextToken;
-  } while (t2 && logs.length < 1000);
+  const logs = (await client.models.ModerationLog.list()).data;
 
   return { me: userId, isAdmin, listings, liveIds, logs };
 }
 
-export function ModerationDashboard() {
+export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean }) {
   const [data, setData] = useState<Data | null | undefined>(undefined);
-  const [tab, setTab] = useState<Tab>("queue");
+  const [tab, setTab] = useState<Tab>(auditOnly ? "history" : "queue");
   const [openId, setOpenId] = useState("");
   const [reason, setReason] = useState("");
   const [msg, setMsg] = useState("");
@@ -96,16 +76,14 @@ export function ModerationDashboard() {
     }
     setBusy(true);
     try {
-      const r = await client.mutations.reviewListing(
+      await client.mutations.reviewListing(
         {
           listingId: b.id,
           decision,
           reason: decision === "REJECT" ? reason.trim() : undefined,
           seenUpdatedAt: b.updatedAt ?? "",
-        },
-        { authMode: "userPool" }
+        }
       );
-      if (r.errors?.length) throw new Error(r.errors[0].message);
       setOpenId("");
       setReason("");
       setData(await loadAll());
@@ -160,7 +138,7 @@ export function ModerationDashboard() {
         ))}
       </dl>
 
-      <div className="mt-10 flex gap-6 border-b border-[var(--ink)]/20 pb-3 text-sm">
+      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 border-b border-[var(--ink)]/20 pb-3 text-sm">
         {tabBtn("queue", "Review queue (" + queue.length + ")")}
         {tabBtn("live", "Live listings")}
         {tabBtn("reports", "Reports")}
@@ -175,10 +153,9 @@ export function ModerationDashboard() {
         ) : (
           <ul className="divide-y divide-[var(--ink)]/15">
             {queue.map((b) => {
-              const own = (b.owner ?? "").startsWith(data.me);
+              const own = b.owner === data.me;
               const blocked = own && !data.isAdmin;
               const isOpen = openId === b.id;
-              const contact = safeUrl(b.contactLink);
               return (
                 <li key={b.id} className="py-5">
                   <div className="flex flex-wrap items-start justify-between gap-3">
@@ -217,8 +194,6 @@ export function ModerationDashboard() {
                           <dt className="text-[var(--muted)]">Condition</dt><dd>{b.condition}</dd>
                           <dt className="text-[var(--muted)]">Transaction</dt><dd>{b.transaction}</dd>
                           <dt className="text-[var(--muted)]">Location</dt><dd>{b.city}, {b.province}</dd>
-                          <dt className="text-[var(--muted)]">Contact</dt>
-                          <dd>{contact ? <a href={contact} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4">{contact}</a> : "None"}</dd>
                         </dl>
                         {b.notes && <p className="mt-4 whitespace-pre-line text-sm">{b.notes}</p>}
 
@@ -248,7 +223,7 @@ export function ModerationDashboard() {
                             className="mt-1 w-full border border-[var(--ink)]/30 bg-transparent p-3 outline-none focus:border-[var(--green)]"
                           />
                           <button
-                            disabled={busy}
+                            disabled={busy || blocked}
                             onClick={() => decide(b, "REJECT")}
                             className="mt-2 text-sm underline underline-offset-4 disabled:opacity-40"
                           >

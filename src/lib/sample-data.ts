@@ -1,7 +1,7 @@
 export type Condition = "New" | "Like New" | "Very Good" | "Good" | "Acceptable" | "Heavily Used";
 export type Transaction = "Meetup" | "Online Transaction" | "Both";
 
-export type Seller = { id: string; name: string; city: string; province: string; contact: string };
+export type Seller = { id: string; name: string; city: string; province: string };
 export type Book = {
   id: string; title: string; author: string; price: number; condition: Condition;
   city: string; province: string; category: string; transaction: Transaction;
@@ -26,9 +26,9 @@ export const CATEGORIES = [
 ];
 
 export const SELLERS: Seller[] = [
-  { id: "s1", name: "Sample Seller A", city: "Quezon City", province: "Metro Manila", contact: "https://m.me/sample-seller-a" },
-  { id: "s2", name: "Sample Seller B", city: "Cebu City", province: "Cebu", contact: "https://m.me/sample-seller-b" },
-  { id: "s3", name: "Sample Seller C", city: "Davao City", province: "Davao del Sur", contact: "https://m.me/sample-seller-c" },
+  { id: "s1", name: "Sample Seller A", city: "Quezon City", province: "Metro Manila" },
+  { id: "s2", name: "Sample Seller B", city: "Cebu City", province: "Cebu" },
+  { id: "s3", name: "Sample Seller C", city: "Davao City", province: "Davao del Sur" },
 ];
 
 export const SAMPLE_BOOKS: Book[] = [

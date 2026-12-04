@@ -1,15 +1,17 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { actorId, getRole } from "@/lib/demo-role";
 import { client } from "@/lib/data";
 import { toBook, type BookView } from "@/lib/listing";
 import { SellForm } from "@/app/sell/sell-form";
 
-export function EditListing({ id }: { id: string }) {
+function EditListing({ id }: { id: string }) {
   const [b, setB] = useState<BookView | null | undefined>(undefined);
 
   useEffect(() => {
-    client.models.Listing.get({ id }, { authMode: "userPool" })
-      .then(({ data }) => setB(data ? toBook(data) : null))
+    client.models.Listing.get({ id })
+      .then(({ data }) => setB(data?.owner === actorId(getRole()) ? toBook(data) : null))
       .catch(() => setB(null));
   }, [id]);
 
@@ -34,4 +36,8 @@ export function EditListing({ id }: { id: string }) {
       <SellForm initial={b} />
     </>
   );
+}
+export function QueryEditListing() {
+  const id = useSearchParams().get("id") ?? "";
+  return <EditListing key={id} id={id} />;
 }
