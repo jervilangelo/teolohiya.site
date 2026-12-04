@@ -68,6 +68,24 @@ function seed(): DemoState {
   };
 }
 
+function updateSeedSellerNames(state: DemoState) {
+  const sellerFor = (id: string, previousName: string) => {
+    if (!/^Sample Seller [ABC]$/.test(previousName)) return undefined;
+    const sellerId = SAMPLE_BOOKS.find((book) => book.id === id)?.sellerId
+      ?? (id.startsWith("sample-") ? "s1" : undefined);
+    return SELLERS.find((seller) => seller.id === sellerId);
+  };
+
+  for (const listing of state.listings) {
+    const seller = sellerFor(listing.id, listing.sellerName);
+    if (seller) Object.assign(listing, { owner: seller.id, sellerName: seller.name });
+  }
+  for (const listing of state.published) {
+    const seller = sellerFor(listing.id, listing.sellerName);
+    if (seller) Object.assign(listing, { sellerId: seller.id, sellerName: seller.name });
+  }
+}
+
 let database: Promise<IDBDatabase> | undefined;
 
 function openDatabase() {
@@ -91,6 +109,7 @@ async function transact<T>(write: boolean, work: (state: DemoState) => T): Promi
     request.onsuccess = () => {
       const state: DemoState = request.result ?? seed();
       try {
+        updateSeedSellerNames(state);
         result = work(state);
         if (write) store.put(state, "state");
       } catch (error) {
