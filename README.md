@@ -4,31 +4,37 @@
 
 **Discover and share Christian theological books across the Philippines.**
 
-A live, moderated book-listing platform built with **Next.js, TypeScript, and AWS Amplify Gen 2**.
+**Interactive Demo | Originally Built on AWS**
 
-[**Explore the live site**](https://teolohiya.site) · [**See the architecture**](#architecture) · [**How moderation works**](#moderation--security)
+[**Explore the interactive demo**](https://teolohiya.site) · [**See the architecture**](#original-production-architecture) · [**How moderation works**](#moderation--security)
 
 ![Next.js](https://img.shields.io/badge/Next.js-App_Router-111111?logo=nextdotjs&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178C6?logo=typescript&logoColor=white)
 ![AWS Amplify](https://img.shields.io/badge/AWS_Amplify-Gen_2-FF9900?logo=awsamplify&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?logo=tailwindcss&logoColor=white)
-![Status](https://img.shields.io/badge/Status-Live-285943)
+![Status](https://img.shields.io/badge/Status-Interactive_Demo-285943)
 
 <img src="docs/media/teolohiya-demo.gif" alt="Animated walkthrough of the real Teolohiya.site homepage and recently listed books" width="850" />
 
-<sub>Real screenshots of the live application · <a href="https://teolohiya.site">teolohiya.site</a></sub>
+<sub>Screenshots from the original AWS deployment · <a href="https://teolohiya.site">teolohiya.site</a></sub>
 
 </div>
 
-> **Portfolio case study:** The production source code is maintained in a private repository. This repository documents the product, system design, and engineering decisions.
+> **Portfolio case study:** This repository documents the production system design and engineering decisions. See the [application source](https://github.com/jervilangelo/teolohiya.site) and [original AWS infrastructure and application code](https://github.com/jervilangelo/teolohiya.site/tree/aws-production-final).
 
 ## Why I built it
 
-Christian books in the Philippines are often scattered across marketplaces, social groups, and individual sellers. **Teolohiya.site** brings listings into one searchable place so readers can discover books and contact sellers directly.
+Christian books in the Philippines are often scattered across marketplaces, social groups, and individual sellers. The original **Teolohiya.site** brought listings into one searchable place so readers could discover books and contact sellers directly.
 
-This project began as hands-on practice while studying for cloud certifications and grew into a deployed, production-oriented AWS application. **It is a discovery platform, not a checkout service:** payments, delivery, and seller arrangements happen outside the site.
+This project began as hands-on practice while studying for cloud certifications and grew into a deployed, production-oriented AWS application. The production platform focused on discovery. Readers arranged payment, delivery, and pickup directly with sellers.
 
-## What it does
+## Current demonstration architecture
+
+The AWS deployment proved out the full moderated marketplace. To keep the project accessible without recurring cloud infrastructure costs, Teolohiya.site moved its portfolio experience to a Next.js static export on GitHub Pages. GitHub Actions builds and publishes the site. IndexedDB stores fictional listings, photos, reports, and audit events in each visitor's browser. Local storage remembers the selected demo role, and Reset Demo restores the sample data.
+
+Visitors can browse as Guest or switch to Member, Moderator, or Administrator to exercise the listing lifecycle. Accounts, actions and prices are simulated, with no real books for sale. The original deployed architecture, production security model, screenshots and walkthroughs are preserved below.
+
+## Original production features
 
 | Experience | Capabilities |
 | --- | --- |
@@ -39,7 +45,7 @@ This project began as hands-on practice while studying for cloud certifications 
 
 ### Product preview
 
-Real screenshots from the live application (browser chrome cropped in future updates if desired). The admin screenshot has its account email redacted.
+Screenshots from the original production application. The admin screenshot has its account email redacted.
 
 <table>
 <tr>
@@ -67,9 +73,9 @@ Real screenshots from the live application (browser chrome cropped in future upd
 <tr><td align="center"><sub>Admin team and role management</sub></td><td align="center"><sub>Community guidelines and safety</sub></td></tr>
 </table>
 
-**End-to-end flow:** A member lists a book → staff reviews the submission → approved books become publicly discoverable → readers view photos and contact the seller directly. Transactions happen outside Teolohiya.site.
+**Original end-to-end flow:** A member lists a book → staff reviews the submission → approved books become publicly discoverable → readers view photos and contact the seller directly. Transactions took place outside Teolohiya.site.
 
-## Architecture
+## Original production architecture
 
 ```mermaid
 flowchart TB
@@ -92,7 +98,7 @@ flowchart TB
 
 ## AWS services used
 
-Teolohiya.site is deployed in **AWS Asia Pacific (Singapore), `ap-southeast-1`**, using a serverless architecture. These are the services and infrastructure tools documented in the project:
+Teolohiya.site was deployed in **AWS Asia Pacific (Singapore), `ap-southeast-1`**, using a serverless architecture. These are the services and infrastructure tools documented in the project:
 
 | AWS service | Role in Teolohiya.site |
 | --- | --- |
