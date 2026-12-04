@@ -33,7 +33,7 @@ export function SiteFooter() {
             An interactive demo for Christian theological book listings in the Philippines.
           </p>
           <nav aria-label="Footer" className="grid grid-cols-2 gap-x-8 gap-y-3 text-sm">
-            <Link href="/guidelines#about" className={footerLink}>About Teolohiya.site</Link>
+            <Link href="/about" className={footerLink}>About Teolohiya.site</Link>
             <Link href="/guidelines" className={footerLink}>Community guidelines</Link>
             <Link href="/guidelines#safety" className={footerLink}>Safety information</Link>
             <Link href="/guidelines#privacy" className={footerLink}>Privacy</Link>

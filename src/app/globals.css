@@ -134,6 +134,29 @@ main { animation: enter 300ms var(--ease) both; }
 }
 
 .route-bar { position: fixed; inset: 0 auto auto 0; height: 2px; width: 100%; transform-origin: left; transform: scaleX(0); opacity: 0; background: var(--green); z-index: 60; pointer-events: none; }
+
+.initial-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--cream);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity var(--settle) var(--ease), visibility 0s linear var(--settle);
+}
+.initial-loader img { width: clamp(7rem, 18vw, 10rem); height: auto; }
+[data-initial-loading] .initial-loader {
+  opacity: 1;
+  visibility: visible;
+  transition: none;
+}
+[data-initial-loading] .initial-loader img { animation: enter var(--settle) var(--ease) both; }
+[data-initial-loading] body:not(:has(:focus-visible)) main,
+[data-initial-loading] body:not(:has(:focus-visible)) main .rise { animation-play-state: paused; }
+[data-initial-loading] body:has(:focus-visible) .initial-loader { visibility: hidden; }
 .dashboard-status { display: inline-block; border: 1px solid var(--line); background: var(--paper); padding: .15rem .5rem; font-size: .75rem; }
 .dashboard-status[data-status="ACTIVE"] { color: var(--green); border-color: #8a9d8e; background: #e4eade; }
 .dashboard-status[data-status="REJECTED"], .dashboard-status[data-status="REMOVED"] { color: #722b25; border-color: #b78b80; }

@@ -40,10 +40,11 @@ export function HeaderNav() {
         id="site-nav"
         aria-label="Main"
         data-open={open}
-        className="site-nav text-sm lg:flex lg:items-center lg:gap-6"
+        className="site-nav text-sm lg:flex lg:items-center lg:gap-4 xl:gap-6"
       >
         <NavLink href="/browse" className="text-link">Browse</NavLink>
         <NavLink href="/guidelines" className="text-link">Guidelines</NavLink>
+        <NavLink href="/about" className="text-link">About</NavLink>
         <AuthNav />
         <NavLink
           href="/sell"
