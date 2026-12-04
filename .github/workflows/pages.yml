@@ -2,7 +2,7 @@ name: Deploy interactive demo
 
 on:
   push:
-    branches: [main, static-demo]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
