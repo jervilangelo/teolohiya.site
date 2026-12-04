@@ -32,7 +32,7 @@ export function StaffRemove({ id }: { id: string }) {
   return (
     <div className="w-full border border-[var(--ink)]/30 p-3 text-sm">
       <p className="text-[var(--muted)]">Staff</p>
-      <button disabled={busy} onClick={remove} className="mt-1 underline underline-offset-4 disabled:opacity-40">
+      <button disabled={busy} onClick={remove} className="action-link mt-1">
         {busy ? "Removing..." : "Remove this listing"}
       </button>
       {msg && <p role="alert" className="mt-2">{msg}</p>}

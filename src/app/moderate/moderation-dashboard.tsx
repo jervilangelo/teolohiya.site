@@ -205,7 +205,7 @@ export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean
                             <button
                               disabled={busy}
                               onClick={() => decide(b, "APPROVE")}
-                              className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e] disabled:opacity-60"
+                              className="button button-primary"
                             >
                               {busy ? "Working..." : "Approve"}
                             </button>
@@ -225,7 +225,7 @@ export function ModerationDashboard({ auditOnly = false }: { auditOnly?: boolean
                           <button
                             disabled={busy || blocked}
                             onClick={() => decide(b, "REJECT")}
-                            className="mt-2 text-sm underline underline-offset-4 disabled:opacity-40"
+                            className="button button-secondary mt-2"
                           >
                             Reject listing
                           </button>

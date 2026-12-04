@@ -58,7 +58,7 @@ export function TeamManager() {
   }
 
 
-  const action = "underline underline-offset-4 transition-opacity duration-150 hover:opacity-60 disabled:opacity-40";
+  const action = "action-link";
 
   return (
     <div className="mt-8 space-y-12">
@@ -78,7 +78,7 @@ export function TeamManager() {
             placeholder="reader@example.invalid"
             className="h-12 flex-1 bg-transparent outline-none placeholder:text-[var(--muted)]"
           />
-          <button disabled={busy} className="px-2 font-medium text-[var(--green)] disabled:opacity-50">Search</button>
+          <button disabled={busy} className="button button-quiet">Search</button>
         </form>
         {results && (
           results.length === 0 ? (

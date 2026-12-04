@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Form from "next/form";
 import Link from "next/link";
 import { editionFor } from "@/lib/editions";
@@ -29,16 +30,16 @@ export default function Home() {
                 placeholder="Search by title or author"
                 className="h-12 min-w-0 flex-1 bg-transparent outline-none placeholder:text-[var(--muted)]"
               />
-              <button className="px-2 font-medium text-[var(--green)]">Search</button>
+              <button className="button button-quiet">Search</button>
             </Form>
             <div style={{ "--d": 3 } as React.CSSProperties} className="rise mt-6 flex flex-wrap items-center gap-6">
               <Link
                 href="/browse"
-                className="bg-[var(--green)] px-6 py-3 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e]"
+                className="button button-primary"
               >
-                Browse books
+                Browse books <ArrowRight className="button-arrow" size={16} aria-hidden />
               </Link>
-              <Link href="/sell" className="underline underline-offset-4 transition-opacity duration-150 hover:opacity-60">
+              <Link href="/sell" className="button button-secondary">
                 List a book
               </Link>
             </div>

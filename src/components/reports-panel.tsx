@@ -73,8 +73,8 @@ export function ReportsPanel() {
               <p className="mt-1 text-xs text-[var(--muted)]">Reported {timeAgo(r.createdAt).toLowerCase()}</p>
               <div className="mt-3 flex flex-wrap gap-5 text-sm">
                 {r.live && <Link href={bookHref(r.targetId)} className="underline-offset-4 hover:underline">View listing</Link>}
-                <button disabled={busy || !r.live} onClick={() => resolve(r, true)} className="underline-offset-4 hover:underline disabled:opacity-40">Remove listing</button>
-                <button disabled={busy} onClick={() => resolve(r, false)} className="underline-offset-4 hover:underline disabled:opacity-40">Dismiss report</button>
+                <button disabled={busy || !r.live} onClick={() => resolve(r, true)} className="action-link">Remove listing</button>
+                <button disabled={busy} onClick={() => resolve(r, false)} className="action-link">Dismiss report</button>
               </div>
             </li>
           ))}

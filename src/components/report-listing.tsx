@@ -28,7 +28,7 @@ export function ReportListing({ id }: { id: string }) {
   return (
     <div>
       {!open && (
-        <button onClick={() => setOpen(true)} className="text-sm underline-offset-4 hover:underline">Report this listing</button>
+        <button onClick={() => setOpen(true)} className="action-link text-sm">Report this listing</button>
       )}
       {open && (role === "guest" || role === null) && (
         <p className="mt-2 text-sm"><Link href="/login" className="underline underline-offset-4">Choose a demo role</Link> to report a listing.</p>
@@ -42,10 +42,10 @@ export function ReportListing({ id }: { id: string }) {
             className="border border-[var(--ink)]/30 bg-transparent p-3 outline-none focus:border-[var(--green)]"
           />
           <div className="flex gap-4">
-            <button disabled={state === "busy"} className="h-10 bg-[var(--green)] px-5 text-[var(--cream)] disabled:opacity-60">
+            <button disabled={state === "busy"} className="button button-primary">
               {state === "busy" ? "Sending..." : "Send report"}
             </button>
-            <button type="button" onClick={() => setOpen(false)} className="text-sm underline-offset-4 hover:underline">Cancel</button>
+            <button type="button" onClick={() => setOpen(false)} className="action-link text-sm">Cancel</button>
           </div>
           {state === "error" && <p role="alert" className="text-sm">Could not send the report. Please try again.</p>}
         </form>

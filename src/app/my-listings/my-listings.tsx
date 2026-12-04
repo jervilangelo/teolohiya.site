@@ -85,12 +85,12 @@ export function MyListings() {
       </div>
     );
 
-  const act = "underline-offset-4 hover:underline disabled:opacity-40";
+  const act = "action-link";
 
   return (
     <div className="fade-in">
       {msg && <p key={msg} role="status" className="dashboard-notice mt-6 text-sm">{msg}</p>}
-      <Link href="/sell" className="mt-5 inline-block underline underline-offset-4">Create a demo listing</Link>
+      <Link href="/sell" className="button button-secondary mt-5">Create a demo listing</Link>
       <ul className="mt-6 divide-y divide-[var(--ink)]/15 border-y border-[var(--ink)]/15">
         {rows.map((b) => {
           const d = describe(b);

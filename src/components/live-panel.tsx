@@ -78,7 +78,7 @@ export function LivePanel() {
               </div>
               <div className="flex gap-5 text-sm">
                 <Link href={bookHref(b.id)} className="underline-offset-4 hover:underline">View</Link>
-                <button disabled={busy} onClick={() => remove(b)} className="underline-offset-4 hover:underline disabled:opacity-40">Remove</button>
+                <button disabled={busy} onClick={() => remove(b)} className="action-link">Remove</button>
               </div>
             </li>
           ))}

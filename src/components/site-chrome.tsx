@@ -1,7 +1,6 @@
 import { ResetDemo } from "./reset-demo";
 import Link from "next/link";
 import { HeaderNav } from "./header-nav";
-import { SITE } from "@/lib/site";
 
 const focus =
   "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--green)]";
@@ -39,7 +38,7 @@ export function SiteFooter() {
             <Link href="/guidelines#privacy" className={footerLink}>Privacy</Link>
             <Link href="/guidelines#reporting" className={footerLink}>Report a concern</Link>
             <ResetDemo />
-            <a href={"mailto:" + SITE.contactEmail} className={footerLink}>Project contact</a>
+            <Link href="/about/#contact" className={footerLink}>Project contact</Link>
           </nav>
         </div>
         <p className="mt-8 max-w-xl text-sm text-[#cfc8b8]">

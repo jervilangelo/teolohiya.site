@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useId, useState } from "react";
 import { ROLES, setRole, useRole, type Role } from "@/lib/demo-role";
 
@@ -16,7 +16,7 @@ export function RolePicker() {
         } catch {
           setError("Allow browser storage to switch roles.");
         }
-      }} className="h-9 max-w-full border border-[var(--ink)]/30 bg-[var(--cream)] px-2 text-sm">
+      }} className="role-select h-11 max-w-full border border-[var(--ink)]/30 bg-[var(--cream)] px-2 text-sm">
         {Object.entries(ROLES).map(([value, name]) => <option key={value} value={value}>{name}</option>)}
       </select>
       {error && <p role="alert" className="text-sm">{error}</p>}

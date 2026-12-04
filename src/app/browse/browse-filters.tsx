@@ -59,8 +59,8 @@ export function BrowseFilters() {
             <input id="max" name="max" type="number" min="0" defaultValue={get("max")} className={field} />
           </div>
           <div className="flex items-end gap-4">
-            <button className="h-11 bg-[var(--green)] px-5 text-[var(--cream)] transition-colors hover:bg-[#243a2e]">Apply filters</button>
-            <Link href="/browse" className="pb-2 text-sm underline-offset-4 hover:underline">Clear</Link>
+            <button className="button button-primary">Apply filters</button>
+            <Link href="/browse" className="button button-quiet">Clear</Link>
           </div>
         </form>
         <BrowseResults back={back} q={q} category={category} condition={condition} location={location} min={min} max={max} />

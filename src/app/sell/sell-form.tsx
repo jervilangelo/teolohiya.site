@@ -113,7 +113,7 @@ export function SellForm({ initial }: { initial?: BookView }) {
                 <div className="aspect-[3/4] overflow-hidden bg-[var(--ink)]/10">
                   <Photo path={p} alt="Current photo" className="h-full w-full object-cover" />
                 </div>
-                <button type="button" onClick={() => setKept((k) => k.filter((x) => x !== p))} className="mt-1 text-xs underline underline-offset-4">Remove</button>
+                <button type="button" onClick={() => setKept((k) => k.filter((x) => x !== p))} className="action-link text-xs">Remove</button>
               </li>
             ))}
           </ul>
@@ -135,11 +135,11 @@ export function SellForm({ initial }: { initial?: BookView }) {
           A demo moderator reviews new listings and edits before publication.
           {initial ? " If your listing is already live, the current version stays visible while your changes are reviewed." : ""}
         </p>
-        <button disabled={busy} className="h-11 bg-[var(--green)] px-6 text-[var(--cream)] transition-colors hover:bg-[#243a2e] disabled:opacity-60">
+        <button disabled={busy} className="button button-primary">
           {busy ? progress || "Saving..." : initial ? "Save and submit for review" : "Submit for review"}
         </button>
         {(!initial || initial.status === "DRAFT") && (
-          <button value="draft" disabled={busy} className="ml-4 underline underline-offset-4 disabled:opacity-60">Save draft</button>
+          <button value="draft" disabled={busy} className="button button-secondary ml-2">Save draft</button>
         )}
         {error && <p role="alert" className="mt-3 text-sm">{error}</p>}
       </div>

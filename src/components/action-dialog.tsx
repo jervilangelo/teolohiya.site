@@ -62,8 +62,8 @@ export function ActionDialogProvider({ children }: { children: React.ReactNode }
               </label>
             )}
             <div className="mt-6 flex flex-wrap justify-end gap-4">
-              <button type="button" onClick={() => finish(null)} className="text-link px-2">Cancel</button>
-              <button className="bg-[var(--green)] px-4 py-2 text-[var(--cream)] hover:bg-[#243a2e]">{prompt.action}</button>
+              <button type="button" onClick={() => finish(null)} className="button button-secondary">Cancel</button>
+              <button className="button button-primary">{prompt.action}</button>
             </div>
           </form>
         )}

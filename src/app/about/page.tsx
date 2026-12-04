@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { assetPath } from "@/lib/routes";
+import { SITE, projectMail } from "@/lib/site";
 
 const title = "About Teolohiya.site";
 const description = "The story of Teolohiya.site, from a working AWS-powered theological book marketplace in the Philippines to a browser-based interactive demo.";
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title, description, images: ["/logo_whitebg.png"] },
 };
 
-const caseStudy = "https://github.com/jervilangelo/teolohiya-repo";
+const caseStudy = "https://github.com/jervilangelo/teolohiya.site/blob/main/docs/case-study/README.md";
 const architecture = assetPath("/aws-production-architecture.svg");
 
 const services = [
@@ -35,8 +36,12 @@ const services = [
 const projectLinks = [
   { name: "Application source", href: "https://github.com/jervilangelo/teolohiya.site" },
   { name: "Technical case study", href: caseStudy },
-  { name: "Developer portfolio", href: "https://jervilangelo.online" },
-  { name: "Developer GitHub", href: "https://github.com/jervilangelo" },
+];
+
+const inquiries = [
+  { name: "Contact Me", href: projectMail("Collaboration Inquiry"), className: "button-primary" },
+  { name: "Support Teolohiya", href: projectMail("Project Support Inquiry"), className: "button-secondary" },
+  { name: "Project Acquisition Inquiries", href: projectMail("Acquisition or Licensing Inquiry"), className: "button-secondary" },
 ];
 
 export default function AboutPage() {
@@ -55,6 +60,7 @@ export default function AboutPage() {
             <a className="text-link w-fit" href="#project-history">Project history</a>
             <a className="text-link w-fit" href="#original-architecture">Original AWS architecture</a>
             <a className="text-link w-fit" href="#current-demo">Current demo</a>
+            <a className="text-link w-fit" href="#support">Support and inquiries</a>
           </nav>
         </div>
 
@@ -118,12 +124,11 @@ export default function AboutPage() {
               <dd className="mt-1 text-sm leading-relaxed text-[#e2e9de]">IndexedDB stores demo listings, photos, and actions in your browser. Reset Demo restores the starting data.</dd>
             </div>
           </dl>
-          <Link href="/browse" className="mt-6 inline-block border border-[var(--cream)] px-4 py-2 text-sm hover:bg-[var(--cream)] hover:text-[var(--green)] focus-visible:outline-[var(--cream)]">Explore the interactive demo</Link>
+          <Link href="/browse" className="button button-inverse mt-6">Explore the interactive demo <ArrowUpRight className="button-arrow" size={16} aria-hidden /></Link>
         </section>
 
         <section className="mt-10 border-t border-[var(--line)] pt-6 md:mt-14">
           <h2 className="serif text-3xl tracking-tight">Project links</h2>
-          <p className="mt-1 text-sm text-[var(--muted)]">Built by Jervil Angelo De Leon.</p>
           <ul className="mt-4 grid gap-x-8 sm:grid-cols-2">
             {projectLinks.map(({ name, href }) => (
               <li key={href} className="border-b border-[var(--line)]">
@@ -133,6 +138,30 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section id="support" className="mt-12 scroll-mt-6 border-y border-[var(--line)] py-8 md:mt-16 md:grid md:grid-cols-[1fr_22rem] md:gap-8 md:py-10">
+          <div>
+            <h2 className="serif text-4xl tracking-tight">Support and Project Inquiries</h2>
+            <p className="mt-3 max-w-xl leading-relaxed text-[var(--muted)]">
+              I started Teolohiya to make Christian books easier to find and pass on in the Philippines. I keep it online as an interactive demo and welcome conversations about supporting it, working on it together, licensing or acquiring the application, or bringing it back into production.
+            </p>
+            <p className="mt-3 max-w-xl leading-relaxed text-[var(--muted)]">I’d be glad to talk about how it could continue serving readers.</p>
+          </div>
+          <div id="contact" className="mt-6 scroll-mt-6 border-t border-[var(--line)] pt-5 md:mt-0 md:border-t-0 md:border-l md:pt-0 md:pl-7">
+            <h3 className="serif text-2xl">Jervil Angelo De Leon</h3>
+            <a className="text-link break-all text-sm" href={projectMail("Collaboration Inquiry")}>{SITE.contactEmail}</a>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {inquiries.map(({ name, href, className }) => (
+                <a key={name} className={`button ${className}`} href={href}>{name}</a>
+              ))}
+            </div>
+            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+              <a className="button button-quiet" href={SITE.portfolio}>View Developer Portfolio</a>
+              <a className="button button-quiet" href={SITE.github}>View GitHub</a>
+              <a className="button button-quiet" href={SITE.linkedin}>LinkedIn</a>
+            </div>
+          </div>
         </section>
       </main>
       <SiteFooter />

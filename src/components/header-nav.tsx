@@ -32,7 +32,7 @@ export function HeaderNav() {
         aria-expanded={open}
         aria-controls="site-nav"
         aria-label={open ? "Close menu" : "Open menu"}
-        className="-mr-2 flex h-11 w-11 items-center justify-center lg:hidden"
+        className="-mr-2 flex h-11 w-11 items-center justify-center hover:bg-[var(--paper)] lg:hidden"
       >
         {open ? <X size={24} aria-hidden /> : <Menu size={24} aria-hidden />}
       </button>
@@ -48,7 +48,7 @@ export function HeaderNav() {
         <AuthNav />
         <NavLink
           href="/sell"
-          className="bg-[var(--green)] px-4 py-2 text-[var(--cream)] transition-colors duration-150 hover:bg-[#243a2e]"
+          className="button button-primary"
         >
           List a book
         </NavLink>
