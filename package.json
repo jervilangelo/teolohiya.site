@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/fix-windows-export.mjs",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit"
   },

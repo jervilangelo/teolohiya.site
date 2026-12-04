@@ -19,7 +19,7 @@ export function BookCard({ b, hideSeller = false }: { b: CardBook; hideSeller?: 
       <div className="aspect-[3/4] overflow-hidden" style={{ background: b.color }}>
         {cover ? (
           <div className="h-full w-full transition-transform duration-500 ease-out group-hover:scale-[1.03]">
-            <Photo path={cover} alt={`${b.title}, photo from the seller`} className="h-full w-full object-cover" />
+            <Photo path={cover} alt="" className="h-full w-full object-cover" />
           </div>
         ) : (
           <div className="flex h-full flex-col justify-end p-3 text-[var(--cream)]">
@@ -27,6 +27,7 @@ export function BookCard({ b, hideSeller = false }: { b: CardBook; hideSeller?: 
           </div>
         )}
       </div>
+      {cover && <p className="serif mt-2 text-lg leading-tight">{b.title}</p>}
       <div className="mt-2 flex justify-between gap-3 text-sm">
         <span className="font-medium">{b.author}</span>
         <span className="font-medium tabular-nums">{peso(b.price)}</span>
